@@ -1,0 +1,81 @@
+# Space-time as evolving space
+
+An interactive note on the ADM formalism of general relativity: space-time cut into sheets, lapse and shift, extrinsic curvature, Einstein's equations as constraints and evolution, simulations, and boundary terms. The models are three-dimensional and can be turned.
+
+**To read it, open `index.html`** in a current browser with WebGL. Nothing has to be installed and no network is needed. To share it, copy or zip the whole folder (`src/` may be left out), or put the folder on any static web host.
+
+## Where things are
+
+| Path | Content |
+|---|---|
+| `index.html`, `*.html` | cover and chapters (generated) |
+| `scenes/`, `live/`, `assets/` | 3D models, simulations, styles and libraries (generated) |
+| `src/chapters/*.tex` | the text; `order.json` is the chapter order, `blurbs.json` the line for each chapter on the cover |
+| `src/scenes/` | the models: `registry.py` lists those computed beforehand, each `.js` file is one computed in the page |
+| `src/live/` | the simulations and their common frame `shell.html` |
+| `src/checks/` | exact checks of the formulas |
+| `src/macros.tex` | the colour macros |
+| `src/site.json` | author and year |
+
+Never edit generated files; change `src/` and build.
+
+## Build and test
+
+Needs Python 3 with `numpy`, `sympy`, `plotly`, `fonttools`, and a TeX installation with `latex`, `dvisvgm`, `preview` and Latin Modern.
+
+```bash
+python3 src/build.py          # everything; "text" builds the chapters only
+python3 src/test_links.py     # links, no network access, no private data, no formula left as plain text
+cd src && python3 checks/dynamics.py    # likewise for each file in checks/
+python3 -m http.server 8765 --bind 127.0.0.1    # in this folder; then test in the browser as src/test_page.js explains
+```
+
+## Order of the argument
+
+1. `slices`: why slice, what a foliation is, the normal
+2. `foliations`: spheres and cylinders, then the general map and its curves
+3. `lapse-shift`: splitting the time direction; examples with only a shift and only a lapse
+4. `metric`: line element, components, inverse, volume
+5. `curvature`: extrinsic curvature as bending and as rate of change
+6. `example`: the curved sheet, with everything at once
+7. `constraints`: constraints and evolution equations
+8. `evolution`: three simulations
+9. `boundaries`: action, Hamiltonian, closed spaces, timelike walls, energy
+10. `formulas`: summary and sign conventions; update it when a chapter gains a result
+
+Each chapter uses only what comes before it and ends by leading to the next.
+
+## Writing a chapter
+
+The `.tex` files use a small part of LaTeX; the build stops at anything it does not know.
+
+- Text: `\title`, `\lead`, `\section`, `\subsection`, `\emph`, `\textbf`, `itemize`, `enumerate`, `tabular` (first row is the heading), quotes as ``` ``...'' ```. `\purple{..}`, `\green{..}`, `\orange{..}`, `\blue{..}`, `\magenta{..}` colour words like the arrows they name.
+- Formulas: `$...$`, `\[...\]`, and numbered `\begin{equation}\label{eq:x}\blau{21.16}\key ... \end{equation}`. `\blau` gives the number in Blau's lecture notes and `\key` highlights a main result; both are optional. No `\begin` inside `$...$`.
+- Colours in formulas: `\cn` normal and lapse, `\cs` shift, `\ct` time direction at fixed labels, `\cx` displacement, `\cy` second coordinate, `\ce` tangent vectors.
+- Boxes: `derivation` (folded), `remark`, `example`, `summary`, each with a title in braces.
+- References: `\eqref{x}` for `eq:x`, `\chapref{id}`, `\figref{scene}`.
+- Figures: `\scene{name}{caption}` and `\live{name}{caption}`. The caption says what to look at and what the control does.
+
+## Adding a model
+
+*Computed beforehand:* write a function that returns `traces`, `labels` and `num` (the class `Scene` in `src/scenes/adm.py` helps), and add it to `SCENES` in `registry.py` with its controls. There is one frame per setting; the last control runs fastest.
+
+*Computed in the page,* for continuous sliders: write `src/scenes/name.js`, which returns `{controls, cam, box, frame(v)}`; see `constraint.js`. Formulas are written as ``tex`...` `` and texts containing `$...$` as ``txt`...` ``, and are typeset by the build.
+
+*Simulations:* one file in `src/live/` with styles, body and one script. Use `$...$` in the body and `«...»` inside script strings that are set as `innerHTML`.
+
+Purple is always the normal, green the shift, orange the time direction. Sheets are light purple and light cones yellow.
+
+## Credits
+
+The note grew out of Matthias Blau's *Lecture Notes on General Relativity*. It uses his notation, conventions and equation numbers, and the treatment in chapters 3 to 5, 7 and 9 follows his sections 18.4 and 21.1 to 21.12, several derivations step by step. The wording, models and simulations were made for this note. It is an independent work that he has not reviewed.
+
+The models are drawn with [plotly.js](https://plotly.com/javascript/), and the font is Latin Modern. Their licences are in `THIRD-PARTY.md`.
+
+## Licence
+
+Text, figures and models: CC BY 4.0. Code: MIT. See `LICENSE.md` for what falls under which.
+
+## Publishing
+
+`src/site.json` holds the author name and the year. After a build the name appears on the cover and in `LICENSE-MIT.txt`; if it is empty, it is left out. The folder is ready for GitHub Pages: make it the root of a repository and choose "Deploy from a branch", folder `/ (root)`. `.nojekyll` tells GitHub to serve the files as they are.

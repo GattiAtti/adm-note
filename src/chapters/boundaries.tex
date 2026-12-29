@@ -1,0 +1,96 @@
+\title{The action and its boundaries}
+\lead{In ADM variables the gravitational action looks like mechanics, kinetic minus potential energy. The price is a total derivative, and where space has an edge that derivative leaves something behind.}
+
+\section{The ADM action}
+
+The Gauss-Codazzi equations also decompose the Ricci scalar. For spacelike sheets
+\begin{equation}\label{eq:Rsplit}\blau{21.5}
+R=\bar R+K_{ab}K^{ab}-K^2-2\nabla_\alpha\left(\cn{N^\beta}\nabla_\beta\cn{N^\alpha}-\cn{N^\alpha}\nabla_\beta\cn{N^\beta}\right)
+\end{equation}
+Drop the total derivative for the moment and use $\sqrt g=N\sqrt h$. The Einstein-Hilbert action, written without the factor $1/16\pi G_N$, becomes
+\begin{equation}\label{eq:SADM}\blau{21.42}\key
+S_{ADM}=\int dt\,d^3x\,\sqrt h\,N\left(\bar R+K_{ab}K^{ab}-K^2\right)
+\end{equation}
+Since $K_{ab}$ contains $\dot h_{ab}$, the last two terms are quadratic in velocities, and $-\bar R$ plays the part of a potential. The combination $K_{ab}K^{ab}-K^2$ is the quadratic form drawn in \figref{constraint}. Written as $G^{abcd}K_{ab}K_{cd}$ it defines the DeWitt metric. Its negative direction is the overall scale of space.
+
+The momentum conjugate to $h_{ab}$ is
+\begin{equation}\label{eq:mom}\blau{21.70}
+\pi^{ab}=\frac{\partial\mathcal L}{\partial\dot h_{ab}}=\sqrt h\left(K^{ab}-h^{ab}K\right)
+\end{equation}
+No time derivative of $N$ or $N^a$ occurs in the action. Varying it with respect to them gives no equations of motion, but conditions on the data. They are the two constraints. The Hamiltonian is made of nothing else:
+\begin{equation}\label{eq:H}\blau{21.97}\key
+H_{ADM}=\int d^3x\left(N\,\mathcal H+N^a\,\mathcal H_a\right),\qquad\begin{aligned}\mathcal H&=\sqrt h\left(K_{ab}K^{ab}-K^2-\bar R\right)\\\mathcal H_a&=-2\,\bar\nabla_b\pi^b{}_a\end{aligned}
+\end{equation}
+For every solution $\mathcal H=0$ and $\mathcal H_a=0$, so this Hamiltonian has the value zero. Where, then, is the energy of a star or a black hole? In the terms we have dropped.
+
+\section{Does space have an edge?}
+
+A total derivative integrates to a boundary term. The first question is whether there is a boundary at all.
+
+\scene{spaces}{Six spaces. The yellow patch is a neighbourhood of $p$, and the dots are an infinite sequence. On $S^2$ and $T^2$ every patch is a full disc and every sequence has a limit in the space.}
+
+A space is \emph{compact} if no sequence can escape from it, and it is \emph{without boundary} if every point has a full disc around it. A space with both properties is called \emph{closed}. If the sheets are closed, space-time between two of them has only an initial and a final boundary:
+\begin{equation}\label{eq:closed}
+\partial\Sigma=\emptyset:\qquad\partial M=\Sigma_f\cup(-\Sigma_i)
+\end{equation}
+The minus sign records that the normal points to the future on both sheets, and therefore into $M$ on the initial one. On these two sheets the total derivative in \eqref{Rsplit} is exactly the Gibbons-Hawking-York term, the integral of $K$ that the variational principle needs in any case. Nothing is missing, and \eqref{SADM} is the full action.
+
+\section{A timelike wall}
+
+If the sheets have an edge $S_t=\partial\Sigma_t$, the edges sweep out a third piece of the boundary, a wall $B$ that runs along in time:
+\begin{equation}\label{eq:wallM}\blau{21.158, 21.168}
+\partial M=\Sigma_f\cup(-\Sigma_i)\cup B,\qquad B=\bigcup_tS_t
+\end{equation}
+
+\scene{wall}{Three sheets that end on a wall $B$. The unit normal $r^\alpha$ of the wall points outwards, and the wall is orthogonal to the sheets, $\cn{N^\alpha}r_\alpha=0$. The colour shows one of three terms explained below.}
+
+The wall is timelike if its edge moves outwards more slowly than light. Compare the outward speed $\nu$ of the edge, measured in coordinate time along the unit normal of $S_t$ in the sheet, with the lapse:
+\begin{equation}\label{eq:nu}
+\det h_B=-(N^2-\nu^2)\det s
+\end{equation}
+Here $h_B$ is the metric on the wall and $s$ is the metric on its cross-section $S_t$.
+
+\scene{speeds}{Four walls that start from the same edge with different speeds. The slow walls are timelike, the wall with $\nu=N$ is null, and the fastest one is spacelike. Part of each wall is cut away.}
+
+On the wall, the Gibbons-Hawking-York term needs the trace $\nabla_\alpha r^\alpha$ of the extrinsic curvature of $B$. It has two parts:
+\begin{equation}\label{eq:ghy}\key
+\nabla_\alpha r^\alpha=k_S+r_\alpha\cn{N^\beta}\nabla_\beta\cn{N^\alpha}
+\end{equation}
+The second part, the acceleration of the normal observers, is supplied by the total derivative in \eqref{Rsplit}. The first part is not. It is $k_S$, the extrinsic curvature of the edge $S_t$ inside the sheet, and it has to be added by hand. The buttons under \figref{wall} show the full term and its two parts in turn.
+
+\begin{derivation}{Splitting the trace}
+The metric on the cross-section is $s^{\alpha\beta}=g^{\alpha\beta}+\cn{N^\alpha N^\beta}-r^\alpha r^\beta$, and $k_S=s^{\alpha\beta}\nabla_\alpha r_\beta$. Since $r^\beta r_\beta=1$, the last term contributes nothing:
+\[k_S=\nabla_\alpha r^\alpha+\cn{N^\alpha N^\beta}\nabla_\alpha r_\beta\]
+Differentiating $\cn{N^\beta}r_\beta=0$ along the normal moves the derivative to the other factor:
+\[\cn{N^\alpha N^\beta}\nabla_\alpha r_\beta=-r_\beta\cn{N^\alpha}\nabla_\alpha\cn{N^\beta}\]
+\end{derivation}
+
+\section{Integrating over the wall}
+
+For a wall orthogonal to the sheets, $\nu=0$ in \eqref{nu}, and the volume element factorises just as it did for space-time in \eqref{vol}:
+\begin{equation}\label{eq:sqrth}\blau{21.169}
+\sqrt{h_B}=N\sqrt s
+\end{equation}
+The complete action is therefore
+\begin{equation}\label{eq:Sfull}\blau{21.171}\key
+S=\int dt\left[\int_{\Sigma_t}\!d^3x\,\sqrt h\,N\left(\bar R+K_{ab}K^{ab}-K^2\right)+2\oint_{S_t}\!d^2x\,\sqrt s\,N\,k_S\right]
+\end{equation}
+
+\scene{tiles}{A spherical wall at radius $R$ in Schwarzschild space-time, with one angle left out, so that each circle stands for a sphere. Height is the proper time of static observers. Light rays are not at 45 degrees here.}
+
+Choose ``one tile'' in \figref{tiles}. Its height is $\cn{N\,dt}$ and its base is $\sqrt s\,d^2x$. If the labels rotate, the tile becomes a parallelogram with the same base and height, and its area does not change. The shift drops out once more. Then choose ``the sum''. With $\cn{N}=\sqrt{1-2m/R}$ and $k_S=2N/R$ the strips add up to
+\begin{equation}\label{eq:wallint}
+2\int_B\sqrt{h_B}\,k_S=16\pi(R-2m)\,\Delta t
+\end{equation}
+
+\section{The wall measures mass}
+
+A term $+L$ in the Lagrangian that contains no velocities enters the Hamiltonian as $-L$. So the wall contributes to the Hamiltonian, and this contribution does not vanish on solutions. With $N\to1$ and no shift far away, and with the factor $1/16\pi G_N$ restored, it is an energy. It diverges even for flat space, so the flat value $k_S^0$, for the same sphere in flat space, has to be subtracted:
+\begin{equation}\label{eq:EADM}\blau{21.191}\key
+E_{ADM}=-\frac1{8\pi G_N}\lim_{R\to\infty}\oint_{S_R}\!d^2x\,\sqrt s\left(k_S-k_S^0\right)
+\end{equation}
+For Schwarzschild space-time $k_S^0=2/R$. Before the limit is taken, the expression is
+\begin{equation}\label{eq:ER}
+E(R)=\frac R{G_N}\left(1-\sqrt{1-\frac{2m}R}\right)\;\longrightarrow\;\frac m{G_N}=M
+\end{equation}
+The last reading under \figref{tiles} shows $E(R)$. It decreases towards 1, in units of $M$, as the wall moves outwards. The energy that was missing from the Hamiltonian is found at the edge of space.

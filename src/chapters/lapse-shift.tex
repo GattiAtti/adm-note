@@ -1,0 +1,64 @@
+\title{Lapse and shift}
+\lead{There are two natural ways to leave a point of a sheet: straight up along the normal, or along the curve of fixed label. In general they do not agree, and the ADM variables measure by how much.}
+
+\section{Splitting the time direction}
+
+The normal and the tangent vectors $\ce{E_a}$ together form a basis, so $\ct{\partial_t}$ can be written as a combination of them:
+\begin{equation}\label{eq:split}\blau{21.16}\key
+\ct{(\partial_t)^\alpha}=\cn{N\,N^\alpha}+\cs{E_a^\alpha N^a}
+\end{equation}
+
+\scene{shift}{From the point $y^a$ on the lower sheet, the \purple{normal} and the curve of \orange{fixed label} reach the next sheet at different points. The \green{shift} joins them.}
+
+The coefficient $\cn{N}$ is the \emph{lapse}. The observer who moves along the normal measures the proper time
+\begin{equation}\label{eq:proper}
+d\tau=\cn{N}\,dt
+\end{equation}
+between the sheets $t$ and $t+dt$. A large lapse means that the sheets are far apart.
+
+The components $\cs{N^a}$ are the \emph{shift}. During $dt$ the label $y^a$ has slid along the sheet by $\cs{N^adt}$, compared with the normal. At zero shift the orange arrow falls on the purple one.
+
+\begin{derivation}{Reading off the coefficients}
+Contract \eqref{split} with $\cn{N_\alpha}$, and use $N_\alpha N^\alpha=-1$ and $N_\alpha E_a^\alpha=0$:
+\[\cn{N}=-\cn{N_\alpha}\ct{(\partial_t)^\alpha}\]
+Contract with $g_{\alpha\beta}E_b^\beta$ instead. Now the normal part drops out, and with the induced metric $h_{ab}=g_{\alpha\beta}E_a^\alpha E_b^\beta$
+\[\cs{h_{ab}N^a}=g_{\alpha\beta}\ct{(\partial_t)^\alpha}\ce{E_b^\beta}\]
+\end{derivation}
+
+\begin{remark}{One letter, three meanings}
+It is common to write $N$ for the lapse, $N^\alpha$ for the normal and $N^a$ for the shift. The index tells them apart, and so does the colour.
+\end{remark}
+
+\section{A shift without any geometry}
+
+The shift is a property of the labels, not of the sheets. The cleanest example is flat space-time cut into flat parallel planes, with labels that rotate at angular velocity $\Omega$:
+\begin{equation}\label{eq:rot}
+x^\alpha(t,y^a)=\left(t,\ \ y^1\cos\Omega t-y^2\sin\Omega t,\ \ y^1\sin\Omega t+y^2\cos\Omega t\right)
+\end{equation}
+
+\scene{rotating}{Flat planes with rotating labels. At $\Omega=0$ the curves of fixed label are vertical. Otherwise they are helices, but the planes are the same.}
+
+Differentiating with respect to $t$ gives
+\begin{equation}\label{eq:rotshift}
+\cn{N=1},\qquad\cs{N^a=\Omega\,(-y^2,\ y^1)}
+\end{equation}
+The normal is vertical whatever $\Omega$ is, and the whole rotation sits in the shift. Far from the axis the shift becomes longer than the lapse, and $\ct{\partial_t}$ leaves the light cone. This is allowed. $\ct{\partial_t}$ only says how labels are matched, and nothing has to move along it. The last setting in \figref{shift} shows the same thing.
+
+\section{A lapse that varies from place to place}
+
+Now tilt the planes like the pages of a book, so that they all meet in one line:
+\begin{equation}\label{eq:wedge}
+x^\alpha(t,y^a)=\left(y^1\sinh t,\ y^1\cosh t,\ y^2\right),\qquad y^1>0
+\end{equation}
+
+\scene{wedge}{Tilted planes in flat space-time. They meet in the black line, which is not part of the region. The further away from it you are, the longer the \purple{purple} arrow.}
+
+Here $\ct{\partial_t}$ is orthogonal to the sheets, so the shift vanishes, and its length gives the lapse:
+\begin{equation}\label{eq:wedgelapse}
+\cn{N=y^1},\qquad\cs{N^a=0}
+\end{equation}
+Between the same two sheets, more proper time passes far from the line than close to it. This is Rindler space, and the curves of fixed label are uniformly accelerated observers.
+
+\begin{summary}{In short}
+The lapse says how fast proper time runs from sheet to sheet, and the shift says how the labels slide. Both can be chosen freely, at every point and at every time. They describe the way we cut and label space-time, not space-time itself.
+\end{summary}

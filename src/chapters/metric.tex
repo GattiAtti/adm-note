@@ -1,0 +1,93 @@
+\title{The metric in ADM variables}
+\lead{Lapse, shift and the geometry of the sheets determine the whole space-time metric. All of it can be read off one right-angled triangle.}
+
+\section{Pythagoras with a minus sign}
+
+Take two nearby events, one with coordinates $(t,y^a)$ and one with $(t+dt,y^a+dy^a)$. By the chain rule and \eqref{split} the displacement between them is
+\begin{equation}\label{eq:dx}\blau{21.17}
+\begin{aligned}\cx{dx^\alpha}&=(\cn{N\,N^\alpha}+\cs{E_a^\alpha N^a})\,dt+\ce{E_a^\alpha dy^a}\\&=\cn{N\,N^\alpha dt}+\cs{E_a^\alpha(dy^a+N^adt)}\end{aligned}
+\end{equation}
+
+\scene{line}{The displacement $\cx{dx^\alpha}$ as the long side of a triangle. The readings below it are for $dt=0.1$ and $dy^a=(0.075,-0.03)$, multiplied by 100. The first is the sum of the other two.}
+
+In the second line the two steps inside the sheet are joined into one. This leaves a triangle with a right angle at the tip of the purple arrow, because the normal is orthogonal to the sheet. Its squared sides give the line element:
+\begin{equation}\label{eq:ds2}\blau{21.18}\key
+ds^2=\cn{-N^2dt^2}+\cs{h_{ab}(dy^a+N^adt)(dy^b+N^bdt)}
+\end{equation}
+The minus sign is there because the purple side is timelike. The metric $h_{ab}$ measures lengths and angles inside the sheet:
+\begin{equation}\label{eq:h}\blau{21.19}
+h_{ab}=g_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}
+\end{equation}
+
+\begin{derivation}{Multiplying out}
+Write $\cs{\theta^a=dy^a+N^adt}$. Then
+\[\begin{aligned}ds^2&=g_{\alpha\beta}\left(\cn{N N^\alpha dt}+\ce{E_a^\alpha}\cs{\theta^a}\right)\left(\cn{N N^\beta dt}+\ce{E_b^\beta}\cs{\theta^b}\right)\\&=N^2dt^2\,\underbrace{g_{\alpha\beta}\cn{N^\alpha N^\beta}}_{-1}+2N\,dt\,\cs{\theta^a}\,\underbrace{g_{\alpha\beta}\cn{N^\alpha}\ce{E_a^\beta}}_{0}+\underbrace{g_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}}_{h_{ab}}\cs{\theta^a\theta^b}\end{aligned}\]
+\end{derivation}
+
+\section{The components}
+
+Sorting \eqref{ds2} by differentials gives the components in the coordinates $(t,y^a)$:
+\begin{equation}\label{eq:comp}\blau{21.20}\key
+g_{tt}=-N^2+h_{ab}N^aN^b,\qquad g_{at}=h_{ab}N^b\equiv N_a,\qquad g_{ab}=h_{ab}
+\end{equation}
+
+\scene{comp}{A metric component is the scalar product of two basis vectors. The basis is $\ct{\partial_t}$, $\ce{E_1}$, $\ce{E_2}$, and the grey tile is spanned by the last two.}
+
+Each formula is a statement about the arrows:
+\begin{itemize}
+\item $g_{tt}$ is the squared length of the orange arrow, the purple side with a minus sign and the green side with a plus sign. It turns positive once the orange arrow leaves the light cone.
+\item $g_{at}$ is orange times grey. The purple part is orthogonal to grey and drops out, so only the shift is left.
+\item $g_{ab}$ is grey times grey, the induced metric.
+\end{itemize}
+
+In $3+1$ dimensions the count is $10=6+1+3$: ten components of $g_{\alpha\beta}$ against six of $h_{ab}$, one lapse and three components of the shift. Nothing is lost.
+
+\section{The inverse metric and the normal}
+
+Solve \eqref{split} for the normal. Its components are $N^t=1/N$ and $-N^a/N$ along $y^a$. The inverse metric splits into a part along the normal and a part inside the sheet:
+\begin{equation}\label{eq:invsplit}
+g^{\alpha\beta}=-\cn{N^\alpha N^\beta}+h^{ab}\ce{E_a^\alpha E_b^\beta}
+\end{equation}
+Inserting the components gives
+\begin{equation}\label{eq:inv}\blau{21.21}
+g^{tt}=-N^{-2},\qquad g^{at}=N^{-2}N^a,\qquad g^{ab}=h^{ab}-N^{-2}N^aN^b
+\end{equation}
+Compare this with \eqref{comp}. The lower components $g_{ab}$ are plain $h_{ab}$, but the upper ones are not plain $h^{ab}$. The figure shows why.
+
+\scene{inverse}{The coordinates drawn as surfaces: sheets of constant $t$ and upright walls of constant $y^1$ and $y^2$. With a shift, the \purple{purple} arrow crosses the walls.}
+
+A covector such as $\partial_\alpha t$ is best seen as a stack of surfaces that counts how many of them an arrow crosses. For the normal this gives
+\begin{equation}\label{eq:normal}\blau{21.22, 21.23}\key
+\cn{N_\alpha=-N\,\partial_\alpha t}\qquad\Leftrightarrow\qquad\cn{N_t=-N},\quad\cn{N_a=0}
+\end{equation}
+and for the tangent vectors
+\begin{equation}\label{eq:Ecomp}\blau{21.24}
+\ce{E_a^t}=0,\qquad\ce{E_a^b}=\delta_a^b
+\end{equation}
+In \eqref{normal} the symbol $\cn{N_a=0}$ belongs to the normal and says that it is orthogonal to the sheet. It is not the shift with its index lowered.
+
+\begin{derivation}{The factor in front of the gradient}
+Put $\cn{N_\alpha}=c\,\partial_\alpha t$ and normalise:
+\[-1=g^{\alpha\beta}\cn{N_\alpha N_\beta}=c^2g^{tt}=-\frac{c^2}{N^2}\quad\Rightarrow\quad c=\pm N\]
+The normal has to point to the future, $N^t>0$:
+\[N^t=g^{t\alpha}\cn{N_\alpha}=c\,g^{tt}=-\frac c{N^2}>0\quad\Rightarrow\quad c=-N\]
+\end{derivation}
+
+\begin{derivation}{Checking one entry of the inverse}
+\[g^{tt}g_{tt}+g^{ta}g_{at}=-N^{-2}(-N^2+N_aN^a)+N^{-2}N^aN_a=1\]
+\end{derivation}
+
+\section{The volume element}
+
+\scene{volume}{A coordinate cell $dt\,dy^1dy^2$. The \orange{orange} box is slanted by the shift. The \purple{purple} box has the same floor and upright sides.}
+
+Volume is floor times height. The floor has area $\sqrt h\,dy^1dy^2$, and the height along the normal is $\cn{N\,dt}$:
+\begin{equation}\label{eq:vol}\blau{21.25}\key
+\sqrt g=N\sqrt h
+\end{equation}
+The slanted box is the upright one pushed sideways, like a sheared deck of cards. Its volume is the same, so the shift does not appear. In $3+1$ dimensions the floor is a three-dimensional cell and the argument does not change.
+
+\begin{derivation}{The same argument for the determinant}
+Here $\sqrt g$ stands for $\sqrt{|\det g_{\alpha\beta}|}$. In the matrix of components, subtract $N^a$ times row $a$ from the first row. This is the sideways push, and it does not change the determinant:
+\[\det\begin{pmatrix}-N^2+N_cN^c&N_b\\N_a&h_{ab}\end{pmatrix}=\det\begin{pmatrix}-N^2&0\\N_a&h_{ab}\end{pmatrix}=-N^2\det h_{ab}\]
+\end{derivation}

@@ -1,0 +1,65 @@
+\title{Einstein's equations, split}
+\lead{With space-time cut into sheets, Einstein's equations fall apart into two groups. Some say which spaces are allowed at one moment. The others say what the next moment looks like.}
+
+\section{What are the initial data?}
+
+In mechanics the initial data are a position and a velocity. Here the position is the metric $h_{ab}$ of one sheet. By \eqref{K} its rate of change along the normals is the extrinsic curvature $K_{ab}$. So the initial data are a pair $(h_{ab},K_{ab})$. The lapse and the shift are not part of the data, because they only say how the next sheet is reached.
+
+\section{Four equations without a second time derivative}
+
+The Gauss-Codazzi equations relate the curvature of space-time to the curvature $\bar R$ of a sheet and to $K_{ab}$. For two kinds of components of the Einstein tensor they give a complete answer:
+\begin{equation}\label{eq:GNN}\blau{21.1}
+\begin{aligned}G_{\alpha\beta}\cn{N^\alpha N^\beta}&=\tfrac12\left(\bar R+K^2-K_{ab}K^{ab}\right)\\G_{\alpha\beta}\ce{E_a^\alpha}\cn{N^\beta}&=\bar\nabla_bK^b{}_a-\bar\nabla_aK\end{aligned}
+\end{equation}
+The right-hand sides contain only $h_{ab}$, $K_{ab}$ and their derivatives \emph{along} the sheet. No derivative of $K_{ab}$ in the time direction appears. So these components of Einstein's equations do not move anything forward. They restrict the data on a single sheet:
+\begin{equation}\label{eq:constraints}\blau{21.2}\key
+\begin{aligned}\bar R+K^2-K_{ab}K^{ab}&=16\pi G_N\,T_{\alpha\beta}\cn{N^\alpha N^\beta}\\\bar\nabla_bK^b{}_a-\bar\nabla_aK&=8\pi G_N\,T_{\alpha\beta}\ce{E_a^\alpha}\cn{N^\beta}\end{aligned}
+\end{equation}
+The first is the \emph{Hamiltonian constraint}, and the second is the \emph{momentum constraint}. In $3+1$ dimensions these are $1+3=4$ equations.
+
+\section{The Hamiltonian constraint as a surface}
+
+In empty space the first constraint reads
+\begin{equation}\label{eq:vac}
+\bar R=K_{ab}K^{ab}-K^2
+\end{equation}
+Space may be curved, and it may be bent, but the two have to match. In two space dimensions we can draw all possibilities. At one point choose $h_{ab}=\delta_{ab}$. A symmetric $K_{ab}$ has three components, and
+\begin{equation}\label{eq:cone}
+K_{ab}K^{ab}-K^2=\tfrac12(K_{11}-K_{22})^2+2K_{12}^2-\tfrac12K^2
+\end{equation}
+
+\scene{constraint}{Every point of this space is one possible $K_{ab}$. The vertical axis is the trace $K$. For a given curvature $\bar R$, the vacuum constraint allows only the points of the purple surface. Move the \orange{marked point} with the last two sliders.}
+
+The trace enters with a minus sign, so the allowed values form a hyperboloid, like the mass shell of a particle. For $\bar R=0$ it is a cone. For negative $\bar R$ it falls into two sheets, and $K$ cannot vanish: such a space has to expand or contract.
+
+That minus sign belongs to every space, not just to this example. It is the reason why the DeWitt metric, which appears in \chapref{boundaries}, is not positive definite.
+
+\begin{example}{Two checks in flat space-time}
+Flat space-time solves the vacuum equations, so every sheet in it must satisfy \eqref{vac}.
+
+The hyperboloids of \chapref{curvature} have $\bar R=-2/t^2$ and $K_{ab}=h_{ab}/t$. Then $K_{ab}K^{ab}-K^2=2/t^2-4/t^2=-2/t^2$, as required. Their expansion pays for their negative curvature.
+
+The hill of \chapref{example} has $K_{ab}=N\,\partial_a\partial_bf$, and the constraint gives its curvature without any further work:
+\[\bar R=-2N^4\det(\partial_a\partial_bf)\]
+On top of the hill the determinant is positive, so $\bar R$ is negative. In Euclidean space the top of a hill has positive curvature. The sign is reversed because the normal is timelike.
+\end{example}
+
+\section{Six equations that move space forward}
+
+The remaining components do contain the time derivative of $K_{ab}$. Together with \eqref{hdot} they form a first-order system. In empty space it reads
+\begin{equation}\label{eq:evol}\key
+\begin{aligned}\partial_th_{ab}&=2NK_{ab}+\cs{L_Nh_{ab}}\\\partial_tK_{ab}&=\bar\nabla_a\bar\nabla_bN-N\left(\bar R_{ab}+K\,K_{ab}-2K_{ac}K^c{}_b\right)+\cs{L_NK_{ab}}\end{aligned}
+\end{equation}
+Matter and a cosmological constant add the term $+N\,R_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}$ on the right, with the Ricci tensor taken from Einstein's equations.
+
+Each term has a job. The lapse sets the pace, and a lapse that varies in space bends the next sheet by itself, through $\bar\nabla_a\bar\nabla_bN$. The shift appears only in Lie derivatives, because it does no more than move the labels. The curvature $\bar R_{ab}$ is the ``force''.
+
+\begin{example}{The hyperboloids once more}
+With $\cn{N}=1$ and no shift, let $\hat h_{ab}=\mathrm{diag}(1,\sinh^2\chi)$, so that $h_{ab}=t^2\hat h_{ab}$, $K_{ab}=t\,\hat h_{ab}$ and $\bar R_{ab}=-\hat h_{ab}$. The right-hand side of the second equation is $-(-1+2-2)\,\hat h_{ab}=\hat h_{ab}$, and so is $\partial_tK_{ab}$.
+\end{example}
+
+\section{Do the constraints survive?}
+
+If the constraints hold on one sheet and \eqref{evol} is used to go forward, they hold on every later sheet. This follows from the Bianchi identity $\nabla^\alpha G_{\alpha\beta}=0$. So the constraints have to be solved once, for the initial data, and afterwards they can serve as a test of the calculation. The simulations of \chapref{evolution} use them in exactly this way.
+
+There are also no equations for the lapse and the shift. That is not a gap. It reflects the freedom to choose coordinates, and the next chapter shows that the choice matters in practice.

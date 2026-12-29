@@ -1,0 +1,68 @@
+\title{Letting space evolve}
+\lead{Give one sheet, solve the constraints on it, choose a lapse and a shift, and step forward. Each simulation below does this in your browser, and in each the choice of slicing has a different purpose.}
+
+The recipe is always the same:
+\begin{enumerate}
+\item choose data $(h_{ab},K_{ab})$ that satisfy the constraints \eqref{constraints};
+\item choose the lapse and the shift;
+\item step forward with the evolution equations \eqref{evol};
+\item use the constraints, which are no longer imposed, to measure the error.
+\end{enumerate}
+
+\section{A wormhole that closes}
+
+Start with the simplest choices. Space is a two-dimensional surface, released from rest, and space-time is empty except for a cosmological constant $\Lambda=-1/\ell^2$. In $2+1$ dimensions the vacuum equations are then $R_{\alpha\beta}=2\Lambda g_{\alpha\beta}$.
+
+With $K_{ab}=0$ the momentum constraint is satisfied, and the Hamiltonian constraint becomes a condition on the shape alone:
+\begin{equation}\label{eq:btzdata}
+h_{ab}dy^ady^b=d\rho^2+q(\rho)^2d\varphi^2,\qquad\bar R=2\Lambda\quad\Leftrightarrow\quad q''=\frac q{\ell^2}
+\end{equation}
+Starting from a narrowest circle of radius $r_+$, the solution widens on both sides. It is a wormhole. For the slicing take $\cn{N}=1$ and $\cs{N^a}=0$, the sheets of freely falling observers.
+
+\live{btz}{A wormhole released from rest. The surface is the sheet at time $t$, and the wire is the sheet at $t=0$. Drag to turn it.}
+
+The throat shrinks, and at $t=\pi\ell/2$ every circle has shrunk to a point. The horizon keeps its size. The result is a known space-time, the black hole of Bañados, Teitelboim and Zanelli, although nothing in the calculation refers to it. In these coordinates it is
+\begin{equation}\label{eq:btz}
+ds^2=-dt^2+\cos^2\!t\left(d\rho^2+r_+^2\cosh^2\!\rho\,d\varphi^2\right)\qquad(\ell=1)
+\end{equation}
+and its mass is $M=r_+^2/\ell^2$ in units with $8G_N=1$.
+
+\section{Two waves, and why the lapse matters}
+
+Now give up all symmetry. Space is a torus that carries two waves of a massless scalar field $\psi$, again with $\Lambda=-1/\ell^2$. We use units with $8\pi G_N=1$ and write $\Pi=\cn{N^\alpha}\partial_\alpha\psi$ for the rate of change along the normal. The constraints are now real equations to solve. A convenient way is to choose the conformal shape of space freely and to compute its scale:
+\begin{equation}\label{eq:conf}
+h_{ij}=e^{2u}\delta_{ij},\qquad\partial^2W_i=\hat\Pi\,\partial_i\psi,\qquad-2\partial^2u-2\Lambda e^{2u}-e^{-2u}\left(\hat A^2+\hat\Pi^2\right)=|\partial\psi|^2
+\end{equation}
+Here $\hat\Pi=e^{2u}\Pi$ is chosen freely, and $\hat A_{ij}=\partial_iW_j+\partial_jW_i-\delta_{ij}\,\partial_kW_k$ is the extrinsic curvature, built so that the momentum constraint holds.
+
+With $\cn{N}=1$ this run would fail. Freely falling observers are focused by the matter between them. They run into each other, and the sheets fold over while space-time is still perfectly regular. The cure is a lapse that lets time run more slowly where matter gathers. Demanding that $K$ has the same value everywhere on a sheet gives an equation for it, to be solved at every step:
+\begin{equation}\label{eq:cmc}
+\bar\nabla^2N-N\left(K_{ij}K^{ij}+\Pi^2-2\Lambda\right)=\partial_tK
+\end{equation}
+
+\live{waves}{Two waves on a torus. The left view is the whole space-time, built forwards and backwards from one given sheet. The right view is space at the chosen time, raised where it is stretched.}
+
+Space expands from a big bang and falls back into a big crunch. Each run stops when $|K|=10/\ell$. A freely falling observer has at most $0.2\,\ell$ of proper time left beyond that point, so only thin caps are missing.
+
+\section{A shell that becomes a black hole}
+
+The last example is in $3+1$ dimensions, with spherical symmetry. A shell of scalar field falls inwards, and there is no black hole at the start. Here the shift does the main work. Choose the slicing so that every sheet is flat space:
+\begin{equation}\label{eq:pg}
+ds^2=\cn{-N^2dt^2}+(dR+\cs{N v\,dt})^2+R^2d\Omega^2,\qquad v=\sqrt{\frac{2m}R}
+\end{equation}
+in units with $G_N=c=1$. Then $\bar R=0$, and all of gravity sits in the extrinsic curvature, or equally in the function $m(t,R)$, the mass inside the radius $R$. The constraints determine $m$ on the first sheet:
+\begin{equation}\label{eq:mprime}
+m'=4\pi R^2\left[\tfrac12(\Pi^2+\Phi^2)+v\,\Pi\Phi\right],\qquad\Phi=\psi'
+\end{equation}
+
+\live{collapse}{A shell of scalar field collapses. Left: the space-time cut open, with time running upwards and outgoing light rays as thin lines. Right: the ratio $2m/R$. Where it is larger than 1, light cannot move outwards.}
+
+When the field has gone, what remains is $\cn{N}=1$ and constant $m=M$. With $dT=dt-v\,dR/(1-v^2)$ the metric \eqref{pg} becomes the Schwarzschild solution
+\begin{equation}\label{eq:ss}
+ds^2=-\left(1-\frac{2M}R\right)dT^2+\frac{dR^2}{1-2M/R}+R^2d\Omega^2
+\end{equation}
+The sheets of constant $t$ pass smoothly through the horizon, where the time $T$ breaks down. Try a weak shell as well. Below a certain strength it passes through the centre and disperses, and flat space returns.
+
+\begin{summary}{What the three runs show}
+The physics is in the data and in the equations. The slicing decides what you get to see of it: sheets of free fall end soon, sheets of constant $K$ adapt to the matter, and flat sheets pass smoothly through a horizon. All three are legitimate, and they differ only in $\cn{N}$ and $\cs{N^a}$.
+\end{summary}

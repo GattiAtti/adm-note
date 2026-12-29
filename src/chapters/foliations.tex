@@ -1,0 +1,70 @@
+\title{Sheets and labels}
+\lead{A foliation tells you which sheet an event lies on. To say where on the sheet it lies, every sheet needs coordinates, and the coordinates of different sheets have to be tied together.}
+
+\section{Two foliations you already know}
+
+Leave time aside for a moment and take ordinary Euclidean space, $ds^2=dX^2+dY^2+dZ^2$. Spheres around the origin fill it, and so do cylinders around an axis. Both are foliations, with the radius in the role of $t$.
+
+\scene{spheres}{Euclidean space foliated by spheres, with one quarter cut away. The \orange{orange} lines join points with the same angles. The marked point has $\theta=\pi/2$.}
+
+Spherical coordinates give every point three numbers:
+\begin{equation}\label{eq:sph}
+x^\alpha(t,\theta,\varphi)=t\,(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta)
+\end{equation}
+The first number says which sphere, and the other two say where on it. Now use only part of the freedom:
+
+\begin{itemize}
+\item Fix $t=t_0$ and let the angles run. You get one whole sphere of radius $t_0$.
+\item Fix the angles and let $t$ run. You get one radial line, which joins points with the same angles on successive spheres.
+\end{itemize}
+
+Cylinders work in the same way, with labels $(\varphi,z)$:
+\begin{equation}\label{eq:cyl}
+x^\alpha(t,\varphi,z)=(t\cos\varphi,\ t\sin\varphi,\ z)
+\end{equation}
+
+\scene{cylinders}{The same space foliated by cylinders around the $Z$ axis. Here $\ce{E_1}$ goes around the cylinder and $\ce{E_2}$ goes along it.}
+
+The space is the same in both cases. Only the way of cutting it differs. Compare the numbers under the two models as you change the radius. On the sphere both components of $K_{ab}$ grow, and on the cylinder one of them stays zero. \chapref{curvature} explains why.
+
+\section{The general map}
+
+For sheets of any shape in any space-time, write the same thing with general labels $y^a$:
+\begin{equation}\label{eq:map}\blau{21.10}\key
+x^\alpha=x^\alpha(t,y^a)
+\end{equation}
+Give a time $t$ and a label $y^a$, and you get back one event. In the models $a=1,2$; in $3+1$ dimensions $a=1,2,3$. Holding $t$ fixed gives a map from an abstract label space $\Sigma$ onto one sheet:
+\begin{equation}\label{eq:embed}\blau{21.11, 21.12}
+x^\alpha_{t_0}(y^a):=x^\alpha(t_0,y^a),\qquad x_{t_0}:\Sigma\to\Sigma_{t_0}\subset M
+\end{equation}
+
+\scene{embed}{The flat sheet at the bottom is $\Sigma$, a space of labels and nothing more. Each time $t$ places it in space-time once. The yellow square is one patch of labels and its two images.}
+
+\section{The same place at a later time}
+
+Now hold the label fixed and let the time run:
+\begin{equation}\label{eq:fixedlabel}\blau{21.13}
+\ct{x^\alpha_{y_0}(t):=x^\alpha(t,y_0^a)}
+\end{equation}
+This curve joins the points that carry the same label on successive sheets. It defines what ``the same place at a later time'' means. For the spheres there was a natural answer, the radial lines. In general there is none, and the geometry does not supply one. You have to choose it.
+
+\scene{curves}{Curves of fixed label between two sheets. Move the slider: the sheets stay where they are, but the labels are carried across them differently.}
+
+The map has two kinds of tangent vectors. Changing a label at fixed time moves you inside the sheet, and changing the time at fixed label moves you along the \orange{orange} curve:
+\begin{equation}\label{eq:tangents}\blau{21.14, 21.15}\key
+\ce{E_a^\alpha=\left(\frac{\partial x^\alpha}{\partial y^a}\right)_t},\qquad\ct{(\partial_t)^\alpha=\left(\frac{\partial x^\alpha}{\partial t}\right)_y}
+\end{equation}
+Along the sheet $t$ does not change, and along the orange curve it grows at unit rate:
+\begin{equation}\label{eq:rates}
+\ce{E_a^\alpha}\partial_\alpha t=0,\qquad\ct{(\partial_t)^\alpha}\partial_\alpha t=1
+\end{equation}
+
+\section{The whole picture}
+
+\scene{full}{Four sheets with their grids, and 25 curves of fixed label. The three thick curves pass through the marked event: along each of them only one of $\ct{t}$, $\cx{y^1}$, $\cy{y^2}$ varies.}
+
+The map $x^\alpha(t,y^1,y^2)$ has three arguments. Letting one of them run while the others are held fixed gives three families of curves. Since every curve of fixed label meets every sheet exactly once, each event of the region lies on one sheet and on one such curve. That is what makes $(t,y^a)$ good coordinates. The region then has the form of a time interval times $\Sigma$.
+
+\begin{remark}{When does it fail?}
+The three vectors $\ct{\partial_t}$, $\ce{E_1}$, $\ce{E_2}$ have to be linearly independent. The spheres show how this can go wrong: at $t=0$ all labels sit at the same point, and the coordinates break down there although the space does not.
+\end{remark}

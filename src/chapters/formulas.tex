@@ -1,0 +1,63 @@
+\title{Formulas and conventions}
+\lead{The results of all chapters, and the signs they depend on.}
+
+\section{Conventions}
+
+\begin{itemize}
+\item The signature is $(-,+,+,+)$. Greek indices belong to space-time and Latin indices to the sheet.
+\item The unit normal points to the future, $\cn{N_\alpha N^\alpha}=-1$ and $\cn{N_\alpha}=-N\partial_\alpha t$.
+\item The extrinsic curvature has the sign $K_{ab}=+E_a^\alpha E_b^\beta\nabla_\alpha N_\beta$. It is positive when the normals spread apart, so $K>0$ means expansion. Many texts on numerical relativity use the opposite sign.
+\item The Riemann tensor is defined by $[\nabla_\alpha,\nabla_\beta]V^\gamma=R^\gamma{}_{\delta\alpha\beta}V^\delta$, and the Ricci tensor by $R_{\alpha\beta}=g^{\gamma\delta}R_{\gamma\alpha\delta\beta}$. A sphere then has positive curvature.
+\item A bar marks quantities that belong to the metric $h_{ab}$ of the sheet: $\bar\nabla$, $\bar\Gamma$, $\bar R$.
+\item The Einstein-Hilbert action is $\int d^4x\,\sqrt g\,R$, without the factor $1/16\pi G_N$ unless it is written.
+\end{itemize}
+
+\section{Geometry of the sheets}
+
+\begin{equation}
+\ct{(\partial_t)^\alpha}=\cn{N\,N^\alpha}+\cs{E_a^\alpha N^a},\qquad\ce{E_a^\alpha}=\frac{\partial x^\alpha}{\partial y^a},\qquad h_{ab}=g_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}
+\end{equation}
+\begin{equation}
+ds^2=\cn{-N^2dt^2}+\cs{h_{ab}(dy^a+N^adt)(dy^b+N^bdt)}
+\end{equation}
+\begin{equation}
+g_{tt}=-N^2+N_aN^a,\quad g_{at}=N_a,\quad g_{ab}=h_{ab},\qquad\sqrt g=N\sqrt h
+\end{equation}
+\begin{equation}
+g^{tt}=-N^{-2},\quad g^{at}=N^{-2}N^a,\quad g^{ab}=h^{ab}-N^{-2}N^aN^b
+\end{equation}
+\begin{equation}
+K_{ab}=\ce{E_a^\alpha E_b^\beta}\nabla_\alpha\cn{N_\beta}=\frac1{2N}\left(\dot h_{ab}-\bar\nabla_aN_b-\bar\nabla_bN_a\right),\qquad K=h^{ab}K_{ab}=\nabla_\alpha\cn{N^\alpha}
+\end{equation}
+
+\section{Einstein's equations}
+
+\begin{equation}
+\bar R+K^2-K_{ab}K^{ab}=16\pi G_N\,T_{\alpha\beta}\cn{N^\alpha N^\beta},\qquad\bar\nabla_bK^b{}_a-\bar\nabla_aK=8\pi G_N\,T_{\alpha\beta}\ce{E_a^\alpha}\cn{N^\beta}
+\end{equation}
+\begin{equation}
+\partial_tK_{ab}=\bar\nabla_a\bar\nabla_bN-N\left(\bar R_{ab}+K\,K_{ab}-2K_{ac}K^c{}_b-R_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}\right)+\cs{L_NK_{ab}}
+\end{equation}
+
+\section{Action and energy}
+
+\begin{equation}
+S=\int dt\left[\int_{\Sigma_t}\!d^3x\,\sqrt h\,N\left(\bar R+K_{ab}K^{ab}-K^2\right)+2\oint_{S_t}\!d^2x\,\sqrt s\,N\,k_S\right]
+\end{equation}
+\begin{equation}
+\pi^{ab}=\sqrt h\left(K^{ab}-h^{ab}K\right),\qquad E_{ADM}=-\frac1{8\pi G_N}\lim_{R\to\infty}\oint_{S_R}\!d^2x\,\sqrt s\left(k_S-k_S^0\right)
+\end{equation}
+
+\section{The examples}
+
+All of these foliate flat space or flat space-time.
+
+\begin{tabular}
+Foliation & $\cn{N}$ & $\cs{N^a}$ & $h_{ab}$ & $K_{ab}$ \\
+Spheres (Euclidean) & $1$ & $0$ & $t^2\,\mathrm{diag}(1,\sin^2\theta)$ & $h_{ab}/t$ \\
+Cylinders (Euclidean) & $1$ & $0$ & $\mathrm{diag}(t^2,1)$ & $\mathrm{diag}(t,0)$ \\
+Planes, rotating labels & $1$ & $\Omega(-y^2,y^1)$ & $\delta_{ab}$ & $0$ \\
+Tilted planes & $y^1$ & $0$ & $\delta_{ab}$ & $0$ \\
+Hyperboloids & $1$ & $0$ & $t^2\,\mathrm{diag}(1,\sinh^2\chi)$ & $h_{ab}/t$ \\
+Curved sheet $T=t+f$ & $(1-|\partial f|^2)^{-1/2}$ & $-N^2f_a$ & $\delta_{ab}-f_af_b$ & $N\partial_a\partial_bf$ \\
+\end{tabular}

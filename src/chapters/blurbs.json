@@ -1,0 +1,10 @@
+{"slices": "What it means to read a space-time as space changing in time, and which sheets qualify as space.",
+ "foliations": "Spheres and cylinders first, then curved sheets: the map $x^\\alpha(t,y^a)$ and its three families of curves.",
+ "lapse-shift": "Two ways to leave a point, and the numbers $\\cn{N}$ and $\\cs{N^a}$ that measure the difference.",
+ "metric": "Pythagoras with a minus sign. The components, the inverse and the volume element, all read off one triangle.",
+ "curvature": "How a sheet bends in space-time, why this is the rate of change of its geometry, and two derivations of the formula.",
+ "example": "A single curved sheet carried upwards needs lapse, shift and curvature at once.",
+ "constraints": "Four of the ten equations restrict the initial data, and the other six move them forward.",
+ "evolution": "Three simulations that solve the equations in your browser: a wormhole, two waves, and a collapsing shell.",
+ "boundaries": "The gravitational action in ADM form, what a timelike wall adds to it, and how the wall measures mass.",
+ "formulas": "Everything on one page, with the signs used here."}

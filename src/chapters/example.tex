@@ -1,0 +1,50 @@
+\title{One example with everything}
+\lead{The examples so far isolated one quantity at a time. This one uses lapse, shift and extrinsic curvature together, and every step can be done by hand.}
+
+Take any curved surface $T=f(X,Y)$ in flat space-time and move it straight up:
+\begin{equation}\label{eq:hill}
+x^\alpha(t,y^a)=\left(t+f(y^1,y^2),\ y^1,\ y^2\right),\qquad t(x^\alpha)=T-f(X,Y)
+\end{equation}
+
+\scene{curved}{The hill $f=A\,e^{-X^2-Y^2}$, drawn for different heights $A$ and at three points. At height zero this is the flat slicing, with $\cn{N}=1$, no shift and no curvature.}
+
+Write $f_a=\partial f/\partial y^a$ and $|\partial f|^2=f_1^2+f_2^2$. The sheet is spacelike as long as $|\partial f|<1$.
+
+\section{The tangent vectors}
+
+\begin{equation}\label{eq:hilltan}
+\ct{(\partial_t)^\alpha}=(1,0,0),\qquad\ce{E_1^\alpha}=(f_1,1,0),\qquad\ce{E_2^\alpha}=(f_2,0,1)
+\end{equation}
+The curves of fixed label are vertical, but the sheets are not horizontal. So $\ct{\partial_t}$ is not normal to them, and there has to be a shift.
+
+\section{Metric, lapse and shift}
+
+The scalar products of the three arrows are
+\begin{equation}\label{eq:hillmet}
+g_{tt}=-1,\qquad g_{at}=N_a=-f_a,\qquad h_{ab}=\delta_{ab}-f_af_b
+\end{equation}
+The normal is $\cn{N_\alpha=-N\partial_\alpha t=N\,(-1,f_1,f_2)}$, and its normalisation gives the lapse. Raising the index of $N_a$ with $h^{ab}=\delta^{ab}+N^2f_af_b$ gives the shift:
+\begin{equation}\label{eq:hillN}\key
+\cn{N=\frac1{\sqrt{1-|\partial f|^2}}},\qquad\cs{N^a=-N^2f_a}
+\end{equation}
+The green arrow points downhill. The purple arrow leans uphill, and the shift brings its tip back to the vertical line. A check with \eqref{comp}: $-N^2+N_aN^a=-N^2+N^2|\partial f|^2=-1=g_{tt}$.
+
+The volume element is that of flat space, as it must be: $\sqrt h=\sqrt{1-|\partial f|^2}=1/N$, so $\sqrt g=N\sqrt h=1$.
+
+\section{Extrinsic curvature}
+
+The induced metric does not depend on $t$, so in \eqref{K} only the shift term is left:
+\begin{equation}\label{eq:hillK}\key
+K_{ab}=-\frac1{2N}\left(\cs{\bar\nabla_aN_b+\bar\nabla_bN_a}\right)=N\,\partial_a\partial_bf
+\end{equation}
+So $K_{ab}$ measures the second derivatives of the shape. It is negative on top of the hill, where the normals converge, and it has one positive direction where the surface turns upwards again.
+
+\begin{derivation}{The covariant derivative of the shift}
+With $N_a=-f_a$ and $\bar\Gamma^c_{ab}f_c=-N^2|\partial f|^2\,\partial_a\partial_bf$,
+\[\bar\nabla_aN_b=-\partial_a\partial_bf\,(1+N^2|\partial f|^2)=-N^2\,\partial_a\partial_bf\]
+because $1+N^2|\partial f|^2=N^2$. Dividing by $-N$ gives \eqref{hillK}.
+\end{derivation}
+
+\begin{remark}{Nothing moves, and yet the shift bends}
+In the rotating example the shift was a rigid motion and dropped out of $K_{ab}$. Here $\dot h_{ab}=0$, and the shift supplies all of $K_{ab}$. Seen from the normal observers space does change. The sliding labels hide it by compensating the change exactly.
+\end{remark}

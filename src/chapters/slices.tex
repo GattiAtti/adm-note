@@ -1,0 +1,50 @@
+\title{Why slice space-time?}
+\lead{Einstein's equations do not mention a ``now''. To ask what happens next, we first have to say what space is at one moment.}
+
+In mechanics you give positions and velocities at one time, and the equations of motion do the rest. We would like to use general relativity in the same way: give the geometry of space at one moment, and compute the geometry of space-time after it. The equations $G_{\alpha\beta}=8\pi G_NT_{\alpha\beta}$ do not come in this form. They treat all four coordinates alike, and no direction is singled out as time.
+
+The ADM formalism singles one out by hand. It cuts space-time into a stack of spacelike sheets, calls each sheet ``space at time $t$'', and rewrites everything in terms of quantities that live on the sheets. The cut is a choice, and much of the formalism is about keeping track of that choice, so that no physical result depends on it.
+
+\section{A function that labels the sheets}
+
+Take a function $t(x^\alpha)$ on space-time. All events where it has the same value form one sheet:
+\begin{equation}\label{eq:sheet}\blau{21.9}
+\Sigma_{t_0}=\{x^\alpha:\ t(x^\alpha)=t_0\}
+\end{equation}
+An event has only one value of $t$, so the sheets never cross. Such a stack of sheets is called a \emph{foliation}.
+
+\scene{slices}{Three sheets of a foliation. The \purple{purple} arrows are the unit normals $\cn{N^\alpha}$, the cones are light cones, and the grey arrow $v^\alpha$ lies in the top sheet.}
+
+A vector $v^\alpha$ that lies in a sheet does not change $t$. So $\partial_\alpha t$ is orthogonal to the sheet, and the normal is proportional to it:
+\begin{equation}\label{eq:normaldir}
+v^\alpha\partial_\alpha t=0\qquad\Rightarrow\qquad\cn{N_\alpha}\sim\partial_\alpha t
+\end{equation}
+
+\begin{derivation}{Why the gradient is normal}
+Take any curve $x^\alpha(\lambda)$ inside one sheet, with tangent $v^\alpha=dx^\alpha/d\lambda$. Along it $t$ keeps the value $t_0$:
+\[0=\frac{d}{d\lambda}\,t(x(\lambda))=v^\alpha\partial_\alpha t\]
+The normal is orthogonal to all these $v^\alpha$. Up to a factor there is only one such covector at each point, so it must be $\partial_\alpha t$.
+\end{derivation}
+
+\section{Which sheets count as space?}
+
+Not every function $t$ will do. Two events of the same sheet should not be able to influence each other at once, so every direction in the sheet has to be spacelike. Equivalently, the normal has to be timelike. We normalise it and let it point to the future:
+\begin{equation}\label{eq:norm}
+\cn{N_\alpha N^\alpha}=-1
+\end{equation}
+
+In \figref{slices} the normals lean the same way as the sheet slopes. This looks wrong at first, but orthogonality uses the space-time metric, not the angles of the drawing. The steeper the sheet, the closer its normal comes to the light cone. A sheet that touched the cone would be null, and it could no longer be called space.
+
+You can read the normal as the four-velocity of an observer for whom this sheet is, close by, the set of simultaneous events. These observers will do much of the work in the next chapters.
+
+\section{What has to be found}
+
+A stack of sheets is not yet a description of space-time. We need to know three things, and each has a chapter of its own:
+
+\begin{enumerate}
+\item how points on different sheets are matched to each other (\chapref{foliations}),
+\item how far apart the sheets are, and how the matching slides along them (\chapref{lapse-shift} and \chapref{metric}),
+\item how each sheet is bent inside space-time (\chapref{curvature} and \chapref{example}).
+\end{enumerate}
+
+With these in hand Einstein's equations fall into two groups (\chapref{constraints}) and can be solved forward in time (\chapref{evolution}). \chapref{boundaries} looks at the action, and at what happens where space has an edge.
