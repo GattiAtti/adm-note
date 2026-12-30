@@ -127,36 +127,93 @@ What is $\cs{A_0}$ at the next moment? No equation says so. We have to supply it
 
 \scene{freepot}{A magnetic field at rest, held by a steady current that is not drawn, without any electric field. The green hill below is the function $\cs{A_0}$, which we choose. By \eqref{maxevol} the blue arrows of $\cx{A_a}$ change at the rate $\partial_a\cs{A_0}$, that is, up the slope of the hill. The pale lines are their initial values. Press Play and watch the readings, taken at the black point: $\cx{A_a}$ changes, but $\ct{E^a}$, $\cy{B^a}$ and the integral of $\cx{A_a}\,dy^a$ around the loop $C$ do not.}
 
-Two solutions with the same data differ by a \emph{gauge transformation}, with some function $\Psi(t,y)$:
+Two solutions with the same data differ by a \emph{gauge transformation}, with some function $\cs{\Psi}(t,y)$:
 \begin{equation}\label{eq:maxgauge}\key
-\cx{A_a}\rightarrow\cx{A_a}+\partial_a\Psi,\qquad\cs{A_0}\rightarrow\cs{A_0}+\dot\Psi,\qquad\ct{E^a},\ \cy{B^a}\ \ \text{unchanged}
+\cx{A_a}\rightarrow\cx{A_a}+\partial_a\cs{\Psi},\qquad\cs{A_0}\rightarrow\cs{A_0}+\cs{\dot\Psi},\qquad\ct{E^a},\ \cy{B^a}\ \ \text{unchanged}
 \end{equation}
-In the figure $\Psi=t\,\cs{A_0}$. The freedom in $\cs{A_0}$ is the freedom to choose $\Psi$ anew at every moment.
+In the figure $\cs{\Psi}=t\,\cs{A_0}$. The freedom in $\cs{A_0}$ is the freedom to choose $\cs{\Psi}$ anew at every moment.
 
 The shift $\cs{N^a}$ of \chapref{lapse-shift} plays the same part in gravity, and it has the same colour here for that reason. It changes the labels on the sheets and not the geometry.
 
-\subsection{The constraint makes the transformations}
+\section{The constraint makes the transformations}
 
 That a constraint and a free function appear together is no accident. To see the connection we need the Poisson bracket. For two quantities $F$ and $G$ built from the fields at one moment it is
 \begin{equation}\label{eq:bracket}
 \{F,G\}=\int d^3y\left(\frac{\delta F}{\delta\cx{A_a}}\frac{\delta G}{\delta\ct{\Pi^a}}-\frac{\delta F}{\delta\ct{\Pi^a}}\frac{\delta G}{\delta\cx{A_a}}\right),\qquad\{\cx{A_a}(y),\ct{E^b}(y')\}=-\delta_a^b\,\delta(y,y')
 \end{equation}
-In this language Hamilton's equations are $\dot F=\{F,H\}$: the Hamiltonian generates the motion in time. In the same way every other quantity generates some motion. Take the Gauss law, weighted with a function $\Psi$ that vanishes far away:
-\begin{equation}\label{eq:gaussgen}\blau{21.63, 21.64}\key
-G[\Psi]=\int d^3y\,\Psi\,\partial_b\ct{E^b}:\quad\ \{\cx{A_a},G[\Psi]\}=\partial_a\Psi,\quad\{\ct{E^a},G[\Psi]\}=0
-\end{equation}
-These are the transformations \eqref{maxgauge}. \emph{The constraint generates the gauge transformations.} The term $\int\cs{A_0}\,\partial_a\ct{E^a}$ in the Hamiltonian is $G[\cs{A_0}]$. While the first part of $H$ moves the field forward, this part performs a gauge transformation on the way.
+In this language Hamilton's equations are $\dot F=\{F,H\}$: the Hamiltonian generates the motion in time. In the same way every other quantity generates some motion. Which motion does the Gauss law generate?
 
-$G[\Psi]$ contains only the electric field and no potential. So the brackets of two such constraints vanish:
-\begin{equation}\label{eq:maxalg}\blau{21.65}
-\{G[\Psi_1],G[\Psi_2]\}=0
-\end{equation}
-Gauge transformations of the electromagnetic field can be made in any order. For the constraints of gravity the brackets \eqref{algebra} will not vanish.
+\subsection{What it means to smear a law}
 
-\begin{derivation}{The two brackets}
-Integrate by parts and use $\ct{E^b}=-\ct{\Pi^b}$. Then $G[\Psi]=\int d^3y\,\ct{\Pi^b}\,\partial_b\Psi$, and \eqref{bracket} gives
-\[\{\cx{A_a},G[\Psi]\}=\frac{\delta G[\Psi]}{\delta\ct{\Pi^a}}=\partial_a\Psi,\qquad\{\ct{\Pi^a},G[\Psi]\}=-\frac{\delta G[\Psi]}{\delta\cx{A_a}}=0\]
+The question has a difficulty. The Gauss law is not one condition but infinitely many, one at each point of space. And the bracket with the law at a single point is not a function:
+\begin{equation}\label{eq:naked}
+\{\cx{A_a}(y),\partial_b\ct{E^b}(y')\}=-\frac{\partial}{\partial y'^a}\,\delta(y,y')
+\end{equation}
+The derivative of a $\delta$ function has a meaning only under an integral. So we put it there. Choose any smooth function $\cs{\Psi}(y)$ that vanishes far away, multiply the law by it and integrate:
+\begin{equation}\label{eq:smeared}\blau{21.64}\key
+G[\cs{\Psi}]=\int d^3y\,\cs{\Psi}(y)\,\partial_b\ct{E^b}(y)
+\end{equation}
+This is the \emph{smeared} Gauss law. For a given $\cs{\Psi}$ it is a single number that depends on the electric field. The function $\cs{\Psi}$ is a weight. It says how much each point counts, and it is ours to choose. It is not a field of the theory, and no equation has to hold for it.
+
+\scene{smear}{Nothing here depends on $y^3$. Left: an electric field that breaks the Gauss law at two places, and below it the weight $\cs{\Psi}$. Right, above: their product. The volume above the plane minus the volume below it is $G[\cs{\Psi}]$. Right, below: the mean value of $\partial_b\ct{E^b}$ with this weight, for every position of the weight. It is the surface on the left, seen out of focus. Make $\cs{\Psi}$ narrow, and it becomes sharp. Make $\cs{\Psi}$ wide and put it in the middle, and $G[\cs{\Psi}]$ vanishes although the law is broken. For the field that obeys the law it vanishes always.}
+
+Is anything lost when a sum over many points replaces the law at each point? With one weight, yes. The figure shows a case in which the errors at two places cancel. With all weights, no:
+\begin{equation}\label{eq:allweights}\key
+G[\cs{\Psi}]=0\ \text{ for every }\cs{\Psi}\qquad\Longleftrightarrow\qquad\partial_b\ct{E^b}=0\ \text{ at every point}
+\end{equation}
+If the law were broken somewhere, say with $\partial_b\ct{E^b}>0$, it would be so in a whole neighbourhood. A weight that is positive there and zero elsewhere would find it. So the family of all $G[\cs{\Psi}]$ is the same law, written with numbers instead of $\delta$ functions. It is like the components of a vector: the point $y$ was a continuous index, and $\cs{\Psi}$ is a list of coefficients, one for each value of the index.
+
+\subsection{What the smeared law does to the potential}
+
+Now the bracket is an ordinary function:
+\begin{equation}\label{eq:gaussgen}\blau{21.63}\key
+\delta\cx{A_a}=\{\cx{A_a},G[\cs{\Psi}]\}=\partial_a\cs{\Psi},\qquad\delta\ct{E^a}=\{\ct{E^a},G[\cs{\Psi}]\}=0
+\end{equation}
+These are the transformations \eqref{maxgauge}. \emph{The constraint generates the gauge transformations}, and the weight $\cs{\Psi}$ is the gauge function. To smear with $\cs{\Psi}$ means to say how far the transformation shall go at each point.
+
+\begin{derivation}{The bracket, step by step}
+Start from \eqref{naked}, multiply with the weight and integrate by parts. There is no boundary term, because $\cs{\Psi}$ vanishes far away:
+\[\begin{aligned}\{\cx{A_a}(y),G[\cs{\Psi}]\}&=\int d^3y'\,\cs{\Psi}(y')\,\{\cx{A_a}(y),\partial'_b\ct{E^b}(y')\}\\&=-\int d^3y'\,\cs{\Psi}(y')\,\partial'_a\,\delta(y,y')\\&=+\int d^3y'\,\delta(y,y')\,\partial'_a\cs{\Psi}(y')=\partial_a\cs{\Psi}(y)\end{aligned}\]
+Two signs have met: one from $\ct{E^b}=-\ct{\Pi^b}$, one from the integration by parts. For the electric field nothing has to be calculated. $G[\cs{\Psi}]$ contains only $\ct{E^b}$, and the bracket of $\ct{E^a}$ with $\ct{E^b}$ is zero.
+
+The same without $\delta$ functions: integrate by parts first, $G[\cs{\Psi}]=\int d^3y\,\ct{\Pi^b}\,\partial_b\cs{\Psi}$, and read off
+\[\{\cx{A_a},G[\cs{\Psi}]\}=\frac{\delta G[\cs{\Psi}]}{\delta\ct{\Pi^a}}=\partial_a\cs{\Psi},\qquad\{\ct{\Pi^a},G[\cs{\Psi}]\}=-\frac{\delta G[\cs{\Psi}]}{\delta\cx{A_a}}=0\]
 \end{derivation}
+
+Why the \emph{slope} of the weight, and not the weight itself? The bracket of $\cx{A_a}$ with $G$ asks how $G$ reacts when the momentum at one point is changed a little. So poke the electric field: add a thin line of field that carries the flux $\phi$ from a point $P$ to a point $Q$. Its lines begin at $P$ and end at $Q$, so its divergence is $+\phi$ at $P$ and $-\phi$ at $Q$. The weight counts both:
+\begin{equation}\label{eq:poke}
+\delta G[\cs{\Psi}]=\phi\left(\cs{\Psi}(P)-\cs{\Psi}(Q)\right)
+\end{equation}
+
+\scene{poke}{The poke is the \orange{orange} arrow from $P$ to $Q$, and the green surface is the weight $\cs{\Psi}$. The source at $P$ and the sink at $Q$ read off the weight below them, that is, its height there. Only the difference counts, the thick magenta piece at $Q$. Turn the poke until it runs along a line of equal height: the difference vanishes. Make it short, and the difference divided by the length becomes the slope. The \blue{blue} arrow at $P$ shows this slope as a vector. It is the change $\partial_a\cs{\Psi}$ of the potential.}
+
+For a short poke of length $\ell$ in the direction $e^a$ this is $-\phi\,\ell\,e^a\partial_a\cs{\Psi}$, and with $\ct{\Pi^a}=-\ct{E^a}$ the sign turns around. That is \eqref{gaussgen}. A constant weight has no slope and generates nothing. It counts sources and sinks alike, and a line has one of each. A line of field that closes in itself has neither, so $G[\cs{\Psi}]$ does not notice it at all.
+
+\begin{example}{One weight, with numbers}
+Let $\cs{\Psi}=\lambda\,e^{-r^2/w^2}$ with $\lambda>0$ and $r^2=\delta_{ab}\,y^ay^b$. Then
+\[\delta\cx{A_a}=\partial_a\cs{\Psi}=-\frac{2\lambda}{w^2}\,\delta_{ab}\,y^b\,e^{-r^2/w^2}\]
+The potential gets additional arrows that point towards the centre from all sides. They are zero at the centre itself and longest at $r=w/\sqrt2$. The magnetic field changes by $\epsilon^{abc}\partial_b\partial_c\cs{\Psi}=0$. The weight has moved the potential by a visible amount and has done nothing that could be measured.
+\end{example}
+
+The term $\int\cs{A_0}\,\partial_a\ct{E^a}$ in the Hamiltonian \eqref{maxH} is a smeared law too: it is $G[\cs{A_0}]$. While the first part of $H$ moves the field forward, this part performs a gauge transformation on the way. The multiplier is a weight that may be chosen anew at every moment.
+
+One can turn the statement around. A quantity $F$ is gauge invariant if $\{F,G[\cs{\Psi}]\}=0$ for every weight. This is a test that can be carried out without knowing any gauge transformation.
+
+\subsection{Two transformations, one after the other}
+
+What if we push with $\cs{\Psi_1}$ and then with $\cs{\Psi_2}$, or in the opposite order? The bracket of the two smeared laws answers this. For every quantity $F$ the identity of Jacobi says
+\begin{equation}\label{eq:jacobi}
+\{\{F,G_1\},G_2\}-\{\{F,G_2\},G_1\}=\{F,\{G_1,G_2\}\}
+\end{equation}
+The left side is the difference between the two orders. The right side is the push generated by the bracket. For the Gauss law
+\begin{equation}\label{eq:maxalg}\blau{21.65}\key
+\{G[\cs{\Psi_1}],G[\cs{\Psi_2}]\}=0
+\end{equation}
+because both contain the electric field and neither contains the potential. In every term of \eqref{bracket} one of the factors $\delta G/\delta\cx{A_a}$ vanishes. In pictures: the first push moves the potential and leaves the electric field alone. The second push, $\partial_a\cs{\Psi_2}$, depends on neither, so it does not notice that the first has taken place.
+
+\scene{pushes}{Left: two weights (green, below) and the potential that they change. The pale lines are its initial values. Right: the values of the fields at the black point. A push moves the state inside the orange plane, because $\ct{E^1}$ does not change. Press Play, then choose the other order. The state goes along the other two sides of the same parallelogram and arrives at the same corner. The last slider moves the plane, and the parallelogram stays as it is.}
+
+Such transformations are called \emph{Abelian}. Doing both amounts to one push with $\cs{\Psi_1}+\cs{\Psi_2}$. The equation \eqref{maxalg} has a second message. It says that $G[\cs{\Psi_1}]$ is itself gauge invariant. A transformation made by the Gauss law does not lead out of the data that obey the Gauss law. For the constraints of gravity the brackets \eqref{algebra} will not vanish, and \figref{deform} will show the parallelogram that does not close.
 
 \section{What is left: two polarisations}
 
@@ -164,7 +221,7 @@ At each point we started with $3+3$ numbers, $\cx{A_a}$ and $\ct{\Pi^a}$. How ma
 \begin{equation}\label{eq:onewave}
 \cx{A_a}(y)=\cx{q_a}\cos(k_by^b),\qquad\ct{\Pi^a}(y)=\ct{p^a}\cos(k_by^b)
 \end{equation}
-Then $\partial_a\ct{\Pi^a}=-k_a\ct{p^a}\sin(k_by^b)$. A gauge transformation with $\Psi=\lambda\sin(k_by^b)$ adds $\partial_a\Psi=\lambda\,k_a\cos(k_by^b)$ to the potential. Therefore
+Then $\partial_a\ct{\Pi^a}=-k_a\ct{p^a}\sin(k_by^b)$. A gauge transformation with $\cs{\Psi}=\lambda\sin(k_by^b)$ adds $\partial_a\cs{\Psi}=\lambda\,k_a\cos(k_by^b)$ to the potential. Therefore
 \begin{equation}\label{eq:reduce}\key
 \text{Gauss law:}\ \ k_a\ct{p^a}=0,\qquad\text{gauge:}\ \ \cx{q_a}\sim\cx{q_a}+\lambda\,k_a
 \end{equation}
@@ -253,5 +310,5 @@ So the Maxwell Hamiltonian has two parts: an energy that moves the field, and a 
 This is a good guide to gravity, up to a point. The shift $\cs{N^a}$ and the momentum constraint are close relatives of $\cs{A_0}$ and the Gauss law. The lapse $\cn{N}$ and the Hamiltonian constraint have no relative here. In Maxwell's theory the sheets are given, and the energy density stands in $H$ on its own. In gravity the sheets are ours to choose, and the energy density itself becomes a constraint with the multiplier $\cn{N}$. Inside space the Hamiltonian will then have no other part at all.
 
 \begin{summary}{The idea to keep}
-A ball has a position and a momentum, both are free, and the rest is motion. The electromagnetic field adds something new, and it comes from one variable, $\cs{A_0}$, that has no momentum. Seen from one side, it cannot be predicted, so we may choose it, and it only changes the description. Seen from the other side, varying it gives a law without motion, which the initial data have to obey. A freedom of description and a restriction on the data are two sides of one thing. Whenever you meet a multiplier in this note, look for both. The next chapter shows that this is a rule and not a peculiarity of light.
+A ball has a position and a momentum, both are free, and the rest is motion. The electromagnetic field adds something new, and it comes from one variable, $\cs{A_0}$, that has no momentum. Seen from one side, it cannot be predicted, so we may choose it, and it only changes the description. Seen from the other side, varying it gives a law without motion, which the initial data have to obey. A freedom of description and a restriction on the data are two sides of one thing. Whenever you meet a multiplier in this note, look for both. To smear the law with a weight is to use both at once: the weight picks the points where the law is tested, and it is also the function by which the description changes. The next chapter shows that this is a rule and not a peculiarity of light.
 \end{summary}

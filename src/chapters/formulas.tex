@@ -14,8 +14,9 @@ H=\int d^3y\left[\,\tfrac12\left(\ct{\Pi_a\Pi^a}+\cy{B_aB^a}\right)+\cs{A_0}\,\p
 \begin{equation}
 \cx{\dot A_a}=\ct{\Pi_a}+\partial_a\cs{A_0},\qquad\ct{\dot\Pi^a}=-\epsilon^{abc}\partial_b\cy{B_c},\qquad\partial_a\ct{E^a}=0
 \end{equation}
+The Gauss law smeared with a weight $\cs{\Psi}$, which vanishes far away. It holds at every point if $G[\cs{\Psi}]=0$ for every weight:
 \begin{equation}
-\begin{aligned}G[\Psi]=\int d^3y\,\Psi\,\partial_b\ct{E^b}:\qquad&\{\cx{A_a},G[\Psi]\}=\partial_a\Psi,\qquad\{\ct{E^a},G[\Psi]\}=0\\&\{G[\Psi_1],G[\Psi_2]\}=0\end{aligned}
+\begin{aligned}G[\cs{\Psi}]=\int d^3y\,\cs{\Psi}\,\partial_b\ct{E^b}:\qquad&\{\cx{A_a},G[\cs{\Psi}]\}=\partial_a\cs{\Psi},\qquad\{\ct{E^a},G[\cs{\Psi}]\}=0\\&\{G[\cs{\Psi_1}],G[\cs{\Psi_2}]\}=0\end{aligned}
 \end{equation}
 
 With $M_t$ the mean value over the sphere of radius $t$ around the point $y$ of the initial surface, the data determine
@@ -42,7 +43,7 @@ H_T=\int d^3y\left[\,\tfrac12\left(\ct{\Pi_a\Pi^a}+\cy{B_aB^a}\right)+\cs{A_0}\,
 \end{equation}
 Its two constraints together generate the complete gauge transformation:
 \begin{equation}
-\int d^3y\left(\dot\Psi\,\Pi^0+\Psi\,\partial_b\ct{E^b}\right):\qquad\delta\cs{A_0}=\dot\Psi,\quad\delta\cx{A_a}=\partial_a\Psi,\quad\delta\ct{E^a}=0
+\int d^3y\left(\cs{\dot\Psi}\,\Pi^0+\cs{\Psi}\,\partial_b\ct{E^b}\right):\qquad\delta\cs{A_0}=\cs{\dot\Psi},\quad\delta\cx{A_a}=\partial_a\cs{\Psi},\quad\delta\ct{E^a}=0
 \end{equation}
 The gauge condition $\partial^a\cx{A_a}=0$ determines $\cs{A_0}$:
 \begin{equation}
@@ -102,6 +103,10 @@ S=\int dt\left[\int_{\Sigma_t}\!d^3x\,\sqrt h\,N\left(\bar R+K_{ab}K^{ab}-K^2\ri
 \end{equation}
 \begin{equation}
 \begin{aligned}\mathcal H&=\frac1{\sqrt h}\left(\pi_{ab}\pi^{ab}-\tfrac12\pi^2\right)-\sqrt h\,\bar R,\qquad\mathcal H_a=-2\,\bar\nabla_b\pi^b{}_a\\\sqrt h\,K_{ab}&=\pi_{ab}-\tfrac12h_{ab}\,\pi\end{aligned}
+\end{equation}
+The constraints smeared with $\varepsilon$ and $\xi^a$, where $H_{ADM}=H[\cn{N}]+P[\cs{N}]$:
+\begin{equation}
+\begin{aligned}H[\varepsilon]&=\int d^3x\,\varepsilon\,\mathcal H,&\qquad\{P[\xi_1],P[\xi_2]\}&=P\left[[\xi_1,\xi_2]\right]\\P[\xi]&=\int d^3x\,\xi^a\mathcal H_a,&\{P[\xi],H[\varepsilon]\}&=H[\xi^a\partial_a\varepsilon]\\&&\{H[\varepsilon_1],H[\varepsilon_2]\}&=P\left[h^{ab}(\varepsilon_1\partial_b\varepsilon_2-\varepsilon_2\partial_b\varepsilon_1)\right]\end{aligned}
 \end{equation}
 \begin{equation}
 \pi^{ab}=\sqrt h\left(K^{ab}-h^{ab}K\right),\qquad E_{ADM}=-\frac1{8\pi G_N}\lim_{R\to\infty}\oint_{S_R}\!d^2x\,\sqrt s\left(k_S-k_S^0\right)

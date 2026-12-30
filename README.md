@@ -37,7 +37,7 @@ python3 -m http.server 8765 --bind 127.0.0.1    # in this folder; then test in t
 ## Order of the argument
 
 0. `conventions`: colours, symbols, signs, units, and the space-time that most curved figures share; not numbered as a chapter
-1. `models`: two systems with Hamilton's equations: a thrown ball, then the Maxwell field in flat space-time (flat 3-space as Cauchy surface, momentum and primary constraint, Gauss law, free potential, gauge transformations, two polarisations, and an initial value problem evolved from its data)
+1. `models`: two systems with Hamilton's equations: a thrown ball, then the Maxwell field in flat space-time (flat 3-space as Cauchy surface, momentum and primary constraint, Gauss law, free potential, the smeared Gauss law as generator of the gauge transformations, two polarisations, and an initial value problem evolved from its data)
 2. `dirac`: Dirac's method with two small systems (two beads, a ball with its own clock): primary and secondary constraints, first and second class, gauge orbits, counting, gauge conditions, time as a gauge; compared with the Maxwell field and gravity
 3. `slices`: why slice, the time function (what is asked of it, why it is not unique), the normal
 4. `foliations`: spheres and cylinders, then the general map and its curves
@@ -47,7 +47,7 @@ python3 -m http.server 8765 --bind 127.0.0.1    # in this folder; then test in t
 8. `example`: the curved sheet, with everything at once
 9. `constraints`: constraints and evolution equations; which parts are kinematics, dynamics and input
 10. `evolution`: what initial data look like; which symmetry lets a sheet be drawn or embedded; three simulations, each with its data on the first sheet and a statement of its symmetry
-11. `boundaries`: action, Hamiltonian, Hamilton's equations (the definition of $K_{ab}$ becomes one half, six of Einstein's equations the other), how the momentum depends on the action ($f(R)$ as example), why the split fixes no gauge and when a gauge is fixed, closed spaces, timelike walls, corner terms, energy
+11. `boundaries`: action, Hamiltonian, Hamilton's equations (the definition of $K_{ab}$ becomes one half, six of Einstein's equations the other), how the momentum depends on the action ($f(R)$ as example), why the split fixes no gauge, the smeared constraints and what two pushes of a sheet leave when their order is changed, when a gauge is fixed, closed spaces, timelike walls, corner terms, energy
 12. `formulas`: all results on one page; update it when a chapter gains a result
 
 Each chapter uses only what comes before it. It ends with a `summary` that states the one idea to keep, in words, not a list of its results.
