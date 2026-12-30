@@ -7,7 +7,7 @@ The ball, with $H=\vec p^{\,2}/2m+mgz$:
 \begin{equation}
 \dot{\vec x}=\frac{\partial H}{\partial\vec p}=\frac{\vec p}m,\qquad\dot{\vec p}=-\frac{\partial H}{\partial\vec x}=-mg\,\vec e_z
 \end{equation}
-The Maxwell field, with $\ct{\Pi^a}=-\ct{E^a}$, $\Pi^0=0$ and $\cy{B^a}=\epsilon^{abc}\partial_b\cx{A_c}$:
+The Maxwell field on the flat Cauchy surfaces $t=\mathrm{const}$, where $h_{ab}=\delta_{ab}$, with $\ct{\Pi^a}=-\ct{E^a}$, $\Pi^0=0$ and $\cy{B^a}=\epsilon^{abc}\partial_b\cx{A_c}$:
 \begin{equation}
 H=\int d^3y\left[\,\tfrac12\left(\ct{\Pi_a\Pi^a}+\cy{B_aB^a}\right)+\cs{A_0}\,\partial_a\ct{E^a}\right]
 \end{equation}
@@ -16,6 +16,11 @@ H=\int d^3y\left[\,\tfrac12\left(\ct{\Pi_a\Pi^a}+\cy{B_aB^a}\right)+\cs{A_0}\,\p
 \end{equation}
 \begin{equation}
 \begin{aligned}G[\Psi]=\int d^3y\,\Psi\,\partial_b\ct{E^b}:\qquad&\{\cx{A_a},G[\Psi]\}=\partial_a\Psi,\qquad\{\ct{E^a},G[\Psi]\}=0\\&\{G[\Psi_1],G[\Psi_2]\}=0\end{aligned}
+\end{equation}
+
+With $M_t$ the mean value over the sphere of radius $t$ around the point $y$ of the initial surface, the data determine
+\begin{equation}
+\ct{E^a}(t,y)=\partial_t\left(t\,M_t\left[\ct{E^a}\big|_0\right]\right)+t\,M_t\left[\epsilon^{abc}\partial_b\cy{B_c}\big|_0\right]
 \end{equation}
 
 \section{Constraints}

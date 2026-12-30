@@ -36,7 +36,7 @@ python3 -m http.server 8765 --bind 127.0.0.1    # in this folder; then test in t
 ## Order of the argument
 
 0. `conventions`: colours, symbols, signs, units, and the space-time that most curved figures share; not numbered as a chapter
-1. `models`: two systems with Hamilton's equations: a thrown ball, then the Maxwell field in flat space-time (momentum and primary constraint, Gauss law, free potential, gauge transformations, two polarisations)
+1. `models`: two systems with Hamilton's equations: a thrown ball, then the Maxwell field in flat space-time (flat 3-space as Cauchy surface, momentum and primary constraint, Gauss law, free potential, gauge transformations, two polarisations, and an initial value problem evolved from its data)
 2. `dirac`: Dirac's method with two small systems (two beads, a ball with its own clock): primary and secondary constraints, first and second class, gauge orbits, counting, gauge conditions, time as a gauge; compared with the Maxwell field and gravity
 3. `slices`: why slice, the time function (what is asked of it, why it is not unique), the normal
 4. `foliations`: spheres and cylinders, then the general map and its curves

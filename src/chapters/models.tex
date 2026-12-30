@@ -28,7 +28,7 @@ Now let a field take the place of the ball. The electromagnetic field is describ
 \begin{equation}\label{eq:maxL}\blau{21.49}
 \mathcal L=-\tfrac14F_{\alpha\beta}F^{\alpha\beta}
 \end{equation}
-To ask for the state at one moment we need moments. Choose an inertial frame, with the time $t$ and the coordinates $y^a$, $a=1,2,3$. The spaces $t=\mathrm{const}$ cut space-time into flat sheets, and the potential falls apart into $\cs{A_0}$ and the three components $\cx{A_a}$. The field strength becomes the electric and the magnetic field:
+To ask for the state at one moment we need moments. Choose an inertial frame, with the time $t$ and the coordinates $y^a$, $a=1,2,3$. The spaces $t=\mathrm{const}$ cut space-time into sheets, and the potential falls apart into $\cs{A_0}$ and the three components $\cx{A_a}$. The field strength becomes the electric and the magnetic field:
 \begin{equation}\label{eq:EB}\blau{21.51}
 F_{0a}=\cx{\dot A_a}-\partial_a\cs{A_0}=-\ct{E_a},\qquad F_{ab}=\epsilon_{abc}\,\cy{B^c}
 \end{equation}
@@ -39,6 +39,28 @@ Solved for the fields, this is $\ct{E_a}=\partial_a\cs{A_0}-\cx{\dot A_a}$ and $
 $\ct{E_a}$ contains the velocity $\cx{\dot A_a}$, and $\cy{B^a}$ contains only derivatives along the sheet.
 
 Here $c=1$ and the units are those of Heaviside and Lorentz, so there is no $4\pi$ in Maxwell's equations. The usual electric potential is $-\cs{A_0}$, because the index is down. The indices $a,b,\dots$ of the flat sheets are raised and lowered with $\delta_{ab}$, and $\epsilon_{abc}$ is the totally antisymmetric symbol with $\epsilon_{123}=1$.
+
+\section{The initial surface is flat space}
+
+Before we write anything on a sheet, let us look at the sheet itself. Call the sheet with the time $t$ $\Sigma_t$. Two events on it have $dt=0$, and the line element of space-time reduces to
+\begin{equation}\label{eq:flatsheet}\key
+ds^2=-dt^2+\delta_{ab}\,dy^ady^b\qquad\stackrel{dt=0}{\longrightarrow}\qquad h_{ab}\,dy^ady^b=(dy^1)^2+(dy^2)^2+(dy^3)^2
+\end{equation}
+This is the theorem of Pythagoras, $h_{ab}=\delta_{ab}$. The sheet is the flat space of Euclid, without edge and without end. It is flat in a second sense too: its normal points in the direction of $t$ everywhere, so it is not bent inside space-time. All sheets $\Sigma_t$ are copies of the same flat space.
+
+Is one of them enough to carry initial data? It must not miss anything that happens. No particle, no light ray and no other influence may pass from the past to the future without crossing it. And none may cross it twice, for then the data at one place would have a say about the data at another. A surface that every causal curve meets exactly once, if it is followed without end in both directions, is called a \emph{Cauchy surface}. \emph{Each flat space $\Sigma_t$ is a Cauchy surface of flat space-time.}
+
+\begin{derivation}{Why every causal curve crosses once}
+Along a causal curve nothing is faster than light:
+\[dt^2\ge\delta_{ab}\,dy^ady^b\]
+So $dt$ cannot vanish on the way, and towards the future $t$ grows all the time. It takes no value twice.
+
+Could the curve miss the value $t_0$? Then $t$ would stay below $t_0$ and approach some limit. Between two times the curve moves in space by at most $|t_2-t_1|$. So its position would approach a limit as well, and the curve would run into an event of space-time. There it could be continued, although we said that we follow it without end. Hence $t$ takes all values from $-\infty$ to $\infty$, and each of them once.
+\end{derivation}
+
+\scene{cauchy}{The sheet $\Sigma$ is flat space, with one direction left out. Every curve crosses it once, at a red point, however it moves and even at the speed of light. The yellow cone is made of the light rays that arrive at $P$. Only what happens in the yellow part $D$ of the sheet can influence $P$. Move $P$ upwards, and $D$ grows. The last slider bends the sheet. It is still a Cauchy surface, but its geometry $h_{ab}$ is no longer flat.}
+
+The last slider shows that the two properties are different things. To be a Cauchy surface is a matter of cause and effect, and many sheets have this property. To be flat is a property of the special sheets of an inertial frame. We take these, because on them the equations are simplest. In general relativity we shall not have this choice, since a curved space-time in general contains no sheets that are flat in both senses. There the geometry $h_{ab}$ of the sheet will belong to the initial data. Here it is known once and for all, and the data are only what we write on it: two fields $\cx{A_a}(y)$ and $\ct{\Pi^a}(y)$ on flat space.
 
 \section{One variable has no momentum}
 
@@ -154,6 +176,71 @@ The same direction $k_a$ is lost twice, but in different ways. On the left it is
 3+3-\underbrace{1}_{\text{Gauss law}}-\underbrace{1}_{\text{gauge}}=2+2
 \end{equation}
 Two pairs remain, the two polarisations of light. The space of data that obey the constraint, with gauge-equivalent data counted as one, is called the \emph{reduced phase space}. For gravity \chapref{constraints} will do the same count with four constraints, and it will find two polarisations again.
+
+\section{An initial value problem from beginning to end}
+
+We have everything we need to solve a problem of motion. The recipe is always the same:
+
+\begin{enumerate}
+\item Take the Cauchy surface $\Sigma_0$, the flat space $t=0$.
+\item Write the data on it: a potential $\cx{A_a}(y)$ and a momentum $\ct{\Pi^a}(y)$ that satisfies the Gauss law $\partial_a\ct{\Pi^a}=0$.
+\item Choose the function $\cs{A_0}$. The simplest choice is $\cs{A_0}=0$.
+\item Move the data forward with \eqref{maxevol}, from $\Sigma_0$ to $\Sigma_{dt}$, to $\Sigma_{2dt}$, and so on.
+\end{enumerate}
+
+\subsection{A magnetic field is let go}
+
+A current in a small coil has held a magnetic field in place. At $t=0$ it is switched off, faster than the field can react. What does the field do, now that nothing holds it?
+
+\textbf{The data.} At the moment $t=0$ there is a magnetic field and no electric field. Let the potential run in circles around the $y^3$ axis, and let it fill a region of the size $w$:
+\begin{equation}\label{eq:burstdata}
+\cx{A_a}\big|_{t=0}=e^{-r^2/w^2}\,(-y^2,\;y^1,\;0),\qquad\ct{\Pi^a}\big|_{t=0}=0,\qquad r^2=\delta_{ab}\,y^ay^b
+\end{equation}
+The magnetic field in the centre is $\cy{B^3}=2$. The Gauss law holds because $\ct{\Pi^a}$ vanishes. This is like a ball that is held at rest and released: a position, and no momentum.
+
+\textbf{The equations.} The field keeps the form of circles around the axis, with an amplitude that depends on $t$ and $r$:
+\begin{equation}\label{eq:ring}
+\cx{A_a}=\frac{\cx{a}(t,r)}r\,(-y^2,\;y^1,\;0),\qquad\ct{\Pi^a}=\frac{\ct{\pi}(t,r)}r\,(-y^2,\;y^1,\;0)
+\end{equation}
+For every $\ct{\pi}$ this satisfies $\partial_a\ct{\Pi^a}=0$, so we never leave the constraint surface. Hamilton's equations \eqref{maxevol} become
+\begin{equation}\label{eq:radial}\key
+\cx{\dot a}=\ct{\pi},\qquad\ct{\dot\pi}=\frac{\partial^2\cx{a}}{\partial r^2}+\frac2r\,\frac{\partial\cx{a}}{\partial r}-\frac2{r^2}\,\cx{a}
+\end{equation}
+At $t=0$ we know $\cx{a}$ and $\ct{\pi}$ on the whole sheet. The first equation gives $\cx{a}$ a moment later, the second gives $\ct{\pi}$, and we can start again.
+
+\scene{burst}{The data on flat space, and what becomes of them. Left: the electric field (orange) and the magnetic field (magenta) in space. Right: the flat sheets $\Sigma_0$ and $\Sigma_t$ in space-time, with the magnetic field $\cy{B^3}$ as colour. Press Play. The page moves the data forward step by step with \eqref{radial}, and the last reading compares the result with the exact solution. The first slider starts from other data, up to a pure electric field without any potential.}
+
+\textbf{What happens.} First the magnetic field shrinks in the centre, and by doing so it makes an electric field that runs in circles around the axis. The changing electric field makes a new magnetic field further out. The two pass the energy on to each other and move away as a shell. When it is far out, half of the energy is electric and half is magnetic. The sum $H$ has not changed.
+
+\textbf{The exact solution.} For these data the equations can also be solved in closed form:
+\begin{equation}\label{eq:shell}
+\cx{a}=\frac u{r^2}-\frac1r\,\frac{\partial u}{\partial r},\qquad u=\tfrac12\left[U(r+t)+U(r-t)\right],\qquad U(x)=\tfrac12w^2x\,e^{-x^2/w^2}
+\end{equation}
+The part with $r+t$ runs inwards, passes through the centre and comes out again. The part with $r-t$ runs outwards. In the centre the field is
+\[\cy{B^3}(t,0)=2\left(1-\frac{4t^2}{w^2}+\frac{4t^4}{3w^4}\right)e^{-t^2/w^2}\]
+It changes its direction twice, and after $t=3w$ less than one percent of it is left. Behind the shell space is empty again.
+
+\begin{derivation}{From Hamilton's equations to the closed form}
+With $\cs{A_0}=0$ the two equations \eqref{maxevol} combine to $\ddot A_a=\partial_b\partial^bA_a-\partial_a\partial^bA_b$. The potential \eqref{ring} has $\partial^aA_a=0$, so each component obeys the wave equation. Put $A_a=F(t,r)\,(-y^2,y^1,0)$. Then
+\[\partial_b\partial^bA_a=\left(\frac{\partial^2F}{\partial r^2}+\frac4r\,\frac{\partial F}{\partial r}\right)(-y^2,\;y^1,\;0)\]
+and $a=rF$ gives \eqref{radial}. Now insert $a=u/r^2-u'/r$, where a prime means $\partial/\partial r$. The equation holds if $\ddot u=u''$, the wave equation on a line. Its solutions are sums of functions of $r+t$ and $r-t$. For $a$ to be regular in the centre, $u$ must be odd in $r$. At $t=0$ we have $\dot u=0$ and $u=U$, and $U/r^2-U'/r=r\,e^{-r^2/w^2}$ is the amplitude in \eqref{burstdata}.
+\end{derivation}
+
+\subsection{The data on flat space determine everything}
+
+The example is not special. For any data on $\Sigma_0$ the field at the event $(t,y)$ can be written down. Let $M_t[f]$ be the mean value of a function $f$ on the sphere of radius $t$ around the point $y$ of the flat space $\Sigma_0$. Then
+\begin{equation}\label{eq:means}\key
+\ct{E^a}(t,y)=\frac\partial{\partial t}\left(t\,M_t\left[\ct{E^a}\big|_0\right]\right)+t\,M_t\left[\epsilon^{abc}\partial_b\cy{B_c}\big|_0\right]
+\end{equation}
+The magnetic field obeys the same formula, with $\cy{B^a}$ in the first place and $-\epsilon^{abc}\partial_b\ct{E_c}$ in the second. The sphere is the one that the past light cone of the event cuts out of the Cauchy surface. In \figref{cauchy} it is the edge of $D$. This also explains why the shell leaves nothing behind: once the sphere around a point has grown beyond the region of the data, the mean values on it vanish.
+
+\begin{derivation}{Why there is only one solution}
+Let two solutions have the same data in a ball of radius $R$ on $\Sigma_0$. Their difference is a solution whose data vanish there. Its energy density $\mathcal E=\frac12(E_aE^a+B_aB^a)$ and its energy current $S^a=\epsilon^{abc}E_bB_c$ satisfy
+\[\partial_t\mathcal E=-\partial_aS^a,\qquad\mathcal E^2-S_aS^a=\tfrac14\left(E_aE^a-B_aB^a\right)^2+\left(E_aB^a\right)^2\ge0\]
+Energy therefore never flows faster than light. Look at the ball that shrinks with the speed of light, with the radius $R-t$ on $\Sigma_t$. Nothing can enter it. Its energy is zero at the beginning and stays zero, so the two solutions agree in the whole cone above the ball. If they have the same data on all of $\Sigma_0$, they agree everywhere.
+\end{derivation}
+
+This is the meaning of a Cauchy surface for a field. What is written on one flat space at one moment fixes the field at all times, before and after. The potential is fixed up to the choice of $\cs{A_0}$. On its way the flat space itself remains what it was, and the field changes on it like a picture on a screen. In gravity the screen will move too.
 
 \section{The energy, and a warning}
 
