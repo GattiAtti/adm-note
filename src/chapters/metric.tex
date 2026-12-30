@@ -24,6 +24,14 @@ Write $\cs{\theta^a=dy^a+N^adt}$. Then
 \[\begin{aligned}ds^2&=g_{\alpha\beta}\left(\cn{N N^\alpha dt}+\ce{E_a^\alpha}\cs{\theta^a}\right)\left(\cn{N N^\beta dt}+\ce{E_b^\beta}\cs{\theta^b}\right)\\&=N^2dt^2\,\underbrace{g_{\alpha\beta}\cn{N^\alpha N^\beta}}_{-1}+2N\,dt\,\cs{\theta^a}\,\underbrace{g_{\alpha\beta}\cn{N^\alpha}\ce{E_a^\beta}}_{0}+\underbrace{g_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}}_{h_{ab}}\cs{\theta^a\theta^b}\end{aligned}\]
 \end{derivation}
 
+\begin{remark}{Is the length of the normal a choice?}
+Its size is, its sign is not. The displacement \eqref{dx} looks the same for a normal of any length. The length is used only when we square, and there a normal with $g_{\alpha\beta}\cn{N^\alpha N^\beta}=-n^2$ gives
+\[ds^2=\cn{-(N\,n)^2dt^2}+\cs{h_{ab}(dy^a+N^adt)(dy^b+N^bdt)}\]
+Only the product $\cn{N\,n}$ occurs. The purple side $\cn{N\,N^\alpha dt}$ of the triangle is fixed by the sheets and the labels, so an arrow $\cn{N^\alpha}$ that is $n$ times as long needs a coefficient $\cn{N}$ that is $n$ times as small. The shift and $h_{ab}$ do not notice. With $n=1$ the coefficient has a direct meaning, the proper time $d\tau=\cn{N}\,dt$ of \eqref{proper}. With any other length the proper time would be $\cn{N\,n}\,dt$, and the factor $n$ would follow us through the formulas for the normal, the volume and the extrinsic curvature.
+
+The minus sign is not ours to choose. The sheets are spacelike, so their normal is timelike. A plus sign would belong to a timelike surface, and zero to a null one.
+\end{remark}
+
 \section{The components}
 
 Sorting \eqref{ds2} by differentials gives the components in the coordinates $(t,y^a)$:
