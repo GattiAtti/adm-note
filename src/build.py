@@ -4,6 +4,7 @@
   python3 build.py            build everything (scenes only if their code changed)
   python3 build.py text       chapters only
 All formulas are typeset by LaTeX and stored as SVG; nothing is loaded from the network."""
+from datetime import datetime, timezone
 import hashlib, html, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 SRC = Path(__file__).resolve().parent; OUT = SRC.parent; CACHE = SRC / '.cache'
@@ -149,17 +150,27 @@ def chapters():
     miss = re.findall(r'\?\?[\w:-]+', ''.join(p.html for p in P))
     if miss: raise SystemExit(f'undefined references: {sorted(set(miss))}')
     H = Page('index', 0, refs); H.html = H.blocks((SRC / 'chapters/index.tex').read_text()); return P, H
+def updated(page, content, scenes=()):
+    """UTC time at which the content of a page last changed, kept in updated.json; a build without changes keeps it."""
+    f = SRC / 'updated.json'; db = json.loads(f.read_text()) if f.exists() else {}
+    src = [SRC / f'scenes/{s}.js' for s in scenes]; h = hashlib.sha1(content.encode() + b''.join(p.read_bytes() for p in src if p.exists())).hexdigest()[:12]
+    if db.get(page, {}).get('hash') != h:
+        db[page] = dict(hash=h, time=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')); f.write_text(json.dumps(db, indent=1, sort_keys=True) + '\n')
+    return db[page]['time']
+def when(t): d = datetime.strptime(t, '%Y-%m-%dT%H:%MZ'); return f'Last updated: <time datetime="{t}">{d.day} {d:%B %Y, %H:%M} UTC</time>'
 def write_pages(P, H):
+    times = []
     used = lambda p: list(dict.fromkeys(p.keys)); (OUT / 'index.html').parent.mkdir(exist_ok=True)
     for i, p in enumerate(P):
         nb = lambda j, w, r: f'<a rel="{r}" href="{P[j].id}.html"><small>{w}</small>{html.escape(P[j].title)}</a>' if 0 <= j < len(P) else '<span></span>'
         toc = '<nav class="toc"><ul>' + ''.join(f'<li><a href="#{a}">{p.inline(b)}</a></li>' for a, b in p.toc) + '</ul></nav>' if len(p.toc) > 1 else ''
         body = f'<header><p class="chap">{f"Chapter {p.num}" if p.num else "Before you start"}</p><h1>{html.escape(p.title)}</h1></header>' + p.html.replace('</p>', '</p>' + toc, 1) + f'<footer class="pn">{nb(i - 1, "Previous", "prev")}{nb(i + 1, "Next", "next")}</footer>'
+        times.append(updated(p.id, body, p.scenes)); body += f'<p class="upd">{when(times[-1])}</p>'
         ks = used(p); (OUT / f'{p.id}.html').write_text(shell(f'{p.title} · {TITLE}', fill(body), TEX.defs(ks), p.id, bool(p.scenes) or 'class="fig live"' in p.html))
     lst = '<ol class="contents">' + ''.join(f'<li><a href="{p.id}.html"><b>{html.escape(p.title)}</b></a><p>{q}</p></li>' for p, q in ((p, H.inline(json.loads((SRC / "chapters/blurbs.json").read_text())[p.id])) for p in P)) + '</ol>'
     body = f'<header class="cover"><h1>{TITLE}</h1><p class="sub">{SUB}</p></header>' + H.html.replace('<p>[contents]</p>', lst)
     say = (f'By {html.escape(SITE["author"])}. ' if SITE['author'] else '') + 'Text, figures and models: <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="LICENSE-MIT.txt">MIT licence</a>. The fonts keep their own licence.'
-    body += f'<footer class="lic"><p>{say}</p></footer>'
+    times.append(updated('index', body)); body += f'<footer class="lic"><p>{when(max(times))}</p><p>{say}</p></footer>'
     TEX.run(); (OUT / 'index.html').write_text(shell(TITLE, fill(body), TEX.defs(used(H)), None, bool(H.scenes)))
 
 # ---------------------------------------------------------------- 3D scenes and simulations

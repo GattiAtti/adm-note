@@ -18,6 +18,7 @@ An interactive note on the ADM formalism of general relativity: space-time cut i
 | `src/live/` | the simulations and their common frame `shell.html` |
 | `src/checks/` | exact checks of the formulas |
 | `src/macros.tex` | the colour macros |
+| `src/updated.json` | when the content of each page last changed (UTC); written by the build, shown at the foot of the pages |
 | `src/site.json` | author, year, and the address of Blau's lecture notes |
 
 Never edit generated files; change `src/` and build.

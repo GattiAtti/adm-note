@@ -1,0 +1,58 @@
+{
+ "boundaries": {
+  "hash": "9fed02a8afb9",
+  "time": "2026-12-30T09:03Z"
+ },
+ "constraints": {
+  "hash": "ac8cc10f5810",
+  "time": "2026-12-30T09:03Z"
+ },
+ "conventions": {
+  "hash": "bf9b14538850",
+  "time": "2026-12-30T08:30Z"
+ },
+ "curvature": {
+  "hash": "b1973dce4bc3",
+  "time": "2026-12-30T08:30Z"
+ },
+ "dirac": {
+  "hash": "76b9229d1778",
+  "time": "2026-12-30T09:03Z"
+ },
+ "evolution": {
+  "hash": "1bcc3c219017",
+  "time": "2026-12-30T09:03Z"
+ },
+ "example": {
+  "hash": "ae87192f6d7c",
+  "time": "2026-12-30T08:30Z"
+ },
+ "foliations": {
+  "hash": "ab7000de814a",
+  "time": "2026-12-30T08:30Z"
+ },
+ "formulas": {
+  "hash": "b4469c0de2c9",
+  "time": "2026-12-30T09:03Z"
+ },
+ "index": {
+  "hash": "6527a2de7bc9",
+  "time": "2026-12-30T09:03Z"
+ },
+ "lapse-shift": {
+  "hash": "f5c5b6058025",
+  "time": "2026-12-30T08:30Z"
+ },
+ "metric": {
+  "hash": "22f5970e0c34",
+  "time": "2026-12-30T08:30Z"
+ },
+ "models": {
+  "hash": "267d59fcdad5",
+  "time": "2026-12-30T09:03Z"
+ },
+ "slices": {
+  "hash": "44852c5ae1cb",
+  "time": "2026-12-30T09:03Z"
+ }
+}
