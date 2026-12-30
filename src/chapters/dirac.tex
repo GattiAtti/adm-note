@@ -51,7 +51,7 @@ For the beads $\ct{p_x}=\cx{\dot x}-\cs{\lambda}$ and $\ct{p_y}=\cx{\dot y}-\cs{
 \begin{equation}\label{eq:beadsH}
 H_T=\tfrac12\ct{p_x}^2+\tfrac12\ct{p_y}^2+\tfrac12(\cx{x}-\cx{y})^2+\cs{\lambda}\,(\ct{p_x}+\ct{p_y})+\cs{v}\,\ct{p_\lambda}
 \end{equation}
-Compare this with \eqref{maxH}: an energy, and a multiplier times an expression that does not contain it.
+Compare this with \eqref{maxH}: an energy, and a multiplier times an expression that does not contain it. For the Maxwell field the last term of \eqref{beadsH} becomes $\int d^3y\,\cs{v}\,\Pi^0$, with one free function $\cs{v}(t,y)$, and it gives $\cs{\dot A_0}=\cs{v}$.
 
 \section{Constraints must survive}
 
@@ -90,6 +90,14 @@ Look back at \eqref{consist}. If a primary constraint is first class, its $\cs{v
 
 For the beads $\{\ct{p_\lambda},G\}=0$, so both are first class. For the Maxwell field $\Pi^0$ and $\partial_a\ct{E^a}$ contain only momenta, so both are first class too. All constraints of gravity will be first class.
 
+\begin{derivation}{The bracket of $\Pi^0$ with the Gauss law}
+There are two kinds of pairs now, $(\cs{A_0},\Pi^0)$ and $(\cx{A_a},\ct{\Pi^a})$, and the bracket \eqref{bracket} gets two more terms:
+\[\{F,K\}=\int d^3z\left(\frac{\delta F}{\delta\cs{A_0}}\frac{\delta K}{\delta\Pi^0}-\frac{\delta F}{\delta\Pi^0}\frac{\delta K}{\delta\cs{A_0}}+\frac{\delta F}{\delta\cx{A_a}}\frac{\delta K}{\delta\ct{\Pi^a}}-\frac{\delta F}{\delta\ct{\Pi^a}}\frac{\delta K}{\delta\cx{A_a}}\right)\]
+For $F=\Pi^0(y)$ only $\delta F/\delta\Pi^0(z)=\delta(y,z)$ is not zero. One term is left, and it asks whether $K$ contains $\cs{A_0}$:
+\[\{\Pi^0(y),K\}=-\frac{\delta K}{\delta\cs{A_0}(y)}\]
+The Gauss law $K=\partial_a\ct{E^a}(y')$ does not contain it, so the bracket vanishes. The Hamiltonian does. With $K=H$ the same formula gives $\dot\Pi^0=-\partial_a\ct{E^a}$, and this is how the Gauss law was found.
+\end{derivation}
+
 \begin{example}{A photon with a mass}
 Add the mass term $-\frac12\mu^2A_\alpha A^\alpha=\frac12\mu^2(\cs{A_0}^2-\cx{A_aA^a})$ to the Maxwell Lagrangian. There is still no $\cs{\dot A_0}$, and $\Pi^0=0$. But now the secondary constraint is
 \[\chi=\partial_a\ct{E^a}-\mu^2\cs{A_0}=0\]
@@ -122,10 +130,20 @@ The $\varepsilon^A$ are not all independent if the transformation is to be a sym
 \begin{equation}\label{eq:beadsgauge}
 \delta\cx{x}=\delta\cx{y}=\varepsilon,\qquad\delta\cs{\lambda}=\dot\varepsilon
 \end{equation}
-Two first-class constraints share one free function and its time derivative. In the same way \eqref{maxgauge} had $\Psi$ and $\dot\Psi$. The number of free functions is the number of \emph{primary} first-class constraints.
+Two first-class constraints share one free function and its time derivative. In the same way \eqref{maxgauge} had $\Psi$ and $\dot\Psi$. The generator of the complete transformation contains both constraints:
+\begin{equation}\label{eq:fullgen}\key
+\int d^3y\left(\dot\Psi\,\Pi^0+\Psi\,\partial_b\ct{E^b}\right):\qquad\delta\cs{A_0}=\dot\Psi,\quad\delta\cx{A_a}=\partial_a\Psi,\quad\delta\ct{E^a}=0
+\end{equation}
+One can watch how the motion brings in the second constraint. Start from the same data with $\cs{\dot A_0}=\cs{v}$ and with $\cs{\dot A_0}=\cs{v}+w$, where $w(y)$ does not depend on time. After a time $t$ the solutions differ by $wt$ in $\cs{A_0}$. By \eqref{maxevol} they differ by $\frac12t^2\,\partial_aw$ in $\cx{A_a}$, and not at all in $\ct{E^a}$. This is \eqref{fullgen} with $\Psi=\frac12wt^2$.
+
+The number of free functions is the number of \emph{primary} first-class constraints.
+
+The conclusion can be turned around. Suppose that a Lagrangian has a symmetry with a parameter $\varepsilon(t)$ that is an arbitrary function of time. Choose $\varepsilon=0$ until some moment after the start, and different from zero later. The symmetry then turns one solution into another with the same initial data. So the equations of motion leave something open, and by \eqref{consist} this happens only if a primary constraint is first class. \emph{A gauge symmetry and a primary first-class constraint always come together.} A symmetry with a constant parameter is different. It cannot be switched on after the start. It has a conserved quantity as its generator, and nothing forces this quantity to vanish.
 
 \begin{remark}{A conjecture of Dirac}
-That the secondary first-class constraints also generate gauge transformations is known as Dirac's conjecture. One can construct examples where it needs care. For the Maxwell field and for gravity it holds.
+For the primary first-class constraints the argument with \eqref{twoways} is complete. That the secondary ones also generate gauge transformations is an extra statement, known as Dirac's conjecture. For the Maxwell field and for gravity it holds. It is not true for every Lagrangian. Take
+\[L=\tfrac12\,e^{\cs{\lambda}}\cx{\dot q}^2,\qquad H_0=\tfrac12\,e^{-\cs{\lambda}}\ct{p}^2\]
+The primary constraint $\ct{p_\lambda}=0$ survives only if $\ct{p}^2=0$, that is $\ct{p}=0$. Both are first class. As a generator $\ct{p}$ would shift $\cx{q}$. But $\cx{\dot q}=e^{-\cs{\lambda}}\ct{p}=0$, so $\cx{q}$ keeps its initial value and is not open at all. Only $\cs{\lambda}$ is.
 \end{remark}
 
 \section{How much is physical?}
@@ -166,7 +184,11 @@ Insert $g=S_t$ and use $\Delta^{rs}\Delta_{st}=\delta^r_t$:
 If $f$ and $g$ are observables, and the $S_r$ are gauge conditions $F$ and first-class constraints $G$, the correction contains $\{f,G\}\approx0$ or $\{G,g\}\approx0$ in each term, because $\Delta^{rs}$ has no entry between two conditions $F$ on the constraint surface.
 \end{derivation}
 
-For the Maxwell field $\partial^a\cx{A_a}=0$ is such a condition. In \figref{modes} it was the plane, which cuts every line in one point.
+For the Maxwell field $\partial^a\cx{A_a}=0$ is such a condition. In \figref{modes} it was the plane, which cuts every line in one point. This condition also determines $\cs{A_0}$. It must hold at all times, so $\partial^a\cx{\dot A_a}=0$. Insert $\cx{\dot A_a}=\ct{\Pi_a}+\partial_a\cs{A_0}$ from \eqref{maxevol}, and use the Gauss law with a charge density $\rho$:
+\begin{equation}\label{eq:coulomb}
+\partial^a\partial_a\cs{A_0}=-\partial_a\ct{\Pi^a}=\partial_a\ct{E^a}=\rho
+\end{equation}
+If $\cs{A_0}$ vanishes far away, this equation has one solution. For a charge $q$ at rest it is $\cs{A_0}=-q/4\pi r$, the potential of Coulomb with the sign of our conventions. Without charge it is $\cs{A_0}=0$. There is no time derivative in \eqref{coulomb}. So $\cs{A_0}$ has no motion of its own even now, and it follows from the charges at the same moment. It was not the theory that determined $\cs{A_0}$, but our condition. Another condition gives another $\cs{A_0}$, and the same $\ct{E^a}$ and $\cy{B^a}$.
 
 \section{When time is a gauge}
 

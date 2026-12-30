@@ -40,6 +40,21 @@ ok('relativistic particle: H_0 = N (p^2 + m^2)/2', zero(Hr - N*(sum(s_*l_**2 for
 S = symbols('s1:4', real=True); Fn = lambda n: Function(n, real=True)(*S); A0, Ps = Fn('A0'), Matrix([Fn(f'P{i}') for i in (1, 2, 3)]); divP = sum(Ps[i].diff(S[i]) for i in range(3)); HH = -mm**2*A0**2/2 - A0*divP
 chi = HH.diff(A0); ok('massive field: dH/dA_0 = div E - m^2 A_0, and it depends on A_0', zero(chi - (-divP - mm**2*A0)) and chi.diff(A0) == -mm**2)
 
+# 4b. gauge condition d^a A_a = 0: A_dot = P + d A_0 gives d^a d_a A_0 = -div P = div E = rho; charge at rest, A_0 = -q/(4 pi r), E_a = d_a A_0 when A_a does not change
+Ad = Matrix([Ps[i] + A0.diff(S[i]) for i in range(3)]); ok('gauge condition: div A_dot = 0 is laplace A_0 = div E, E = -P', zero(sum(Ad[i].diff(S[i]) for i in range(3)) - (sum(A0.diff(s_, 2) for s_ in S) + divP)))
+rad, qe = symbols('r q', positive=True); Ac = -qe/(4*pi*rad); ok('charge at rest: laplace A_0 = 0 for r > 0, flux of E_a = d_a A_0 is q', zero((rad**2*Ac.diff(rad)).diff(rad)) and zero(4*pi*rad**2*Ac.diff(rad) - qe)); ok('control: with +q/(4 pi r) the flux is not q', not zero(-4*pi*rad**2*Ac.diff(rad) - qe))
+# 4c. a secondary first-class constraint that generates no gauge transformation: L = exp(l) q'^2/2
+qq, vqq = symbols('qq vqq', real=True); Lc = exp(l)*vqq**2/2; Hc = simplify((px*vqq - Lc).subs(vqq, px*exp(-l))); HcT = Hc + v*pl; Qc, Rc = (qq, l), (px, pl)
+ok('conjecture: H_0 = exp(-l) p^2/2, p_l\' = H_0, p\' = 0', zero(Hc - exp(-l)*px**2/2) and zero(pb(pl, HcT, Qc, Rc) - Hc) and pb(px, HcT, Qc, Rc) == 0)
+ok('conjecture: {p_l, p} = 0, p shifts q, but q\' = 0 on the surface while l\' = v is free', pb(pl, px, Qc, Rc) == 0 and pb(qq, px, Qc, Rc) == 1 and pb(qq, HcT, Qc, Rc).subs(px, 0) == 0 and pb(l, HcT, Qc, Rc) == v)
+
+# 4d. brackets of smeared constraints with both kinds of pairs; densities depend on fields and first derivatives
+P0, al, be, ps = Fn('P0'), Fn('al'), Fn('be'), Fn('ps'); As = Matrix([Fn(f'A{i}') for i in (1, 2, 3)]); fd = lambda K, u: K.diff(u) - sum(K.diff(u.diff(s_)).diff(s_) for s_ in S)
+fb = lambda F, K: expand(sum(fd(F, a)*fd(K, b) - fd(F, b)*fd(K, a) for a, b in zip([A0, *As], [P0, *Ps]))); Ga = -ps*divP
+ok('{int b P^0, int Psi div E} = 0; with the mass term it is + m^2 b Psi', zero(fb(be*P0, Ga)) and zero(fb(be*P0, ps*chi) - mm**2*be*ps)); ok('P^0\' = -div E from H', zero(-fd(HH.subs(mm, 0), A0) - divP))
+Gf = al*P0 + Ga; ok('complete generator: delta A_0 = alpha (= dPsi/dt), delta A_a = d_a Psi, delta E = 0', zero(fd(Gf, P0) - al) and zero(Matrix([fd(Gf, Ps[i]) - ps.diff(S[i]) for i in range(3)])) and zero(Matrix([fd(Gf, u) for u in (A0, *As)])))
+wv = Fn('w'); dA0, dA = wv*t, t**2/2*wv; ok('two choices of v: differences w t and t^2/2 d_a w solve A_0\' = w, A_a\' = d_a A_0, Psi = w t^2/2', zero(dA0.diff(t) - wv) and zero(Matrix([dA.diff(s_).diff(t) - dA0.diff(s_) for s_ in S])) and zero(dA.diff(t) - dA0))
+
 # 5. counting: twice the number of degrees of freedom = dimension - 2 first class - second class
 n = lambda dim, first, second=0: dim - 2*first - second
 ok('counting: beads 2, clock 2, Maxwell 4, massive 6, gravity 4', [n(6, 2), n(4, 1), n(8, 2), n(8, 0, 2), n(20, 8)] == [2, 2, 4, 6, 4])
