@@ -9,7 +9,7 @@ Choose a foliation once and for all. This is a purely geometric act. A family of
 
 \scene{sheets}{A foliation without coordinates. Sweep through it with the first slider or press Play. Then write numbers on the sheets, in two different ways. The numbers change, and the sheets do not.}
 
-To speak about the sheets we give each one a number $t$. This number is not part of the geometry. Any other numbering $t'=f(t)$ that keeps the order describes the same foliation. What must \emph{not} happen, if the foliation is to stay fixed, is that points of one sheet get different values of $t'$. The surfaces of constant $t'$ would then be other surfaces.
+To speak about the sheets we give each one a number $t$. This is the time function of \chapref{slices}. It does two jobs at once: it says which events belong together on a sheet, and it writes a number on each sheet. Only the first is geometry. Any other numbering $t'=f(t)$ that keeps the order, as in \eqref{newnumbers}, describes the same foliation. What must \emph{not} happen, if the foliation is to stay fixed, is that points of one sheet get different values of $t'$. The surfaces of constant $t'$ would then be other surfaces, and $t'$ would be the time function of another foliation. In this chapter we stay with one.
 
 \section{Step 2: what the sheets bring with them}
 
@@ -60,6 +60,27 @@ Contract with $g_{\alpha\beta}E_b^\beta$ instead. Now the normal part drops out,
 It is common to write $N$ for the lapse, $N^\alpha$ for the normal and $N^a$ for the shift. The index tells them apart, and so does the colour.
 \end{remark}
 
+\subsection{What the time function knows}
+
+The definition \eqref{split} uses coordinates, but the lapse does not need them. It can be computed from the time function alone:
+\begin{equation}\label{eq:lapse}\key
+\cn{N}=\frac1{\sqrt{-g^{\alpha\beta}\,\partial_\alpha t\,\partial_\beta t}}
+\end{equation}
+Where $t$ changes quickly from event to event, the sheets lie close together and the lapse is small. The root exists because the gradient of a time function is timelike, \eqref{timelike}. For the planes $t=T-aX$ of \figref{timefunction} the lapse is $1/\sqrt{1-a^2}$, and it grows without limit as the sheets become null.
+
+The shift does not appear in \eqref{lapse}, and it could not. All that $t$ says about the time direction is
+\begin{equation}\label{eq:rate}
+\ct{(\partial_t)^\alpha}\,\partial_\alpha t=1
+\end{equation}
+which means that $t$ grows by $dt$ when we go along $\ct{\partial_t}$ for $dt$. Many vectors do this. Any two of them differ by a vector that does not change $t$, and so lies in the sheet. That difference is the freedom of the shift. The time function fixes the sheets, the normal and the lapse, and it leaves the shift to the labels.
+
+\begin{derivation}{The lapse from the time function}
+The normal is a negative multiple of the gradient, $\cn{N^\alpha}=-c\,g^{\alpha\beta}\partial_\beta t$ with $c>0$. Its unit length gives
+\[-1=c^2\,g^{\alpha\beta}\partial_\alpha t\,\partial_\beta t\quad\Rightarrow\quad\frac1{c^2}=-g^{\alpha\beta}\partial_\alpha t\,\partial_\beta t\]
+Now contract \eqref{split} with $\partial_\alpha t$. The left side is $1$ by \eqref{rate}, and $\ce{E_a^\alpha}\partial_\alpha t=0$ on the right:
+\[1=\cn{N\,N^\alpha}\partial_\alpha t=-\cn{N}\,c\,g^{\alpha\beta}\partial_\alpha t\,\partial_\beta t=\frac{\cn{N}}c\quad\Rightarrow\quad\cn{N}=c\]
+\end{derivation}
+
 \subsection{How the shift changes with the labels}
 
 Go from the labels $y^a$ to the labels $y'^a$ of \eqref{relabel}. By the chain rule the new time direction differs from the old one by a vector inside the sheet:
@@ -80,7 +101,7 @@ The bracket is the new shift in the old basis. In the new basis it is multiplied
 and this turns the second term into the one in \eqref{newshift}.
 \end{derivation}
 
-A new numbering of the sheets, $t'=f(t)$, rescales both, and leaves the proper time between two sheets alone:
+A new numbering of the sheets, $t'=f(t)$, rescales both, and leaves the proper time between two sheets alone. For the lapse this follows at once from \eqref{lapse}:
 \begin{equation}\label{eq:renumber}
 \cn{N'}=\frac{\cn{N}}{\dot f},\qquad\cs{N'^a}=\frac{\cs{N^a}}{\dot f},\qquad\cn{N'}\,dt'=\cn{N}\,dt
 \end{equation}
@@ -130,7 +151,7 @@ Here $\ct{\partial_t}$ is orthogonal to the sheets, so the shift vanishes, and i
 Between the same two sheets, more proper time passes far from the line than close to it. This is Rindler space, and the curves of fixed label are uniformly accelerated observers.
 
 \begin{summary}{The idea to keep}
-Two choices are hidden in the letters $\cn{N}$ and $\cs{N^a}$, and they are of different kinds. Choosing the lapse means choosing the sheets, because it says at every point how far away the next one lies. Choosing the shift means choosing the labels on them. Once the sheets are fixed, the normal and the tangent plane are fixed too, and all that is left to decide is where ``the same place'' will be on the next sheet. Equation \eqref{split} compares that decision with the one direction the geometry itself offers, the normal.
+Two choices are hidden in the letters $\cn{N}$ and $\cs{N^a}$, and they are of different kinds. Choosing the lapse means choosing the time function, and with it the sheets, because the lapse says at every point how far away the next one lies. Choosing the shift means choosing the labels on them. Once the sheets are fixed, the normal and the tangent plane are fixed too, and all that is left to decide is where ``the same place'' will be on the next sheet. Equation \eqref{split} compares that decision with the one direction the geometry itself offers, the normal.
 
 Neither choice changes space-time. That is why Einstein's equations will turn out to contain no equation that tells $\cn{N}$ and $\cs{N^a}$ how to change. Freedom to choose and absence of an equation are the same fact.
 \end{summary}

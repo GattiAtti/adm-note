@@ -33,9 +33,9 @@ python3 -m http.server 8765 --bind 127.0.0.1    # in this folder; then test in t
 ## Order of the argument
 
 0. `conventions`: colours, symbols, signs, units; not numbered as a chapter
-1. `slices`: mechanics as the model (a thrown ball), why slice, what a foliation is, the normal
+1. `slices`: mechanics as the model (a thrown ball), why slice, the time function (what is asked of it, why it is not unique), the normal
 2. `foliations`: spheres and cylinders, then the general map and its curves
-3. `lapse-shift`: four steps (fixed sheets; normal and tangent plane; new labels on the same sheets; the time direction split into lapse and shift); examples with only a shift and only a lapse
+3. `lapse-shift`: four steps (fixed sheets; normal and tangent plane; new labels on the same sheets; the time direction split into lapse and shift; the lapse from the time function); examples with only a shift and only a lapse
 4. `metric`: line element, components, inverse, volume
 5. `curvature`: extrinsic curvature as bending and as rate of change
 6. `example`: the curved sheet, with everything at once
@@ -69,7 +69,7 @@ Purple is always the normal, green the shift, orange the time direction. Sheets 
 
 ## Credits
 
-The note grew out of Matthias Blau's *Lecture Notes on General Relativity*. It uses his notation, conventions and equation numbers, and the treatment in chapters 3 to 5, 7 and 9 follows his sections 18.4 and 21.1 to 21.12, several derivations step by step. The corner terms follow G. Hayward (1993) and S. W. Hawking and C. J. Hunter (1996). The wording, models and simulations were made for this note. It is an independent work that he has not reviewed.
+The note grew out of Matthias Blau's *Lecture Notes on General Relativity*. It uses his notation, conventions and equation numbers, and the treatment in chapters 3 to 5, 7 and 9 follows his sections 18.4 and 21.1 to 21.12, several derivations step by step. The theorems on time functions quoted in chapter 1 are due to S. W. Hawking (1968) and R. Geroch (1970). The corner terms follow G. Hayward (1993) and S. W. Hawking and C. J. Hunter (1996). The wording, models and simulations were made for this note. It is an independent work that he has not reviewed.
 
 The models are drawn with [plotly.js](https://plotly.com/javascript/), and the font is Latin Modern. Their licences are in `THIRD-PARTY.md`.
 

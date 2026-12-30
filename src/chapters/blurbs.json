@@ -1,5 +1,5 @@
 {"conventions": "Signs, symbols and colours. Look here first, or whenever a sign seems wrong.",
- "slices": "A thrown ball as the model, what it means to read a space-time as space changing in time, and which sheets qualify as space.",
+ "slices": "A thrown ball as the model, what it means to read a space-time as space changing in time, and what makes a function on space-time a time.",
  "foliations": "Spheres and cylinders first, then curved sheets: the map $x^\\alpha(t,y^a)$ and its three families of curves.",
  "lapse-shift": "Four steps from the fixed sheets to $\\cn{N}$ and $\\cs{N^a}$: what the geometry gives, and what the coordinates choose.",
  "metric": "Pythagoras with a minus sign. The components, the inverse and the volume element, all read off one triangle.",
