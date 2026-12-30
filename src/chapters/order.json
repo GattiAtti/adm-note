@@ -1,4 +1,5 @@
-[["slices", "Why slice space-time?"],
+[["conventions", "Conventions"],
+ ["slices", "Why slice space-time?"],
  ["foliations", "Sheets and labels"],
  ["lapse-shift", "Lapse and shift"],
  ["metric", "The metric in ADM variables"],
@@ -7,4 +8,4 @@
  ["constraints", "Einstein's equations, split"],
  ["evolution", "Letting space evolve"],
  ["boundaries", "The action and its boundaries"],
- ["formulas", "Formulas and conventions"]]
+ ["formulas", "Formulas"]]

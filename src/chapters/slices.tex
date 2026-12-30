@@ -1,9 +1,46 @@
 \title{Why slice space-time?}
 \lead{Einstein's equations do not mention a ``now''. To ask what happens next, we first have to say what space is at one moment.}
 
-In mechanics you give positions and velocities at one time, and the equations of motion do the rest. We would like to use general relativity in the same way: give the geometry of space at one moment, and compute the geometry of space-time after it. The equations $G_{\alpha\beta}=8\pi G_NT_{\alpha\beta}$ do not come in this form. They treat all four coordinates alike, and no direction is singled out as time.
+In mechanics you give positions and velocities at one time, and the equations of motion do the rest. It helps to see this once in full, because it is the pattern we want general relativity to follow.
+
+\section{How mechanics does it}
+
+Throw a ball. Its state at one time is a pair, the position $\vec x$ and the momentum $\vec p=m\vec v$. One function of this pair, the energy
+\begin{equation}\label{eq:ballH}
+H(\vec x,\vec p)=\frac{\vec p^{\,2}}{2m}+mgz
+\end{equation}
+generates the motion through Hamilton's equations:
+\begin{equation}\label{eq:hamilton}\key
+\dot{\vec x}=\frac{\partial H}{\partial\vec p}=\frac{\vec p}m,\qquad\dot{\vec p}=-\frac{\partial H}{\partial\vec x}=-mg\,\vec e_z,\qquad\underbrace{\vec x(0)=\cx{\vec x_0},\quad\vec p(0)=\ct{\vec p_0}}_{\text{initial data}}
+\end{equation}
+
+\scene{mechanics}{A ball with $m=1\,\mathrm{kg}$. The \blue{blue} line is the initial position and the \orange{orange} arrow is the initial momentum. Set them with the sliders, then press Play. The dashed curve shows that the whole flight is fixed before the ball moves.}
+
+The equations are of first order, so the pair at $t=0$ gives the pair a moment later, and so on. Here the steps add up to
+\begin{equation}\label{eq:ballsol}
+\vec x(t)=\cx{\vec x_0}+\frac{\ct{\vec p_0}}m\,t-\tfrac12g\,t^2\,\vec e_z,\qquad\vec p(t)=\ct{\vec p_0}-mg\,t\,\vec e_z
+\end{equation}
+The position alone would not be enough. Balls thrown from the same place with different momenta fly along different curves. The last reading under the figure is $H$, which keeps its value during the flight.
+
+\section{What gravity should look like}
+
+We would like to use general relativity in the same way: give the geometry of space at one moment, and compute the geometry of space-time after it. The equations $G_{\alpha\beta}=8\pi G_NT_{\alpha\beta}$ do not come in this form. They treat all four coordinates alike, and no direction is singled out as time.
 
 The ADM formalism singles one out by hand. It cuts space-time into a stack of spacelike sheets, calls each sheet ``space at time $t$'', and rewrites everything in terms of quantities that live on the sheets. The cut is a choice, and much of the formalism is about keeping track of that choice, so that no physical result depends on it.
+
+By the end of the note every entry on the left of this table will have a partner on the right:
+
+\begin{tabular}
+The ball & Space-time & Found in \\
+position $\vec x$ & geometry of a sheet, $h_{ab}$ & \chapref{metric} \\
+momentum $\vec p$ & how the sheet bends, $K_{ab}$ & \chapref{curvature} \\
+Hamilton's equations & evolution of $h_{ab}$ and $K_{ab}$ & \chapref{constraints} \\
+every pair $(\vec x_0,\vec p_0)$ is allowed & only pairs that satisfy the constraints & \chapref{constraints} \\
+the time $t$ is given & the time is chosen, through $\cn{N}$ and $\cs{N^a}$ & \chapref{lapse-shift} \\
+the energy $H$ & a term at the edge of space & \chapref{boundaries} \\
+\end{tabular}
+
+The first three lines are the same story in new variables. The last three are what makes gravity different.
 
 \section{A function that labels the sheets}
 
@@ -48,3 +85,7 @@ A stack of sheets is not yet a description of space-time. We need to know three 
 \end{enumerate}
 
 With these in hand Einstein's equations fall into two groups (\chapref{constraints}) and can be solved forward in time (\chapref{evolution}). \chapref{boundaries} looks at the action, and at what happens where space has an edge.
+
+\begin{summary}{The idea to keep}
+Space-time comes without a ``now''. When we slice it we add one, as a choice of ours. What is not our choice is that a sheet must be spacelike: only then are its points independent of each other, so that they can carry initial data. Everything that follows has two layers, the geometry, which is given, and the slicing, which is ours. Learning the ADM formalism is mostly learning to tell the two apart.
+\end{summary}

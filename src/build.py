@@ -73,7 +73,7 @@ class Page:
             return t
         t = cmd(t, 'emph', lambda c: f'<em>{c}</em>'); t = cmd(t, 'textbf', lambda c: f'<strong>{c}</strong>')
         t = cmd(t, 'eqref', lambda c: '<a href="{}">({})</a>'.format(*s.ref('eq:' + c)) if ('eq:' + c) in s.refs else '??' + c)
-        t = cmd(t, 'chapref', lambda c: '<a href="{}">Chapter {}</a>'.format(*s.ref('ch:' + c)) if ('ch:' + c) in s.refs else '??' + c)
+        t = cmd(t, 'chapref', lambda c: ('<a href="{}">conventions page</a>' if s.refs['ch:' + c][1] == '0' else '<a href="{}">Chapter {}</a>').format(*s.ref('ch:' + c)) if ('ch:' + c) in s.refs else '??' + c)
         t = cmd(t, 'figref', lambda c: '<a href="{}">Figure {}</a>'.format(*s.ref('fig:' + c)) if ('fig:' + c) in s.refs else '??' + c)
         t = cmd(t, 'blau', lambda c: f'Blau ({c})')
         for w, col in (('purple', 'nor'), ('green', 'sh'), ('orange', 'dt'), ('blue', 'dx'), ('magenta', 'dy')): t = cmd(t, w, lambda c, col=col: f'<b class="c-{col}">{c}</b>')
@@ -129,7 +129,7 @@ class Page:
 
 fill = lambda t: re.sub(r'\x01(\w+)\x02', lambda x: TEX.span(x[1]), t)
 def shell(title, body, defs, cur=None, scenes=False):
-    nav = ''.join(f'<li{" class=cur" if c == cur else ""}><a href="{c}.html"{" aria-current=page" if c == cur else ""}><span>{i + 1}</span>{html.escape(n)}</a></li>' for i, (c, n) in enumerate(CHAPTERS))
+    nav = ''.join(f'<li{" class=cur" if c == cur else ""}><a href="{c}.html"{" aria-current=page" if c == cur else ""}><span>{i or ''}</span>{html.escape(n)}</a></li>' for i, (c, n) in enumerate(CHAPTERS))
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(re.sub(r"[$]", "", title))}</title><meta name="description" content="{html.escape(ABOUT, True)}">{f'<meta name="author" content="{html.escape(SITE["author"], True)}">' if SITE["author"] else ""}<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/style.css"></head><body>
@@ -140,7 +140,7 @@ def chapters():
     refs, src = {}, {c: (SRC / f'chapters/{c}.tex').read_text() for c, _ in CHAPTERS}
     for _ in (1, 2):                                                      # second pass knows all references
         P = []
-        for n, (c, _t) in enumerate(CHAPTERS, 1): p = Page(c, n, refs); p.html = p.blocks(src[c]); P.append(p)
+        for n, (c, _t) in enumerate(CHAPTERS): p = Page(c, n, refs); p.html = p.blocks(src[c]); P.append(p)
     miss = re.findall(r'\?\?[\w:-]+', ''.join(p.html for p in P))
     if miss: raise SystemExit(f'undefined references: {sorted(set(miss))}')
     H = Page('index', 0, refs); H.html = H.blocks((SRC / 'chapters/index.tex').read_text()); return P, H
@@ -149,7 +149,7 @@ def write_pages(P, H):
     for i, p in enumerate(P):
         nb = lambda j, w, r: f'<a rel="{r}" href="{P[j].id}.html"><small>{w}</small>{html.escape(P[j].title)}</a>' if 0 <= j < len(P) else '<span></span>'
         toc = '<nav class="toc"><ul>' + ''.join(f'<li><a href="#{a}">{p.inline(b)}</a></li>' for a, b in p.toc) + '</ul></nav>' if len(p.toc) > 1 else ''
-        body = f'<header><p class="chap">Chapter {p.num}</p><h1>{html.escape(p.title)}</h1></header>' + p.html.replace('</p>', '</p>' + toc, 1) + f'<footer class="pn">{nb(i - 1, "Previous", "prev")}{nb(i + 1, "Next", "next")}</footer>'
+        body = f'<header><p class="chap">{f"Chapter {p.num}" if p.num else "Before you start"}</p><h1>{html.escape(p.title)}</h1></header>' + p.html.replace('</p>', '</p>' + toc, 1) + f'<footer class="pn">{nb(i - 1, "Previous", "prev")}{nb(i + 1, "Next", "next")}</footer>'
         ks = used(p); (OUT / f'{p.id}.html').write_text(shell(f'{p.title} · {TITLE}', fill(body), TEX.defs(ks), p.id, bool(p.scenes) or 'class="fig live"' in p.html))
     lst = '<ol class="contents">' + ''.join(f'<li><a href="{p.id}.html"><b>{html.escape(p.title)}</b></a><p>{q}</p></li>' for p, q in ((p, H.inline(json.loads((SRC / "chapters/blurbs.json").read_text())[p.id])) for p in P)) + '</ol>'
     body = f'<header class="cover"><h1>{TITLE}</h1><p class="sub">{SUB}</p></header>' + H.html.replace('<p>[contents]</p>', lst)
@@ -214,7 +214,7 @@ def licence():                                                             # the
     (OUT / 'LICENSE-MIT.txt').write_text((SRC / 'mit.txt').read_text().replace('@YEAR@', SITE['year']).replace('@OWNER@', SITE['author'] or f'the author of "{TITLE}"'))
 def stamp(): return hashlib.sha1(MACROS.encode() + b''.join(f.read_bytes() for f in sorted((SRC / 'scenes').glob('*.*')) if f.suffix in ('.py', '.js'))).hexdigest()
 if __name__ == '__main__':
-    P, H = chapters(); assets(); licence(); TEX.run(); write_pages(P, H); print('chapters', len(P), 'figures', sum(p.nfig for p in P), 'equations', sum(p.neq for p in P))
+    P, H = chapters(); assets(); licence(); TEX.run(); write_pages(P, H); print('chapters', len(P) - 1, 'figures', sum(p.nfig for p in P), 'equations', sum(p.neq for p in P))
     if sys.argv[1:] != ['text']:
         live(); st = CACHE / 'scenes.stamp'
         if not st.exists() or st.read_text() != stamp() or 'all' in sys.argv: scenes(); st.write_text(stamp())

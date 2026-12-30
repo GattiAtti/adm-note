@@ -83,6 +83,92 @@ Choose ``one tile'' in \figref{tiles}. Its height is $\cn{N\,dt}$ and its base i
 2\int_B\sqrt{h_B}\,k_S=16\pi(R-2m)\,\Delta t
 \end{equation}
 
+\section{Corners}
+
+So far the wall met the sheets at a right angle. If it does not, one more contribution appears. It sits on the two surfaces $S_f$ and $S_i$ where the wall meets the final and the initial sheet, and it has one dimension less than the boundary itself.
+
+\subsection{An edge carries an angle}
+
+The reason is easiest to see in Euclidean space. Bend a flat sheet, and round off the edge with a small radius $\rho$:
+
+\scene{edge}{A bent sheet with a rounded edge. Make $\rho$ smaller: the strip gets narrower and its curvature larger, and the integral of $K$ across it stays the same.}
+
+On the strip $K=1/\rho$, and its width is $\rho\,\theta$. Therefore
+\begin{equation}\label{eq:edge}
+\int K\,d\ell=\frac1\rho\cdot\rho\,\theta=\theta
+\end{equation}
+for every $\rho$, also in the limit of a sharp edge. The two flat pieces have $K=0$, yet the edge between them contributes its turning angle. An integral of $K$ over the smooth pieces alone misses it.
+
+\subsection{In space-time the angle is a rapidity}
+
+Let $n^\alpha$ be the outward unit normal of $S_t$ inside the sheet, and let $\ct{u^\alpha}$ be the future unit vector that lies in the wall and is orthogonal to $S_t$. If the edge moves outwards with speed $\nu$, the wall is tilted by a boost:
+\begin{equation}\label{eq:rapidity}\key
+\ct{u^\alpha}=\cosh\eta\,\cn{N^\alpha}+\sinh\eta\,n^\alpha,\quad\ r^\alpha=\cosh\eta\,n^\alpha+\sinh\eta\,\cn{N^\alpha},\quad\ \tanh\eta=\frac\nu N
+\end{equation}
+The rapidity $\eta$ replaces the angle, and $\cn{N_\alpha}r^\alpha=-\sinh\eta$. It vanishes exactly when the wall is orthogonal to the sheet.
+
+\scene{corner}{Flat space-time between two flat sheets, with a circular wall whose rapidity $\eta$ changes evenly from $\Sigma_i$ to $\Sigma_f$. The black arc at the corner is $\eta$. The first reading is the wall integral computed directly, and it equals the sum of the other four.}
+
+\subsection{The calculation}
+
+Collect everything that lives on the wall: the Gibbons-Hawking-York term with $\Theta=\nabla_\alpha r^\alpha$, and the total derivative of \eqref{Rsplit}. With the acceleration $a^\alpha=\cn{N^\beta}\nabla_\beta\cn{N^\alpha}$ this is
+\begin{equation}\label{eq:wallall}
+S_B=2\int_B\sqrt{h_B}\left(\Theta-r_\alpha a^\alpha+r_\alpha\cn{N^\alpha}K\right)
+\end{equation}
+For an orthogonal wall the last term is zero and the bracket is $k_S$. In general it is
+\begin{equation}\label{eq:wallgen}\key
+\Theta-r_\alpha a^\alpha+r_\alpha\cn{N^\alpha}K=\cosh\eta\;k_S+\ct{u^\alpha}\partial_\alpha\eta
+\end{equation}
+
+\begin{derivation}{Step 1: the bracket}
+The trace over the wall splits into the directions along $S_t$ and the direction $\ct{u^\alpha}$:
+\[\Theta=s^{\alpha\beta}\nabla_\alpha r_\beta-\ct{u^\alpha u^\beta}\nabla_\alpha r_\beta\]
+Along $S_t$ insert $r_\beta=\cosh\eta\,n_\beta+\sinh\eta\,\cn{N_\beta}$. Derivatives of $\eta$ drop out, because $s^{\alpha\beta}$ is orthogonal to $n_\beta$ and $\cn{N_\beta}$. With $K_{nn}=n^\alpha n^\beta K_{\alpha\beta}$
+\[s^{\alpha\beta}\nabla_\alpha r_\beta=\cosh\eta\,k_S+\sinh\eta\,(K-K_{nn})\]
+For the second part use $r_\beta\ct{u^\beta}=0$ to move the derivative, and then insert $\ct{u^\beta}$:
+\[\begin{aligned}-\ct{u^\alpha u^\beta}\nabla_\alpha r_\beta&=r_\beta\,\ct{u^\alpha}\nabla_\alpha\ct{u^\beta}\\&=\ct{u^\alpha}\partial_\alpha\eta+(\cosh^2\eta-\sinh^2\eta)\,n_\beta\,\ct{u^\alpha}\nabla_\alpha\cn{N^\beta}\\&=\ct{u^\alpha}\partial_\alpha\eta+\cosh\eta\,n_\beta a^\beta+\sinh\eta\,K_{nn}\end{aligned}\]
+The terms with $K_{nn}$ cancel in the sum:
+\[\Theta=\cosh\eta\,k_S+\sinh\eta\,K+\cosh\eta\,n_\beta a^\beta+\ct{u^\alpha}\partial_\alpha\eta\]
+Since $\cn{N_\beta}a^\beta=0$ we have $r_\beta a^\beta=\cosh\eta\,n_\beta a^\beta$, and $r_\alpha\cn{N^\alpha}K=-\sinh\eta\,K$. Both unwanted terms drop out of the bracket.
+\end{derivation}
+
+Now integrate. The first term gives nothing new, because the volume element \eqref{nu} of the wall contains the opposite factor:
+\begin{equation}\label{eq:coshcancel}
+\sqrt{h_B}=\sqrt{N^2-\nu^2}\,\sqrt s=\frac{N\sqrt s}{\cosh\eta}\qquad\Rightarrow\qquad\sqrt{h_B}\,\cosh\eta\;k_S=N\sqrt s\,k_S
+\end{equation}
+The second term is a derivative along the wall. Integrating it by parts leaves a value at the top and at the bottom of the wall:
+\begin{equation}\label{eq:corner}\key
+2\int_B\sqrt{h_B}\;\ct{u^\alpha}\partial_\alpha\eta=2\oint_{S_f}\!\sqrt s\,\eta-2\oint_{S_i}\!\sqrt s\,\eta-2\int dt\oint_{S_t}\!\eta\,\partial_t\sqrt s
+\end{equation}
+
+\begin{derivation}{Step 2: the integration by parts}
+With the covariant derivative $D_\alpha$ of the wall,
+\[\ct{u^\alpha}\partial_\alpha\eta=D_\alpha(\eta\,\ct{u^\alpha})-\eta\,D_\alpha\ct{u^\alpha}\]
+The total derivative gives the values of $\eta\sqrt s$ on $S_f$ minus those on $S_i$, because $\ct{u^\alpha}$ is the unit normal of both inside the wall. The divergence of $\ct{u^\alpha}$ is the rate at which the area of $S_t$ grows:
+\[\sqrt{h_B}\,D_\alpha\ct{u^\alpha}=\partial_t\sqrt s\]
+Here the labels on $S_t$ are carried along $\ct{u^\alpha}$. If they slide along $S_t$ with velocity $c^A$ instead, replace $\partial_t\sqrt s$ by $\partial_t\sqrt s-\partial_A(c^A\sqrt s)$.
+\end{derivation}
+
+\subsection{What the action needs}
+
+The terms on $S_f$ and $S_i$ are a problem. In the variational principle the metric is held fixed on every piece of the boundary, and this fixes $\sqrt s$ at the corners. It does not fix the angle at which the pieces meet. Varying the action would leave $2\oint\sqrt s\,\delta\eta$ at each corner, and the action would have no stationary point. The cure is to subtract these terms from the start:
+\begin{equation}\label{eq:Scorner}\key
+S_{corner}=-2\oint_{S_f}\!\sqrt s\,\eta+2\oint_{S_i}\!\sqrt s\,\eta=2\oint_{S_f\cup S_i}\!\sqrt s\;\mathrm{arcsinh}\left(\cn{N_{out}^\alpha}r_\alpha\right)
+\end{equation}
+Here $\cn{N_{out}^\alpha}$ is the normal that points out of the region, $+\cn{N^\alpha}$ on $\Sigma_f$ and $-\cn{N^\alpha}$ on $\Sigma_i$. The complete action, for a wall at any angle, is then
+\begin{equation}\label{eq:Sany}\key
+\begin{aligned}S&=\int_M\!\sqrt g\,R+S_{GHY}+S_{corner}\\&=\int dt\left[\int_{\Sigma_t}\!d^3x\,\sqrt h\,N\left(\bar R+K_{ab}K^{ab}-K^2\right)+2\oint_{S_t}\!\left(\sqrt s\,N\,k_S-\eta\,\partial_t\sqrt s\right)\right]\end{aligned}
+\end{equation}
+For $\eta=0$ this is \eqref{Sfull}. The new term has the form ``momentum times velocity'': the rapidity $-2\eta$ is the momentum that belongs to the area element $\sqrt s$ of the edge.
+
+\begin{example}{A cylinder that opens up}
+In flat space-time with $\cn{N}=1$ let the edge be a circle of radius $\varrho(t)$ with $\dot\varrho=\tanh\eta$. There is no curvature anywhere, $\sqrt s=\varrho$ and $k_S=1/\varrho$. The direct calculation gives $\Theta=\cosh\eta\,(1/\varrho+\dot\eta)$ and $\sqrt{h_B}=\varrho/\cosh\eta$, so
+\[\sqrt{h_B}\,\Theta=1+\varrho\,\dot\eta=1+\partial_t(\varrho\,\eta)-\eta\,\dot\varrho\]
+These are the four contributions listed under \figref{corner}: the term with $k_S$, the two corners, and the term with $\partial_t\sqrt s$.
+\end{example}
+
+The corner term was found by G.~Hayward (1993). The form of the action for a wall at any angle is that of S.~W.~Hawking and C.~J.~Hunter (1996).
+
 \section{The wall measures mass}
 
 A term $+L$ in the Lagrangian that contains no velocities enters the Hamiltonian as $-L$. So the wall contributes to the Hamiltonian, and this contribution does not vanish on solutions. With $N\to1$ and no shift far away, and with the factor $1/16\pi G_N$ restored, it is an energy. It diverges even for flat space, so the flat value $k_S^0$, for the same sphere in flat space, has to be subtracted:
@@ -94,3 +180,9 @@ For Schwarzschild space-time $k_S^0=2/R$. Before the limit is taken, the express
 E(R)=\frac R{G_N}\left(1-\sqrt{1-\frac{2m}R}\right)\;\longrightarrow\;\frac m{G_N}=M
 \end{equation}
 The last reading under \figref{tiles} shows $E(R)$. It decreases towards 1, in units of $M$, as the wall moves outwards. The energy that was missing from the Hamiltonian is found at the edge of space.
+
+\begin{summary}{The idea to keep}
+Every boundary carries the information that the piece of space-time inside it cannot know: how the boundary is bent. A face contributes its curvature $K$, and an edge contributes the angle between the two faces that meet there. Leave one out, and the action no longer has the right extremum.
+
+The energy fits the same pattern. Deep inside, moving forward in time only changes our labels, so the Hamiltonian vanishes there. At the edge the lapse is no longer ours to choose, because it is tied to the clock of an observer far away. That is why the mass of a star is not found by adding up something over space. It is read off at the boundary.
+\end{summary}

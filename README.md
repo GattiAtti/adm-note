@@ -32,18 +32,19 @@ python3 -m http.server 8765 --bind 127.0.0.1    # in this folder; then test in t
 
 ## Order of the argument
 
-1. `slices`: why slice, what a foliation is, the normal
+0. `conventions`: colours, symbols, signs, units; not numbered as a chapter
+1. `slices`: mechanics as the model (a thrown ball), why slice, what a foliation is, the normal
 2. `foliations`: spheres and cylinders, then the general map and its curves
 3. `lapse-shift`: splitting the time direction; examples with only a shift and only a lapse
 4. `metric`: line element, components, inverse, volume
 5. `curvature`: extrinsic curvature as bending and as rate of change
 6. `example`: the curved sheet, with everything at once
 7. `constraints`: constraints and evolution equations
-8. `evolution`: three simulations
-9. `boundaries`: action, Hamiltonian, closed spaces, timelike walls, energy
-10. `formulas`: summary and sign conventions; update it when a chapter gains a result
+8. `evolution`: what initial data look like; three simulations, each with its data on the first sheet
+9. `boundaries`: action, Hamiltonian, closed spaces, timelike walls, corner terms, energy
+10. `formulas`: all results on one page; update it when a chapter gains a result
 
-Each chapter uses only what comes before it and ends by leading to the next.
+Each chapter uses only what comes before it. It ends with a `summary` that states the one idea to keep, in words, not a list of its results.
 
 ## Writing a chapter
 
@@ -60,7 +61,7 @@ The `.tex` files use a small part of LaTeX; the build stops at anything it does 
 
 *Computed beforehand:* write a function that returns `traces`, `labels` and `num` (the class `Scene` in `src/scenes/adm.py` helps), and add it to `SCENES` in `registry.py` with its controls. There is one frame per setting; the last control runs fastest.
 
-*Computed in the page,* for continuous sliders: write `src/scenes/name.js`, which returns `{controls, cam, box, frame(v)}`; see `constraint.js`. Formulas are written as ``tex`...` `` and texts containing `$...$` as ``txt`...` ``, and are typeset by the build.
+*Computed in the page,* for continuous sliders: write `src/scenes/name.js`, which returns `{controls, cam, box, frame(v)}`; see `constraint.js`. A slider with `play: seconds` gets a Play button. Formulas are written as ``tex`...` `` and texts containing `$...$` as ``txt`...` ``, and are typeset by the build.
 
 *Simulations:* one file in `src/live/` with styles, body and one script. Use `$...$` in the body and `«...»` inside script strings that are set as `innerHTML`.
 
@@ -68,7 +69,7 @@ Purple is always the normal, green the shift, orange the time direction. Sheets 
 
 ## Credits
 
-The note grew out of Matthias Blau's *Lecture Notes on General Relativity*. It uses his notation, conventions and equation numbers, and the treatment in chapters 3 to 5, 7 and 9 follows his sections 18.4 and 21.1 to 21.12, several derivations step by step. The wording, models and simulations were made for this note. It is an independent work that he has not reviewed.
+The note grew out of Matthias Blau's *Lecture Notes on General Relativity*. It uses his notation, conventions and equation numbers, and the treatment in chapters 3 to 5, 7 and 9 follows his sections 18.4 and 21.1 to 21.12, several derivations step by step. The corner terms follow G. Hayward (1993) and S. W. Hawking and C. J. Hunter (1996). The wording, models and simulations were made for this note. It is an independent work that he has not reviewed.
 
 The models are drawn with [plotly.js](https://plotly.com/javascript/), and the font is Latin Modern. Their licences are in `THIRD-PARTY.md`.
 

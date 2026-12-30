@@ -1,16 +1,5 @@
-\title{Formulas and conventions}
-\lead{The results of all chapters, and the signs they depend on.}
-
-\section{Conventions}
-
-\begin{itemize}
-\item The signature is $(-,+,+,+)$. Greek indices belong to space-time and Latin indices to the sheet.
-\item The unit normal points to the future, $\cn{N_\alpha N^\alpha}=-1$ and $\cn{N_\alpha}=-N\partial_\alpha t$.
-\item The extrinsic curvature has the sign $K_{ab}=+E_a^\alpha E_b^\beta\nabla_\alpha N_\beta$. It is positive when the normals spread apart, so $K>0$ means expansion. Many texts on numerical relativity use the opposite sign.
-\item The Riemann tensor is defined by $[\nabla_\alpha,\nabla_\beta]V^\gamma=R^\gamma{}_{\delta\alpha\beta}V^\delta$, and the Ricci tensor by $R_{\alpha\beta}=g^{\gamma\delta}R_{\gamma\alpha\delta\beta}$. A sphere then has positive curvature.
-\item A bar marks quantities that belong to the metric $h_{ab}$ of the sheet: $\bar\nabla$, $\bar\Gamma$, $\bar R$.
-\item The Einstein-Hilbert action is $\int d^4x\,\sqrt g\,R$, without the factor $1/16\pi G_N$ unless it is written.
-\end{itemize}
+\title{Formulas}
+\lead{The results of all chapters on one page. The signs are explained on the \chapref{conventions}.}
 
 \section{Geometry of the sheets}
 
@@ -48,6 +37,11 @@ S=\int dt\left[\int_{\Sigma_t}\!d^3x\,\sqrt h\,N\left(\bar R+K_{ab}K^{ab}-K^2\ri
 \pi^{ab}=\sqrt h\left(K^{ab}-h^{ab}K\right),\qquad E_{ADM}=-\frac1{8\pi G_N}\lim_{R\to\infty}\oint_{S_R}\!d^2x\,\sqrt s\left(k_S-k_S^0\right)
 \end{equation}
 
+For a wall that meets the sheets with rapidity $\eta$, $\tanh\eta=\nu/N$:
+\begin{equation}
+S_{corner}=-2\oint_{S_f}\!\sqrt s\,\eta+2\oint_{S_i}\!\sqrt s\,\eta,\qquad N\sqrt s\,k_S\;\rightarrow\;N\sqrt s\,k_S-\eta\,\partial_t\sqrt s
+\end{equation}
+
 \section{The examples}
 
 All of these foliate flat space or flat space-time.
@@ -61,3 +55,7 @@ Tilted planes & $y^1$ & $0$ & $\delta_{ab}$ & $0$ \\
 Hyperboloids & $1$ & $0$ & $t^2\,\mathrm{diag}(1,\sinh^2\chi)$ & $h_{ab}/t$ \\
 Curved sheet $T=t+f$ & $(1-|\partial f|^2)^{-1/2}$ & $-N^2f_a$ & $\delta_{ab}-f_af_b$ & $N\partial_a\partial_bf$ \\
 \end{tabular}
+
+\begin{summary}{The whole story in one paragraph}
+Cut space-time into sheets. Each sheet has a geometry $h_{ab}$ and a way of bending $K_{ab}$, which are its position and its velocity. The lapse $\cn{N}$ and the shift $\cs{N^a}$ say how we go from one sheet to the next, and they are ours to choose. Because they are ours, varying them gives no motion but four conditions, the constraints, which decide what counts as a possible space. The other equations move such a space forward and keep the constraints true. The Hamiltonian of the interior is made of these same four conditions, so it vanishes on every solution. The energy, like the angle at a corner, is found on the boundary.
+\end{summary}

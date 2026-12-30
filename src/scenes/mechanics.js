@@ -1,0 +1,23 @@
+// A thrown ball of mass 1 kg: initial data (x0, p0) at t = 0, then Hamilton's equations with H = p^2/2m + m g z.  Units: metres, kilograms, seconds.
+const g = 9.81, lin = (a, b, n) => Array.from({length: n + 1}, (_, i) => a + (b - a) * i / n), TP = 2 * Math.PI;
+const line = (cs, color, width, dash) => { const x = [], y = [], z = []; for (const c of cs) { for (const p of c) { x.push(p[0]); y.push(p[1]); z.push(p[2]) } x.push(null); y.push(null); z.push(null) } return {type: 'scatter3d', mode: 'lines', x, y, z, line: {color, width, ...(dash ? {dash} : {})}} };
+const dots = (P, color, size) => ({type: 'scatter3d', mode: 'markers', x: P.map(p => p[0]), y: P.map(p => p[1]), z: P.map(p => p[2]), marker: {color, size}});
+function arrow(p, d, color, rad = .06) { const l = Math.hypot(...d); if (l < .05) return []; const e = d.map(a => a / l), c = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; let u = c(e, Math.abs(e[2]) < .9 ? [0, 0, 1] : [0, 1, 0]); const n = Math.hypot(...u); u = u.map(a => a / n); const w = c(e, u), V = [], F = [], m = 14, h = Math.min(.35, .45 * l);
+  for (const [s, r] of [[0, rad], [l - h, rad], [l - h, 2.6 * rad]]) for (let i = 0; i < m; i++) { const a = TP * i / m; V.push(p.map((b, k) => b + s * e[k] + r * (Math.cos(a) * u[k] + Math.sin(a) * w[k]))) } V.push(p.map((b, k) => b + d[k]));
+  for (let i = 0; i < m; i++) { const j = (i + 1) % m; for (const k of [0, m]) F.push([k + i, k + j, k + m + i], [k + j, k + m + j, k + m + i]); F.push([2 * m + i, 2 * m + j, 3 * m]) }
+  return [{type: 'mesh3d', x: V.map(a => a[0]), y: V.map(a => a[1]), z: V.map(a => a[2]), i: F.map(a => a[0]), j: F.map(a => a[1]), k: F.map(a => a[2]), color, opacity: 1}] }
+const f2 = x => (Math.abs(x) < .005 ? 0 : x).toFixed(2), vec = v => '(' + v.map(f2).join(', ') + ')';
+function frame({z, v, el, az, t}) {
+  const a = el * Math.PI / 180, b = az * Math.PI / 180, x0 = [0, 0, z], v0 = [v * Math.cos(a) * Math.cos(b), v * Math.cos(a) * Math.sin(b), v * Math.sin(a)], end = (v0[2] + Math.sqrt(v0[2] ** 2 + 2 * g * z)) / g, now = t * end;
+  const X = s => [x0[0] + v0[0] * s, x0[1] + v0[1] * s, x0[2] + v0[2] * s - g * s * s / 2], V = s => [v0[0], v0[1], v0[2] - g * s], k = .32, p = X(now), q = V(now), tip = x0.map((c, i) => c + k * v0[i]), G = [[-.5, -4.6], [9.6, -4.6], [9.6, 4.6], [-.5, 4.6]];
+  const T = [{type: 'surface', x: [[-.5, 9.6], [-.5, 9.6]], y: [[-4.6, -4.6], [4.6, 4.6]], z: [[0, 0], [0, 0]], flat: 1, cmin: 0, cmax: 1, colorscale: [[0, '#E9E7DF'], [1, '#E9E7DF']], opacity: .8}, line([...lin(0, 9, 9).map(x => [[x, -4.6, .01], [x, 4.6, .01]]), ...lin(-4, 4, 8).map(y => [[-.5, y, .01], [9.6, y, .01]])], '#C9C6BA', 1.5),
+    line([lin(0, end, 60).map(X)], '#9A9AA5', 3, 'dash'), line([lin(0, now, 60).map(X)], '#222222', 8), line([lin(0, end, 60).map(s => { const c = X(s); return [c[0], c[1], .02] })], '#BDBBB0', 3), dots(lin(0, Math.floor(now / .1 + 1e-9), Math.max(1, Math.floor(now / .1 + 1e-9))).map(n => X(n * .1)), '#222222', 4),
+    line([[[0, 0, 0], x0]], '#185FA5', 9), dots([x0], '#185FA5', 8), dots([p], '#111111', 13), ...arrow(x0, v0.map(c => k * c), '#D85A30'), ...(now > .02 ? arrow(p, q.map(c => k * c), '#E9A58E', .045) : [])];
+  const L = {x: {p: [0, 0, z * .5], t: tex`\cx{\vec x_0}`, d: [-20, 0]}}; if (v > .2) L.v = {p: tip, t: tex`\ct{\vec p_0}`, d: [6, -16]}; if (now > .12) { L.p = {p, t: tex`\vec x(t)`, d: [26, 10]}; L.q = {p: p.map((c, i) => c + k * q[i]), t: tex`\vec p(t)`, d: [18, 8]} }
+  return {traces: T, labels: L, num: [[tex`\cx{\vec x_0}/\mathrm m`, vec(x0)], [tex`\ct{\vec p_0}/\mathrm{kg\,m\,s^{-1}}`, vec(v0)], [tex`t/\mathrm s`, f2(now)], [tex`\vec x(t)/\mathrm m`, vec(p)], [tex`\vec p(t)/\mathrm{kg\,m\,s^{-1}}`, vec(q)], [tex`H(\vec x,\vec p)/\mathrm J`, f2((q[0] ** 2 + q[1] ** 2 + q[2] ** 2) / 2 + g * p[2])]]} }
+return {cam: [.55, -1.7, .55], box: [[-.6, 9.7], [-4.7, 4.7], [-.1, 6.6]], small: true, sample: [{z: 3, v: 7, el: 60, az: 0, t: 1}, {z: 1.5, v: 7, el: 40, az: 30, t: 1}, {z: 1.5, v: 7, el: 40, az: -30, t: 1}], frame, controls: [
+  {id: 'z', kind: 'range', label: txt`Height`, min: .5, max: 3, step: .1, init: 1.5, digits: 1},
+  {id: 'v', kind: 'range', label: txt`Size of $\vec p_0$`, min: 0, max: 7, step: .1, init: 6, digits: 1},
+  {id: 'el', kind: 'range', label: txt`Upward angle in degrees`, min: -30, max: 80, step: 1, init: 45, digits: 0},
+  {id: 'az', kind: 'range', label: txt`Sideways angle in degrees`, min: -30, max: 30, step: 1, init: 0, digits: 0},
+  {id: 't', kind: 'range', label: txt`Time, start to landing`, min: 0, max: 1, step: .005, init: 0, digits: 2, play: 2.4}]};

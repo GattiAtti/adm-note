@@ -1,7 +1,7 @@
 # Every precomputed scene of the note: name -> function returning {controls, cam, frames}.
 # Frames are listed with the last control running fastest.  Scenes computed in the browser are the .js files next to this one.
 import numpy as np
-from . import adm, admgeo, closed, flat, wallgeo as W
+from . import adm, admgeo, closed, data, flat, wallgeo as W
 SHIFT = dict(id='c', kind='range', label='Shift', values=['zero', 'moderate', 'strong', 'longer than the lapse'], init=2)
 def shifted(fn, cam=None, init=2): return lambda: dict(controls=[dict(SHIFT, init=init)], cam=cam, frames=[fn(c) for c in adm.CS])
 def single(fn, cam=None): return lambda: dict(controls=[], cam=cam, frames=[fn(0)])
@@ -47,4 +47,6 @@ SCENES = dict(
     line=shifted(adm.s_line), comp=shifted(adm.s_comp), inverse=shifted(adm.s_inverse, [1.25, -1.35, .55]), volume=shifted(adm.s_volume),
     normals=single(adm.s_normals, [2.0, -.35, .4]), bend=lambda: dict(controls=[], cam=[1.2, -1.5, .5], frames=[bend()]), curv=shifted(adm.s_curv), lie=shifted(adm.s_lie), hyperboloids=choice(flat.s_hyper, 't', 'Proper time $t$', RAD, 1, [1.1, -1.5, .75]),
     curved=lambda: dict(controls=[dict(id='h', kind='range', label='Height of the hill', values=['%.2f' % h for h in flat.HILL], init=2), dict(id='q', kind='choice', label='Point', values=['top', 'slope', 'foot'], init=1)], cam=None, frames=[flat.s_curved(j, q) for j in range(3) for q in range(3)]),
+    initial=lambda: dict(controls=[dict(id='s', kind='choice', label='Show', values=['the sheet', '$h_{ab}$', '$K_{ab}$', 'a little later'], init=1)], cam=[1.15, -1.45, .95], frames=[data.s_initial(j) for j in range(4)]),
+    wavedata=lambda: dict(controls=[dict(id='A', kind='range', label='Wave strength', values=['%.1f' % a for a in data.AMPS], init=1), dict(id='s', kind='choice', label='Show', values=[r'$\psi$', r'$\hat\Pi$', '$e^{u}$', '$K_{ij}$'], init=0)], cam=[.9, -1.5, 1.05], frames=[data.s_waves(i, j) for i in range(3) for j in range(4)]),
     spaces=spaces, wall=wall, speeds=speeds)

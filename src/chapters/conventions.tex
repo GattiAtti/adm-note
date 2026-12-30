@@ -1,0 +1,46 @@
+\title{Conventions}
+\lead{Signs, symbols and colours, in one place. Skim this page now, and come back when a sign looks wrong.}
+
+\section{How to read the pictures}
+
+Time runs upwards and light rays run at 45 degrees, except where a caption says otherwise. Drag a model to turn it. The colours mean the same thing in every formula and every drawing of space-time:
+
+\begin{itemize}
+\item \purple{purple}: the unit normal $\cn{N^\alpha}$ of a sheet, and the lapse $\cn{N}$;
+\item \green{green}: the shift $\cs{N^a}$, a displacement inside a sheet;
+\item \orange{orange}: the direction $\ct{\partial_t}$, along which the labels $y^a$ stay fixed;
+\item \blue{blue}: the displacement $\cx{dx^\alpha}$ between two events, and in \figref{full} the first coordinate.
+\end{itemize}
+
+Angles in a drawing are not the angles of the space-time metric. Two arrows that are orthogonal in space-time usually do not look orthogonal.
+
+\section{Symbols}
+
+\begin{tabular}
+Symbol & Meaning \\
+$\alpha,\beta,\dots$ and $a,b,\dots$ & indices of space-time, and of a sheet \\
+$g_{\alpha\beta}$, $h_{ab}$, $s$ & metric of space-time, of a sheet $\Sigma_t$, and of its edge $S_t$ \\
+$\cn{N}$, $\cn{N^\alpha}$, $\cs{N^a}$ & lapse, unit normal, shift: the index tells them apart \\
+$\ce{E_a^\alpha}$ & tangent vectors of a sheet \\
+$K_{ab}$, $K$ & extrinsic curvature of a sheet, and its trace \\
+$\bar\nabla$, $\bar\Gamma$, $\bar R$ & a bar marks what belongs to the metric $h_{ab}$ of the sheet \\
+$r^\alpha$, $k_S$ & outward unit normal of a wall, extrinsic curvature of the edge $S_t$ in the sheet \\
+$\sqrt g$ & short for $\sqrt{|\det g_{\alpha\beta}|}$, and likewise $\sqrt h$, $\sqrt s$, $\sqrt{h_B}$ \\
+\end{tabular}
+
+\section{Signs}
+
+\begin{itemize}
+\item The signature is $(-,+,+,+)$.
+\item The unit normal points to the future, $\cn{N_\alpha N^\alpha}=-1$ and $\cn{N_\alpha}=-N\partial_\alpha t$.
+\item The extrinsic curvature has the sign $K_{ab}=+E_a^\alpha E_b^\beta\nabla_\alpha N_\beta$. It is positive when the normals spread apart, so $K>0$ means expansion. Many texts on numerical relativity use the opposite sign.
+\item The Riemann tensor is defined by $[\nabla_\alpha,\nabla_\beta]V^\gamma=R^\gamma{}_{\delta\alpha\beta}V^\delta$, and the Ricci tensor by $R_{\alpha\beta}=g^{\gamma\delta}R_{\gamma\alpha\delta\beta}$. A sphere then has positive curvature.
+\end{itemize}
+
+\section{Units and normalisation}
+
+\begin{itemize}
+\item The speed of light is $c=1$. Newton's constant $G_N$ is written out, except in the simulations, where the text gives the units.
+\item The Einstein-Hilbert action is $\int d^4x\,\sqrt g\,R$, without the factor $1/16\pi G_N$ unless it is written.
+\item A label such as ``Blau (21.16)'' next to an equation is its number in Matthias Blau's \emph{Lecture Notes on General Relativity}.
+\end{itemize}
