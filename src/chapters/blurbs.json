@@ -6,6 +6,6 @@
  "curvature": "How a sheet bends in space-time, why this is the rate of change of its geometry, and two derivations of the formula.",
  "example": "A single curved sheet carried upwards needs lapse, shift and curvature at once.",
  "constraints": "Four of the ten equations restrict the initial data, and the other six move them forward.",
- "evolution": "What initial data look like, and three simulations that start from them: a wormhole, two waves, and a collapsing shell.",
+ "evolution": "What initial data look like, which symmetry allows a sheet to be drawn, and three simulations: a wormhole, two waves, and a collapsing shell.",
  "boundaries": "The gravitational action in ADM form, what walls and corners add to it, and how the boundary measures mass.",
  "formulas": "Everything on one page."}

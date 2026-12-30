@@ -27,9 +27,9 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12p
 </style>
 
 <div id="stage"><div class="w">
-<figure><figcaption><b>The spacetime</b><span id="cap">Time runs upwards; width is the average size of space. Drag to rotate.</span></figcaption><canvas id="vol" tabindex="0" role="img" aria-label="Three-dimensional volume of the spacetime, narrow at the big bang and big crunch. Arrow keys rotate it."></canvas>
+<figure><figcaption><b>The spacetime</b>No symmetry: all three dimensions are drawn. <span id="cap">Time runs upwards; width is the average size of space. Drag to rotate.</span></figcaption><canvas id="vol" tabindex="0" role="img" aria-label="Three-dimensional volume of the spacetime, narrow at the big bang and big crunch. Arrow keys rotate it."></canvas>
 <span class="tag" id="lb">towards the big bang</span><span class="tag" id="lc">towards the big crunch</span><span class="tag" id="ls">given sheet</span></figure>
-<figure><figcaption><b>Space at the chosen time</b>Height: how much space is stretched locally, against the sheet average. Lines follow fixed coordinates.</figcaption><canvas id="sheet" role="img" aria-label="The chosen slice of space drawn as a sheet raised where space is stretched"></canvas></figure>
+<figure><figcaption><b>Space at the chosen time</b>Not an embedding. Height: how much space is stretched locally, against the sheet average. Lines follow fixed coordinates.</figcaption><canvas id="sheet" role="img" aria-label="The chosen slice of space drawn as a sheet raised where space is stretched"></canvas></figure>
 </div></div>
 <div class="w"><div class="ctl key m"><span><i style="background:var(--pos)"></i><span id="kp"></span></span><span><i style="background:var(--neg)"></i><span id="kn"></span></span><span id="stat" role="status"></span></div>
 <div class="ctl"><button id="play">Play</button><label class="g" for="time"><span>Time <svg class="m" role="img" aria-label="t/\ell" style="width:1.2152em;height:1em;vertical-align:-0.25em"><use href="#me6d412eb44"/></svg></span><input id="time" type="range" min="0" max="1000" value="1000"><output id="ot"></output></label>

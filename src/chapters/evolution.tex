@@ -1,5 +1,5 @@
 \title{Letting space evolve}
-\lead{Give one sheet, solve the constraints on it, choose a lapse and a shift, and step forward. Each simulation below does this in your browser, and in each the choice of slicing has a different purpose.}
+\lead{Give one sheet, solve the constraints on it, choose a lapse and a shift, and step forward. Each simulation below does this in your browser. In each the choice of slicing has a different purpose, and the symmetry of the sheets decides what can be drawn.}
 
 The recipe is always the same:
 \begin{enumerate}
@@ -21,21 +21,58 @@ h_{ab}(dt)=h_{ab}(0)+2\cn{N}K_{ab}(0)\,dt+\dots
 \end{equation}
 So $h_{ab}$ is the position of space and $K_{ab}$ is its velocity. What the ball did not have is the constraint: the two fields have to match at every point. The three examples show three ways of achieving that.
 
+\section{Why these sheets can be drawn}
+
+A sheet is a space of its own. To look at it from outside we need a surface in ordinary flat space on which all distances are the same as in the sheet. Such a surface is called an \emph{embedding}. For a general sheet it is out of reach: one would have to solve nonlinear partial differential equations, and a smooth solution need not exist. A picture of a whole space-time has a second limit, because it has room for three dimensions only, time included. So there are two questions to ask before each run. How many dimensions are there, and which symmetry do the sheets have?
+
+A sheet has a \emph{symmetry} if its points can be moved along a vector field $\xi^a$ without changing the data:
+\begin{equation}\label{eq:symmetry}
+L_\xi h_{ab}=0,\qquad L_\xi K_{ab}=0
+\end{equation}
+and the same for the matter fields, if there are any. It is enough to have this on the first sheet. If the lapse and the shift are chosen with the same symmetry, every later sheet has it as well.
+
+\begin{derivation}{Why the symmetry survives the evolution}
+Take the whole history of the sheet and move it along $\xi^a$. The constraints and the evolution equations contain only geometric quantities, so the moved history is again a solution. It starts from the same data, because these do not change, and it uses the same $\cn{N}$ and $\cs{N^a}$. The data on one sheet determine the solution. The moved history is therefore the old one, and \eqref{symmetry} holds at every $t$.
+
+In the coordinates $(t,y^a)$ all parts of the line element \eqref{ds2} are then unchanged,
+\[L_\xi\cn{N}=0,\qquad L_\xi\cs{N^a}=0,\qquad L_\xi h_{ab}=0\qquad\Rightarrow\qquad L_\xi g_{\alpha\beta}=0\]
+so $\xi^a$ is a symmetry of space-time too, one that maps every sheet to itself.
+\end{derivation}
+
+A symmetry helps twice. The fields depend on fewer variables, so there is less to compute, and there are fewer directions to draw. The three runs are three different cases:
+
+\begin{tabular}
+Run & Symmetry of the sheets & Fields depend on & What the picture shows \\
+wormhole, $2+1$ & rotations $\varphi\to\varphi+\mathrm{const}$ and the reflection $\varphi\to-\varphi$ & $t$, $\rho$ & each sheet as a surface with its true distances, an embedding \\
+two waves, $2+1$ & none & $t$, $x$, $y$ & all three dimensions of space-time, but no embedding \\
+shell, $3+1$ & all rotations of a sphere & $t$, $R$ & the section through the equator, where each sheet is a flat plane \\
+\end{tabular}
+
+\subsection{A surface of revolution}
+
+With the symmetry of a circle, the embedding becomes a single integral. The rotations make $h_{ab}$ independent of $\varphi$, and the reflection forbids a term $d\rho\,d\varphi$, so
+\[h_{ab}dy^ady^b=A(t,\rho)\,d\rho^2+B(t,\rho)\,d\varphi^2\]
+The circle at $\rho$ has the circumference $2\pi\sqrt B$. Turn the symmetry of the sheet into the rotations of flat space about an axis: give this circle the radius $\sqrt B$ and a height $z(t,\rho)$. The distances agree if
+\begin{equation}\label{eq:revolve}\key
+dz^2=A\,d\rho^2-\left(d\sqrt B\right)^2\qquad\text{at fixed }t
+\end{equation}
+This has a solution wherever $|\partial_\rho\sqrt B|\leq\sqrt A$. The circles must not grow faster than the distance between them. Where they do, the sheet goes on, but it no longer fits into flat space as a surface of revolution.
+
 \section{A wormhole that closes}
 
-Start with the simplest choices. Space is a two-dimensional surface, released from rest, and space-time is empty except for a cosmological constant $\Lambda=-1/\ell^2$. In $2+1$ dimensions the vacuum equations are then $R_{\alpha\beta}=2\Lambda g_{\alpha\beta}$.
+Start with the simplest choices. Space is a two-dimensional surface with the symmetry of a circle, released from rest, and space-time is empty except for a cosmological constant $\Lambda=-1/\ell^2$. In $2+1$ dimensions the vacuum equations are then $R_{\alpha\beta}=2\Lambda g_{\alpha\beta}$.
 
 With $K_{ab}=0$ the momentum constraint is satisfied, and the Hamiltonian constraint becomes a condition on the shape alone:
 \begin{equation}\label{eq:btzdata}
 h_{ab}dy^ady^b=d\rho^2+q(\rho)^2d\varphi^2,\qquad\bar R=2\Lambda\quad\Leftrightarrow\quad q''=\frac q{\ell^2}
 \end{equation}
-Here $\rho$ is the distance from the narrowest circle, whose radius is $r_+$. Try the shapes $q=r_+\cosh(a\rho/\ell)$. They have $\bar R=-2a^2/\ell^2$, so the constraint leaves only one of them:
+Nothing here depends on $\varphi$: that is the symmetry. $\rho$ is the distance from the narrowest circle, whose radius is $r_+$. Try the shapes $q=r_+\cosh(a\rho/\ell)$. They have $\bar R=-2a^2/\ell^2$, so the constraint leaves only one of them:
 
-\scene{wormdata}{Possible initial sheets, drawn with their true inner geometry as far as that fits into flat space. The colour is purple when the constraint holds. The \blue{blue} line has length $\rho$ on each side, and the green circle has length $2\pi q(\rho)$.}
+\scene{wormdata}{Possible initial sheets. Because of the circle symmetry they can be drawn with their true distances, by \eqref{revolve}, as far as that fits into flat space. The colour is purple when the constraint holds. The \blue{blue} line has length $\rho$ on each side, and the green circle has length $2\pi q(\rho)$.}
 
-With $a=0$ the sheet is a cylinder. It is flat, and a flat sheet at rest is not allowed when $\Lambda\neq0$. Only $a=1$ passes. The radius $r_+$ stays free, and it will become the size of the black hole. The solution widens on both sides of the throat, so it is a wormhole. For the slicing take $\cn{N}=1$ and $\cs{N^a}=0$, the sheets of freely falling observers.
+With $a=0$ the sheet is a cylinder. It is flat, and a flat sheet at rest is not allowed when $\Lambda\neq0$. Only $a=1$ passes. The radius $r_+$ stays free, and it will become the size of the black hole. The solution widens on both sides of the throat, so it is a wormhole. For the slicing take $\cn{N}=1$ and $\cs{N^a}=0$, the sheets of freely falling observers. Both choices respect the symmetry, so the sheet stays circular, and it can be embedded anew at every time.
 
-\live{btz}{A wormhole released from rest. The surface is the sheet at time $t$, and the wire is the sheet at $t=0$. Drag to turn it.}
+\live{btz}{A wormhole released from rest. The surface is the sheet at time $t$, embedded by means of its circle symmetry \eqref{revolve}, and the wire is the sheet at $t=0$. Distances along the surface are distances in space. The space around it has no meaning. Drag to turn it.}
 
 The throat shrinks, and at $t=\pi\ell/2$ every circle has shrunk to a point. The horizon keeps its size. The result is a known space-time, the black hole of Bañados, Teitelboim and Zanelli, although nothing in the calculation refers to it. In these coordinates it is
 \begin{equation}\label{eq:btz}
@@ -43,9 +80,15 @@ ds^2=-dt^2+\cos^2\!t\left(d\rho^2+r_+^2\cosh^2\!\rho\,d\varphi^2\right)\qquad(\e
 \end{equation}
 and its mass is $M=r_+^2/\ell^2$ in units with $8G_N=1$.
 
+The solution also explains what the surface does. With $\sqrt A=\cos t$ and $\sqrt B=r_+\cosh\rho\,\cos t$ the embedding \eqref{revolve} gives
+\begin{equation}\label{eq:btzsurface}
+dz^2=\cos^2\!t\left(1-r_+^2\sinh^2\!\rho\right)d\rho^2
+\end{equation}
+The part of the sheet that can be drawn, $\sinh\rho\leq1/r_+$, is the same at all times, and the whole surface keeps its shape while it shrinks by the factor $\cos t$.
+
 \section{Two waves, and why the lapse matters}
 
-Now give up all symmetry. Space is a torus that carries two waves of a massless scalar field $\psi$, again with $\Lambda=-1/\ell^2$. We use units with $8\pi G_N=1$ and write $\Pi=\cn{N^\alpha}\partial_\alpha\psi$ for the rate of change along the normal. The constraints are now real equations to solve. A convenient way is to choose the conformal shape of space freely and to compute its scale:
+Now give up all symmetry. The fields depend on $t$, $x$ and $y$, and \eqref{revolve} is of no use. A picture is possible for another reason: space has only two dimensions, so space-time has three, and all of it can be drawn. Space is a torus that carries two waves of a massless scalar field $\psi$, again with $\Lambda=-1/\ell^2$. We use units with $8\pi G_N=1$ and write $\Pi=\cn{N^\alpha}\partial_\alpha\psi$ for the rate of change along the normal. The constraints are now real equations to solve. A convenient way is to choose the conformal shape of space freely and to compute its scale:
 \begin{equation}\label{eq:conf}
 h_{ij}=e^{2u}\delta_{ij},\qquad\partial^2W_i=\hat\Pi\,\partial_i\psi,\qquad-2\partial^2u-2\Lambda e^{2u}-e^{-2u}\left(\hat A^2+\hat\Pi^2\right)=|\partial\psi|^2
 \end{equation}
@@ -60,28 +103,32 @@ With $\cn{N}=1$ this run would fail. Freely falling observers are focused by the
 \bar\nabla^2N-N\left(K_{ij}K^{ij}+\Pi^2-2\Lambda\right)=\partial_tK
 \end{equation}
 
-\live{waves}{Two waves on a torus. The left view is the whole space-time, built forwards and backwards from one given sheet. The right view is space at the chosen time, raised where it is stretched.}
+\live{waves}{Two waves on a torus. The left view is the whole space-time, built forwards and backwards from one given sheet. The right view is space at the chosen time, raised where it is stretched. There is no symmetry, and neither view is an embedding.}
+
+Read the two views with care. On the left every sheet is drawn as a flat parallelogram with the average size and shape of space at that time. On the right the height shows the local scale of space. It is a graph over the coordinates and not the shape of a surface whose distances could be measured. That opposite edges are the same line makes space a torus, but it is not a symmetry: no shift of $x$ or $y$ by an arbitrary amount leaves the waves where they are.
 
 Space expands from a big bang and falls back into a big crunch. Each run stops when $|K|=10/\ell$. A freely falling observer has at most $0.2\,\ell$ of proper time left beyond that point, so only thin caps are missing.
 
 \section{A shell that becomes a black hole}
 
-The last example is in $3+1$ dimensions, with spherical symmetry. A shell of scalar field falls inwards, and there is no black hole at the start. Here the shift does the main work. Choose the slicing so that every sheet is flat space:
+The last example is in $3+1$ dimensions, one too many for a picture. Spherical symmetry removes it. The data do not change under any rotation about the centre, so all fields depend on $t$ and $R$ only, and all directions are alike. It is enough to draw the section through the equator, $\theta=\pi/2$, with the coordinates $t$, $R$ and $\varphi$. Nothing is lost: each circle stands for a sphere of area $4\pi R^2$, and a particle or light ray that starts in this section and moves along it never leaves it.
+
+A shell of scalar field falls inwards, and there is no black hole at the start. Here the shift does the main work. Choose the slicing so that every sheet is flat space, which spherical symmetry permits as long as $m\geq0$, while a space-time without symmetry has no such sheets in general:
 \begin{equation}\label{eq:pg}
 ds^2=\cn{-N^2dt^2}+(dR+\cs{N v\,dt})^2+R^2d\Omega^2,\qquad v=\sqrt{\frac{2m}R}
 \end{equation}
-in units with $G_N=c=1$. Then $\bar R=0$, and all of gravity sits in the extrinsic curvature, or equally in the function $m(t,R)$, the mass inside the radius $R$. The constraints determine $m$ on the first sheet:
+in units with $G_N=c=1$. Then $\bar R=0$. At the equator a sheet has the metric $dR^2+R^2d\varphi^2$, which is a flat plane and needs no embedding. All of gravity sits in the extrinsic curvature, or equally in the function $m(t,R)$, the mass inside the radius $R$. The constraints determine $m$ on the first sheet:
 \begin{equation}\label{eq:mprime}
 m'=4\pi R^2\left[\tfrac12(\Pi^2+\Phi^2)+v\,\Pi\Phi\right],\qquad\Phi=\psi'
 \end{equation}
 
 At the start the field is a shell moving inwards, $\psi=f(R)/R$ and $\Pi=f'(R)/R$ with $f=A\,e^{-(R-8)^2}$. The strength on the slider is proportional to $A^2$, and so roughly to the energy. The choice of $\psi$ and $\Pi$ fixes the right-hand side, and $m$ follows by integrating outwards from the centre:
 
-\scene{shelldata}{The first sheet, with one angle left out and a quarter cut away. It is a flat plane in all four views. The first three draw a quantity as height, and the colour marks where the energy is. The last one shows the unit normals $\cn{N^\alpha}$ in the coordinates $(t,R)$.}
+\scene{shelldata}{The first sheet, cut through the equator, so that each circle stands for a sphere, and with a quarter cut away. It is a flat plane in all four views. The first three draw a quantity as height, and the colour marks where the energy is. The last one shows the unit normals $\cn{N^\alpha}$ in the coordinates $(t,R)$.}
 
 Look at the normals. Inside the shell they stand upright, and the sheet lies in flat space-time. Outside they lean inwards with the slope $v=\sqrt{2m/R}$. The sheet itself is flat everywhere, so the pull of the shell is nowhere to be seen in $h_{ab}$. It is all in the way the sheet is bent, in $K^\theta{}_\theta=-v/R$. And $2m/R$ stays below 1 for every strength on the slider: there is no black hole in these data. It has to form.
 
-\live{collapse}{A shell of scalar field collapses. Left: the space-time cut open, with time running upwards and outgoing light rays as thin lines. Right: the ratio $2m/R$. Where it is larger than 1, light cannot move outwards.}
+\live{collapse}{A shell of scalar field collapses. Left: the section of space-time through the equator, cut open, with time running upwards and outgoing light rays as thin lines. By spherical symmetry each circle stands for a sphere, and each horizontal cut is a flat sheet with its true distances. Right: the ratio $2m/R$. Where it is larger than 1, light cannot move outwards.}
 
 When the field has gone, what remains is $\cn{N}=1$ and constant $m=M$. With $dT=dt-v\,dR/(1-v^2)$ the metric \eqref{pg} becomes the Schwarzschild solution
 \begin{equation}\label{eq:ss}
@@ -93,4 +140,6 @@ The sheets of constant $t$ pass smoothly through the horizon, where the time $T$
 A black hole was never put in by hand. In each run we wrote down one sheet that satisfies the constraints, and the equations did the rest, as they did for the ball. The future is contained in the present, also when the thing that evolves is space itself.
 
 The runs also show the difference between history and film. The slicing decides which film we get to see: sheets of free fall end soon, sheets of constant $K$ adapt to the matter, and flat sheets pass smoothly through a horizon. All three are legitimate, and a poor choice can spoil the film although nothing is wrong with the space-time.
+
+Symmetry is what lets us watch. It is put in once, in the data, and the evolution keeps it. For the wormhole it gives a surface with true distances, and for the shell it lets one section stand for all of space. The waves have none, and there we see space-time itself but not the shape of space.
 \end{summary}

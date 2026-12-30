@@ -43,7 +43,7 @@ python3 -m http.server 8765 --bind 127.0.0.1    # in this folder; then test in t
 5. `curvature`: extrinsic curvature as bending and as rate of change
 6. `example`: the curved sheet, with everything at once
 7. `constraints`: constraints and evolution equations
-8. `evolution`: what initial data look like; three simulations, each with its data on the first sheet
+8. `evolution`: what initial data look like; which symmetry lets a sheet be drawn or embedded; three simulations, each with its data on the first sheet and a statement of its symmetry
 9. `boundaries`: action, Hamiltonian, closed spaces, timelike walls, corner terms, energy
 10. `formulas`: all results on one page; update it when a chapter gains a result
 
@@ -60,7 +60,7 @@ The `.tex` files use a small part of LaTeX; the build stops at anything it does 
 - Links that leave the note: only `\lecturenotes{text}`, to the page of Blau's lecture notes; the address is in `site.json`.
 - References: `\eqref{x}` for `eq:x`, `\chapref{id}`, `\figref{scene}`.
 - Figures: `\scene{name}{caption}` and `\live{name}{caption}`. The caption says what to look at and what the control does.
-- The mathematics of a figure: `src/notes/name.tex`, shown folded under the caption. The build stops if it is missing. It says what is drawn and from which formulas, how the readings are computed, which numerical method is used with what accuracy, and what is only a choice for the drawing. No numbered equations; refer to those of the text. When a figure changes, change its note, and check new formulas in `src/checks/figures.py`.
+- The mathematics of a figure: `src/notes/name.tex`, shown folded under the caption. The build stops if it is missing. It says what is drawn and from which formulas, how the readings are computed, which numerical method is used with what accuracy, and what is only a choice for the drawing. For an evolving sheet it also states the symmetry, and whether the drawing is an embedding, a section or neither. No numbered equations; refer to those of the text. When a figure changes, change its note, and check new formulas in `src/checks/figures.py`.
 
 ## Adding a model
 

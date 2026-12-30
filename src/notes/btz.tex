@@ -1,4 +1,6 @@
-\textbf{Equations.} With the symmetry of a circle, $h=A\,d\rho^2+B\,d\varphi^2$ and $K_{ab}=\mathrm{diag}(P,Q)$ depend on $t$ and $\rho$. For $\cn{N}=1$, $\cs{N^a}=0$ and $\Lambda=-1$ (units with $\ell=1$) the evolution equations are
+\textbf{Symmetry.} The first sheet is symmetric under $\varphi\to\varphi+\mathrm{const}$ and $\varphi\to-\varphi$, and $\cn{N}=1$, $\cs{N^a}=0$ respect this. So every later sheet has the same symmetry, all fields depend on $t$ and $\rho$ only, and $h_{\rho\varphi}=K_{\rho\varphi}=0$. The computer solves for functions of one variable $\rho$ at each time, and the angle is supplied by the drawing.
+
+\textbf{Equations.} By the symmetry, $h=A\,d\rho^2+B\,d\varphi^2$ and $K_{ab}=\mathrm{diag}(P,Q)$ depend on $t$ and $\rho$. For $\cn{N}=1$, $\cs{N^a}=0$ and $\Lambda=-1$ (units with $\ell=1$) the evolution equations are
 \[\dot A=2P,\qquad\dot B=2Q,\qquad\dot P=-A\left(\tfrac12\bar R+Kk-2k^2+2\right),\qquad\dot Q=-B\left(\tfrac12\bar R+Kp-2p^2+2\right)\]
 with $k=P/A$, $p=Q/B$, $K=k+p$ and
 \[\bar R=-\frac2{\sqrt{AB}}\,\partial_\rho\!\left(\frac{\partial_\rho\sqrt B}{\sqrt A}\right)\]
@@ -10,4 +12,4 @@ At the start $A=1$ and $P=Q=0$, and $\sqrt B$ is computed from the constraint $\
 \[\bar R+2kp+2=0,\qquad\frac{\partial_\rho p+(p-k)\,\partial_\rho\ln\sqrt B}{\sqrt A}=0\]
 For comparison, the exact solution is $\sqrt A=\cos t$, $\sqrt B=r_+\cosh\rho\cos t$.
 
-\textbf{The surface} is drawn as a surface of revolution with radius $\sqrt B$ and height $z$, where $dz^2=A\,d\rho^2-(d\sqrt B)^2$.
+\textbf{The surface} is an embedding into flat space, computed anew at every time from the computed $A$ and $B$ with \eqref{revolve}: radius $\sqrt B$ and $dz^2=A\,d\rho^2-(d\sqrt B)^2$. It exists for $\sinh\rho\leq1/r_+$, and the drawing covers this part. The dashed lines in the diagram below it mark the same limits.
