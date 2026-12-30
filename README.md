@@ -18,7 +18,7 @@ An interactive note on the ADM formalism of general relativity: space-time cut i
 | `src/live/` | the simulations and their common frame `shell.html` |
 | `src/checks/` | exact checks of the formulas |
 | `src/macros.tex` | the colour macros |
-| `src/site.json` | author and year |
+| `src/site.json` | author, year, and the address of Blau's lecture notes |
 
 Never edit generated files; change `src/` and build.
 
@@ -57,6 +57,7 @@ The `.tex` files use a small part of LaTeX; the build stops at anything it does 
 - Formulas: `$...$`, `\[...\]`, and numbered `\begin{equation}\label{eq:x}\blau{21.16}\key ... \end{equation}`. `\blau` gives the number in Blau's lecture notes and `\key` highlights a main result; both are optional. No `\begin` inside `$...$`.
 - Colours in formulas: `\cn` normal and lapse, `\cs` shift, `\ct` time direction at fixed labels, `\cx` displacement, `\cy` second coordinate, `\ce` tangent vectors.
 - Boxes: `derivation` (folded), `remark`, `example`, `summary`, each with a title in braces.
+- Links that leave the note: only `\lecturenotes{text}`, to the page of Blau's lecture notes; the address is in `site.json`.
 - References: `\eqref{x}` for `eq:x`, `\chapref{id}`, `\figref{scene}`.
 - Figures: `\scene{name}{caption}` and `\live{name}{caption}`. The caption says what to look at and what the control does.
 - The mathematics of a figure: `src/notes/name.tex`, shown folded under the caption. The build stops if it is missing. It says what is drawn and from which formulas, how the readings are computed, which numerical method is used with what accuracy, and what is only a choice for the drawing. No numbered equations; refer to those of the text. When a figure changes, change its note, and check new formulas in `src/checks/figures.py`.
@@ -75,7 +76,7 @@ Purple is always the normal, green the shift, orange the time direction. Sheets 
 
 ## Credits
 
-The note grew out of Matthias Blau's *Lecture Notes on General Relativity*. It uses his notation, conventions and equation numbers, and the treatment in chapters 3 to 5, 7 and 9 follows his sections 18.4 and 21.1 to 21.12, several derivations step by step. The theorems on time functions quoted in chapter 1 are due to S. W. Hawking (1968) and R. Geroch (1970). The corner terms follow G. Hayward (1993) and S. W. Hawking and C. J. Hunter (1996). The wording, models and simulations were made for this note. It is an independent work that he has not reviewed.
+The note grew out of Matthias Blau's [*Lecture Notes on General Relativity*](http://blau.itp.unibe.ch/Lecturenotes.html). It uses his notation, conventions and equation numbers, and the treatment in chapters 3 to 5, 7 and 9 follows his sections 18.4 and 21.1 to 21.12, several derivations step by step. The theorems on time functions quoted in chapter 1 are due to S. W. Hawking (1968) and R. Geroch (1970). The corner terms follow G. Hayward (1993) and S. W. Hawking and C. J. Hunter (1996). The wording, models and simulations were made for this note. It is an independent work that he has not reviewed.
 
 The font is Latin Modern; its licence is in `THIRD-PARTY.md`. No other library is used.
 

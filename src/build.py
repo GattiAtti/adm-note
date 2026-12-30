@@ -79,7 +79,7 @@ class Page:
         t = cmd(t, 'eqref', lambda c: '<a href="{}">({})</a>'.format(*s.ref('eq:' + c)) if ('eq:' + c) in s.refs else '??' + c)
         t = cmd(t, 'chapref', lambda c: ('<a href="{}">conventions page</a>' if s.refs['ch:' + c][1] == '0' else '<a href="{}">Chapter {}</a>').format(*s.ref('ch:' + c)) if ('ch:' + c) in s.refs else '??' + c)
         t = cmd(t, 'figref', lambda c: '<a href="{}">Figure {}</a>'.format(*s.ref('fig:' + c)) if ('fig:' + c) in s.refs else '??' + c)
-        t = cmd(t, 'blau', lambda c: f'Blau ({c})')
+        t = cmd(t, 'blau', lambda c: f'Blau ({c})'); t = cmd(t, 'lecturenotes', lambda c: f'<a rel="external" href="{html.escape(SITE["lecturenotes"], True)}">{c}</a>')
         for w, col in (('purple', 'nor'), ('green', 'sh'), ('orange', 'dt'), ('blue', 'dx'), ('magenta', 'dy')): t = cmd(t, w, lambda c, col=col: f'<b class="c-{col}">{c}</b>')
         t = t.replace('---', '—').replace('--', '–').replace('``', '“').replace("''", '”').replace("'", '’').replace('~', '\u00a0').replace(r'\%', '%').replace(r'\ ', ' ')
         bad = re.search(r'\\[a-zA-Z]+', t)
