@@ -1,4 +1,4 @@
-# Exact checks for the initial data of chapter 8 and the corner terms of chapter 9.
+# Exact checks for the initial data of chapter 10 and the corner terms of chapter 11.
 # Corner terms, 2+1 dimensions: the wall is x = const, and all metric functions depend on (t, x, y).
 # Sheet metric h = M^2 dx^2 + sg^2 (dy + b dx)^2.  Lapse N = w cosh(eta), outward speed of the wall nu = M U^x = w sinh(eta), with e^eta = E, so everything is rational.
 # The identities contain only first derivatives of these functions and are linear in them.  So the functions are replaced by value + slope * coordinate at the origin,

@@ -100,6 +100,75 @@ Here $\sqrt g$ stands for $\sqrt{|\det g_{\alpha\beta}|}$. In the matrix of comp
 \[\det\begin{pmatrix}-N^2+N_cN^c&N_b\\N_a&h_{ab}\end{pmatrix}=\det\begin{pmatrix}-N^2&0\\N_a&h_{ab}\end{pmatrix}=-N^2\det h_{ab}\]
 \end{derivation}
 
+\section{When the sheets change too}
+
+The changes of \chapref{lapse-shift} kept the sheets, because the new time was a function of the old time only. General relativity allows more. Let the new time depend on the place as well:
+\begin{equation}\label{eq:newtime}
+t'=\tau(t,y),\qquad y'^a=y^a
+\end{equation}
+A change of the labels can be made afterwards, with the rules we know. Now points of one old sheet get different values of $t'$. The surfaces of constant $t'$ cut through the old sheets: this is another foliation of the same space-time. The split \eqref{ds2} still holds, but with a new normal, a new lapse, a new shift and a new $h_{ab}$.
+
+How different the new sheets are is measured by two numbers at each event. One is the rate $D$ at which $t'$ grows for an old normal observer, and the other compares it with the change of $t'$ inside the old sheet:
+\begin{equation}\label{eq:tilt}
+D=\cn{N^\alpha}\partial_\alpha\tau=\frac{\partial_t\tau-N^a\partial_a\tau}N,\qquad v=\frac1D\sqrt{h^{ab}\partial_a\tau\,\partial_b\tau}
+\end{equation}
+
+\begin{derivation}{The new normal is the old one, boosted}
+The new normal is proportional to $\partial_\alpha\tau$. Split this gradient with \eqref{invsplit}:
+\[\begin{aligned}g^{\alpha\beta}\partial_\beta\tau&=-D\,\cn{N^\alpha}+h^{ab}\partial_b\tau\,\ce{E_a^\alpha}\\g^{\alpha\beta}\partial_\alpha\tau\,\partial_\beta\tau&=-D^2+h^{ab}\partial_a\tau\,\partial_b\tau=-D^2(1-v^2)\end{aligned}\]
+By \eqref{lapse} the last expression is $-1/N'^2$, and by \eqref{normal} the new normal is $-N'g^{\alpha\beta}\partial_\beta\tau$.
+\end{derivation}
+
+The result is an old acquaintance:
+\begin{equation}\label{eq:boost}\key
+\cn{N'^\alpha}=\frac{\cn{N^\alpha}+w^a\ce{E_a^\alpha}}{\sqrt{1-v^2}},\qquad w^a=-\frac{h^{ab}\partial_b\tau}D,\qquad\cn{N'}=\frac1{D\sqrt{1-v^2}}
+\end{equation}
+At each event the new normal observer moves past the old one with the velocity $w^a$ of size $v$. \emph{However complicated the change of coordinates is, at a single event it is a Lorentz boost.} It is a different boost at every event, and it is allowed as long as $v<1$. The other two quantities follow from the inverse metric and from the new tangent vectors $\ce{E'_a}=\ce{E_a}-(\partial_a\tau/\partial_t\tau)\,\ct{\partial_t}$:
+\begin{equation}\label{eq:newrest}
+\cs{N'^a}=N'^2\left(\frac{D\,N^a}N+h^{ab}\partial_b\tau\right),\qquad h'_{ab}=h_{ab}-\frac{N_a\partial_b\tau+N_b\partial_a\tau}{\partial_t\tau}+g_{tt}\,\frac{\partial_a\tau\,\partial_b\tau}{(\partial_t\tau)^2}
+\end{equation}
+Lapse, shift and $h_{ab}$ are mixed with each other. This never happens when the sheets are kept, where $h_{ab}$ only changes its labels.
+
+\scene{anychange}{Flat space-time with the new time $t'=T-A\,e^{-(X^2+Y^2)/1.3}$. The flat grey tile is a piece of the old sheet through the marked event, with the old normal in black. The curved surfaces are new sheets, with the new normal in \purple{purple}. Raise $A$: where the new sheets turn grey they are steeper than a light cone, and there is no lapse any more.}
+
+\begin{example}{Four changes}
+\textbf{A boost.} Take $t'=(T-uX)/\sqrt{1-u^2}$ in flat space-time. Here $v=|u|$ everywhere. The new sheets are tilted planes, and two events that were simultaneous are so no longer. If $X$ is boosted along with $T$, the metric looks the same as before, $\cn{N'}=1$, $\cs{N'^a}=0$ and $h'_{ab}=\delta_{ab}$. The sheets are different all the same.
+
+\textbf{A bump.} Take $t'=T-f(X,Y)$, as in the figure. Then $D=1$, $v=|\partial f|$ and
+\[\cn{N'}=\frac1{\sqrt{1-|\partial f|^2}},\qquad\cs{N'^a}=-N'^2\,\partial_af,\qquad h'_{ab}=\delta_{ab}-\partial_af\,\partial_bf\]
+Space is now curved, although nothing has happened except that the clocks were set differently.
+
+\textbf{A black hole.} The Schwarzschild metric has $\cn{N^2}=1-2M/R$, no shift, and curved sheets with $h_{RR}=1/(1-2M/R)$. Choose $t'=T+g(R)$ with $g'=u/(1-u^2)$ and $u=\sqrt{2M/R}$. Then
+\[\cn{N'}=1,\qquad\cs{N'^R}=\sqrt{\frac{2M}R},\qquad h'_{RR}=1\]
+and the new sheets are flat space. The same space-time has a curved space with no shift, or a flat space with a shift. The boost between the two is $v=\sqrt{2M/R}$. It reaches the speed of light at $R=2M$, and that is where one of the two foliations has to end. It is the old one.
+
+\textbf{Two that fail.} For $t'=T+X$ we have $v=1$ and $g^{t't'}=0$: the surfaces are null, and $\cn{N'}$ is infinite. For $t'=\frac12T+X$ we have $v=2$ and $g^{t't'}=\frac34$: the surfaces contain timelike directions, so they cannot be ``space at one time''.
+\end{example}
+
+The last two are not forbidden in general relativity. Null coordinates are very useful, and Einstein's equations hold in them as in any others. They are only not of ADM form, because their first coordinate is not a time function in the sense of \eqref{timelike}. What the split needs is $D>0$ and $v<1$ everywhere, so that $t'$ grows for every observer.
+
+\subsection{Must $\ct{\partial_t}$ be timelike?}
+
+No. Two arrows go with a time coordinate, and only one of them has to be timelike:
+\begin{equation}\label{eq:twosigns}
+\begin{aligned}\cn{N^\alpha}\ \text{timelike}&\quad\Leftrightarrow\quad g^{tt}=-N^{-2}<0\\\ct{\partial_t}\ \text{timelike}&\quad\Leftrightarrow\quad g_{tt}=-N^2+N_aN^a<0\end{aligned}
+\end{equation}
+The first condition says that the sheets are spacelike, and the split needs it. The second compares the shift with the lapse. It is a statement about the labels, because new labels on the same sheets change the shift, and with it the length of $\ct{\partial_t}$. All that is asked of $\ct{\partial_t}$ is $(\partial_t)^\alpha\partial_\alpha t=1$: it has to lead from one sheet to the next. Neither condition implies the other:
+
+\begin{tabular}
+Example & sheets, $g^{tt}$ & $\ct{\partial_t}$, $g_{tt}$ \\
+flat planes with labels at rest & spacelike, $-1$ & timelike, $-1$ \\
+flat planes with labels rotating at $\Omega$, at a distance $r>1/\Omega$ & spacelike, $-1$ & spacelike, $-1+\Omega^2r^2$ \\
+black hole, flat sheets, inside $R=2M$ & spacelike, $-1$ & spacelike, $-1+2M/R$ \\
+the bump of \figref{anychange} where $v>1$ & \emph{not} spacelike, $-1+v^2$ & timelike, $-1$ \\
+\end{tabular}
+
+The first three have good sheets and are in ADM form. The last has a timelike $\ct{\partial_{t'}}$ and is not.
+
+If $\ct{\partial_t}$ is timelike, an observer can stay at a fixed label $y^a$, and the labels may be thought of as people who carry them. If it is null or spacelike, nobody can. The labels then move over the sheets faster than light, which hurts no one, since a label is not a thing. Inside the black hole it cannot be avoided if the label is to be the size $R$ of the spheres: every observer there has to move to smaller $R$. With other labels, such as those carried along the normals, $\ct{\partial_t}$ is timelike there as well.
+
 \begin{summary}{The idea to keep}
 The space-time metric is a stack of spaces together with the instructions for stacking them. The six $h_{ab}$ say what each sheet is like inside. The four numbers $\cn{N}$ and $\cs{N^a}$ say how far away the next sheet lies and how it is shifted. The formulas for the components, the inverse and the volume are all the same right-angled triangle, read in different ways. When a formula of this chapter looks arbitrary, draw the triangle.
+
+Another stack of the same space-time is just as good. At each event its normal differs from the old one by a boost, and lapse, shift and $h_{ab}$ are redistributed among each other. ``Space'' is not a part of space-time. It is a way of cutting it.
 \end{summary}

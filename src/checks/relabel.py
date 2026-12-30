@@ -1,4 +1,4 @@
-# Exact check of chapter 3: new coordinates on the same sheets.  2+1 dimensions, everything symbolic; only the Jacobian at one event enters, so this holds for all functions.
+# Exact check of chapter 5: new coordinates on the same sheets.  2+1 dimensions, everything symbolic; only the Jacobian at one event enters, so this holds for all functions.
 # Old labels y = y(t, y').  A = (dy/dy')_t, c = (dy/dt)_{y'}; then (dy'/dt)_y = -A^{-1} c.
 import sympy as sp
 N, F = sp.symbols('N F', positive=True); U = sp.Matrix(sp.symbols('U1 U2')); p, q, r = sp.symbols('p q r'); h = sp.Matrix([[p, q], [q, r]]); A = sp.Matrix(2, 2, sp.symbols('a11 a12 a21 a22')); c = sp.Matrix(sp.symbols('c1 c2'))

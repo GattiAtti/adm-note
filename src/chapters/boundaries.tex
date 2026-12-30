@@ -1,5 +1,5 @@
 \title{The action and its boundaries}
-\lead{In ADM variables the gravitational action looks like mechanics, kinetic minus potential energy. The price is a total derivative, and where space has an edge that derivative leaves something behind.}
+\lead{In ADM variables the gravitational action looks like mechanics, kinetic minus potential energy, and it keeps the full freedom of coordinates. The price is a total derivative, and where space has an edge that derivative leaves something behind.}
 
 \section{The ADM action}
 
@@ -21,7 +21,77 @@ No time derivative of $N$ or $N^a$ occurs in the action. Varying it with respect
 \begin{equation}\label{eq:H}\blau{21.97}\key
 H_{ADM}=\int d^3x\left(N\,\mathcal H+N^a\,\mathcal H_a\right),\qquad\begin{aligned}\mathcal H&=\sqrt h\left(K_{ab}K^{ab}-K^2-\bar R\right)\\\mathcal H_a&=-2\,\bar\nabla_b\pi^b{}_a\end{aligned}
 \end{equation}
-For every solution $\mathcal H=0$ and $\mathcal H_a=0$, so this Hamiltonian has the value zero. Where, then, is the energy of a star or a black hole? In the terms we have dropped.
+Compare this with the Hamiltonian \eqref{maxH} of the Maxwell field. The term $\cs{N^a}\mathcal H_a$ is built like $\cs{A_0}\,\partial_aE^a$, a free function times a constraint. But there an energy density stood beside it, and here there is only another constraint. The term $\cn{N}\mathcal H$ is built like the Hamiltonian \eqref{clockH} of a ball that carries its own clock. In the language of \chapref{dirac} all four constraints are first class, and $\cn{N}$ and $\cs{N^a}$ are the free functions that belong to them.
+
+For every solution $\mathcal H=0$ and $\mathcal H_a=0$, so this Hamiltonian has the value zero. A Hamiltonian that vanishes is the mark of a theory whose time is only a label. This raises a question.
+
+\section{Does the split fix a gauge?}
+
+General relativity allows every choice of coordinates, and the Einstein-Hilbert action treats all four alike. The ADM action has a time and three labels, and they look very different. Has part of the freedom been given up? In the language of gauge theory: does the split fix a gauge, wholly or in part?
+
+It does not. A \emph{gauge condition} is an equation that singles out some coordinate systems, four equations if it is to fix all four coordinates. The split contains no such equation.
+
+\textbf{Every metric fits.} Take any space-time metric, in any coordinates in which the sheets of constant $t$ are spacelike. By \eqref{comp} and \eqref{inv} it is already in ADM form:
+\begin{equation}\label{eq:readoff}
+h_{ab}=g_{ab},\qquad\cs{N_a}=g_{ta},\qquad\cn{N}^2=-\frac1{g^{tt}}
+\end{equation}
+The ten components of $g_{\alpha\beta}$ have become $6+3+1$ others, and none of them has been given a value. The only demand, $g^{tt}<0$ and positive $h_{ab}$, is an inequality. A small change of coordinates does not violate it.
+
+\textbf{The action keeps its symmetry.} Move everything in space-time along an arbitrary small vector field. Split it like $\ct{\partial_t}$ in \eqref{split}, into a part $\varepsilon$ along the normal and a part $\xi^a$ in the sheet:
+\[\xi^\alpha=\varepsilon\,\cn{N^\alpha}+\xi^a\ce{E_a^\alpha}\]
+Then the ADM variables change by
+\begin{equation}\label{eq:gauge}\key
+\begin{aligned}\delta h_{ab}&=2\varepsilon K_{ab}+L_\xi h_{ab}\\\delta\cn{N}&=\partial_t\varepsilon-N^a\partial_a\varepsilon+\xi^a\partial_aN\\\delta\cs{N^a}&=\partial_t\xi^a-[N,\xi]^a-h^{ab}\left(N\partial_b\varepsilon-\varepsilon\,\partial_bN\right)\end{aligned}
+\end{equation}
+with $[N,\xi]^a=N^b\partial_b\xi^a-\xi^b\partial_bN^a$. Here $\varepsilon$ and $\xi^a$ are four arbitrary functions of $t$ and $y^a$, as many as in the original theory, and $S_{ADM}$ changes by boundary terms only. The symmetry is all there. What has been lost is that one can \emph{see} it. The part $\xi^a$ is still visible, since the action is written with tensors of the sheet. The part $\varepsilon$ is hidden: it pushes the sheets forwards and backwards by different amounts at different places, and $\delta h_{ab}=2\varepsilon K_{ab}$ looks like a piece of evolution.
+
+\textbf{The constraints are its trace.} Because $\cn{N}$ and $\cs{N^a}$ stay free, we can vary the action with respect to them, and this gives four constraints, one for each arbitrary function. In the Hamiltonian theory they also generate the changes \eqref{gauge} of $h_{ab}$ and $\pi^{ab}$, on solutions, as the Gauss law generates the gauge transformations \eqref{gaussgen} of the potential. With $H[\varepsilon]=\int d^3x\,\varepsilon\,\mathcal H$ and $P[\xi]=\int d^3x\,\xi^a\mathcal H_a$ their Poisson brackets close among themselves:
+\begin{equation}\label{eq:algebra}\blau{21.124}
+\begin{aligned}\{P[\xi_1],P[\xi_2]\}&=P\left[[\xi_1,\xi_2]\right]\\\{P[\xi],H[\varepsilon]\}&=H[\xi^a\partial_a\varepsilon]\\\{H[\varepsilon_1],H[\varepsilon_2]\}&=P\left[h^{ab}(\varepsilon_1\partial_b\varepsilon_2-\varepsilon_2\partial_b\varepsilon_1)\right]\end{aligned}
+\end{equation}
+For the Gauss law all such brackets vanish, see \eqref{maxalg}. Here they do not, and the metric in the last line is the price of the split. ``Along the normal'' means something different for every metric, so these are not the brackets of four-dimensional vector fields with fixed components. They describe how a sheet can be deformed in space-time.
+
+\begin{remark}{Two freedoms that are easily confused}
+\chapref{lapse-shift} kept the sheets and found the smaller class \eqref{allowed}, with $t'=f(t)$. That was an exercise with one foliation held fixed. In \eqref{gauge} it is the case $\varepsilon=\epsilon(t)\,N$ with $\xi^a$ arbitrary. The theory itself holds no foliation fixed: $\varepsilon$ may depend on the place, and then the sheets become other sheets. If a law of gravity were invariant only under \eqref{allowed}, the sheets would be physical and one could ask experiments to find them. In general relativity they are not.
+\end{remark}
+
+What happens to the constraints when the sheets become others? By \eqref{boost} the new normal is $\cn{N'^\alpha}=\gamma\,(\cn{N^\alpha}+w^a\ce{E_a^\alpha})$ with $\gamma=1/\sqrt{1-v^2}$. The Hamiltonian constraint in empty space says that the component of $G_{\alpha\beta}$ along the normal vanishes, and on the new sheets this component is
+\begin{equation}\label{eq:mixed}
+G_{\alpha\beta}\cn{N'^\alpha N'^\beta}=\gamma^2\left(G_{\alpha\beta}\cn{N^\alpha N^\beta}+2w^a\,G_{\alpha\beta}\ce{E_a^\alpha}\cn{N^\beta}+w^aw^b\,G_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}\right)
+\end{equation}
+The first two terms are the old constraints. The third contains the old evolution equations. So constraints and evolution are not two kinds of law. The division depends on the sheets, and only all ten equations together are independent of it. The reverse is true as well: if the Hamiltonian constraint holds on every sheet that can be laid through an event, all ten equations hold there.
+
+\subsection{When a gauge is fixed}
+
+In \figref{gaugecut} a gauge condition was a surface that cuts each orbit once. Here we proceed in another way and prescribe the free functions themselves. The gauge is fixed when we say what $\cn{N}$ and $\cs{N^a}$ are. These are four conditions, and each run of \chapref{evolution} had its own: $\cn{N}=1$ and $\cs{N^a}=0$ for the wormhole; a uniform $K$ and $\cs{N^a}=0$ for the waves; flat sheets labelled by $R$, which determine both, for the shell.
+
+Even then something is left. The gauge $\cn{N}=1$, $\cs{N^a}=0$ survives a change \eqref{gauge} if
+\begin{equation}\label{eq:residual}
+\partial_t\varepsilon=0,\qquad\partial_t\xi^a=h^{ab}\partial_b\varepsilon
+\end{equation}
+The solutions contain four functions of the three labels $y^a$ and no longer of $t$. They are the values of $\varepsilon$ and $\xi^a$ on one sheet: we may still choose the first sheet and the labels on it.
+
+\scene{gaugefree}{One gauge, many foliations. Whatever the first two sliders do, the lapse is 1 and the shift is 0 everywhere, as the first three readings show for the marked point. Yet the sheets differ, and so does $K$. The \orange{orange} lines are the curves of fixed label. They follow the normals of the first sheet, and the yellow sheet moves along them with the time $t$.}
+
+\begin{tabular}
+What has been chosen & Freedom that is left \\
+nothing but the split itself & four functions of $t$ and $y^a$ \\
+one foliation & $t'=f(t)$ and $y'^a(t,y)$ \\
+$\cn{N}$ and $\cs{N^a}$ & four functions of $y^a$ \\
+also the first sheet and its labels & none \\
+\end{tabular}
+
+\begin{example}{Why the gauge must not be fixed too early}
+Fix the gauge in the equations and not in the action. Take flat space that expands, $h_{ab}=a(t)^2\delta_{ab}$, with a cosmological constant. Per unit of coordinate volume the ADM action has the Lagrangian
+\[L=-\frac{6a\dot a^2}N-2\Lambda N a^3\]
+Varying $\cn{N}$ and then setting $\cn{N}=1$ gives the constraint, varying $a$ gives nothing new, and
+\[3\,\frac{\dot a^2}{a^2}=\Lambda\]
+Now set $\cn{N}=1$ first. Only $a$ is left to vary, and all we learn is that
+\[\frac d{dt}\left[a^3\left(3\,\frac{\dot a^2}{a^2}-\Lambda\right)\right]=0\quad\Rightarrow\quad3\,\frac{\dot a^2}{a^2}=\Lambda+\frac C{a^3}\]
+with any constant $C$. The extra term is that of dust which nobody has put in. The lost equation was the Hamiltonian constraint. This is also the shortest answer to the question of this section: if the split had fixed the gauge, there would be no constraints.
+\end{example}
+
+Two reservations belong to the answer. The split does restrict the space-time as a whole, because it must consist of spacelike sheets, one for each time, and so it has the form of a time interval times $\Sigma$. That is a condition on the space-time and not on its coordinates. And where space has an edge, changes of coordinates that reach the edge need not be mere changes of labels. This brings us back to the Hamiltonian. If it vanishes, where is the energy of a star or a black hole? In the terms we have dropped.
 
 \section{Does space have an edge?}
 
@@ -179,9 +249,11 @@ For Schwarzschild space-time $k_S^0=2/R$. Before the limit is taken, the express
 \begin{equation}\label{eq:ER}
 E(R)=\frac R{G_N}\left(1-\sqrt{1-\frac{2m}R}\right)\;\longrightarrow\;\frac m{G_N}=M
 \end{equation}
-The last reading under \figref{tiles} shows $E(R)$. It decreases towards 1, in units of $M$, as the wall moves outwards. The energy that was missing from the Hamiltonian is found at the edge of space.
+The last reading under \figref{tiles} shows $E(R)$. It decreases towards 1, in units of $M$, as the wall moves outwards. The energy that was missing from the Hamiltonian is found at the edge of space, as the charge inside a sphere is found from the electric field on its surface \eqref{gaussint}.
 
 \begin{summary}{The idea to keep}
+Writing gravity in ADM variables fixes nothing. All four coordinates are as free as before, and the four constraints are the proof. A gauge is fixed only when somebody decides what $\cn{N}$ and $\cs{N^a}$ are.
+
 Every boundary carries the information that the piece of space-time inside it cannot know: how the boundary is bent. A face contributes its curvature $K$, and an edge contributes the angle between the two faces that meet there. Leave one out, and the action no longer has the right extremum.
 
 The energy fits the same pattern. Deep inside, moving forward in time only changes our labels, so the Hamiltonian vanishes there. At the edge the lapse is no longer ours to choose, because it is tied to the clock of an observer far away. That is why the mass of a star is not found by adding up something over space. It is read off at the boundary.

@@ -27,7 +27,7 @@ class Tex:
         with tempfile.TemporaryDirectory() as d:
             d = Path(d); body = '\n'.join(r'\begin{preview}$%s$\end{preview}' % s.want[k][0] for k in new)
             (d / 'l.tex').write_text(r'\documentclass[12pt]{article}\usepackage{amsmath,amssymb}\usepackage[dvips]{xcolor}\usepackage[active,dvips,tightpage]{preview}'
-                                     '\n\\setlength\\PreviewBorder{0pt}\n' + MACROS + '\n\\begin{document}\n' + body + '\n\\end{document}')
+                                     '\n\\setlength\\PreviewBorder{0pt}\\setlength\\textwidth{2000pt}\n' + MACROS + '\n\\begin{document}\n' + body + '\n\\end{document}')
             if subprocess.run(['latex', '-interaction=batchmode', '-halt-on-error', 'l.tex'], cwd=d, stdout=subprocess.DEVNULL).returncode:
                 sys.exit('LaTeX: ' + '\n'.join(re.findall(r'(?m)^!.*\n(?:.*\n){0,4}', (d / 'l.log').read_text(errors='replace'))))
             e = subprocess.run(['dvisvgm', '--no-fonts=0', '--exact', '--precision=3', '-p1-', '-o', 'l%p.svg', 'l.dvi'], cwd=d, check=True, capture_output=True, text=True).stderr

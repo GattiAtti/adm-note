@@ -1,0 +1,170 @@
+\title{Two models: a ball and a field}
+\lead{Before space itself evolves, two easier things do. A thrown ball shows what initial data are. The electromagnetic field shows what happens when the data are not free, and when one variable has no law of motion at all.}
+
+In mechanics you give positions and momenta at one time, and the equations of motion do the rest. It helps to see this once in full. Then we do the same for Maxwell's theory in flat space-time. There we meet a constraint, a multiplier and a gauge freedom for the first time, in a setting where everything can be drawn.
+
+\section{How mechanics does it}
+
+Throw a ball. Its state at one time is a pair, the position $\vec x$ and the momentum $\vec p=m\vec v$. One function of this pair, the energy
+\begin{equation}\label{eq:ballH}
+H(\vec x,\vec p)=\frac{\vec p^{\,2}}{2m}+mgz
+\end{equation}
+generates the motion through Hamilton's equations:
+\begin{equation}\label{eq:hamilton}\key
+\dot{\vec x}=\frac{\partial H}{\partial\vec p}=\frac{\vec p}m,\qquad\dot{\vec p}=-\frac{\partial H}{\partial\vec x}=-mg\,\vec e_z,\qquad\underbrace{\vec x(0)=\cx{\vec x_0},\quad\vec p(0)=\ct{\vec p_0}}_{\text{initial data}}
+\end{equation}
+
+\scene{mechanics}{A ball with $m=1\,\mathrm{kg}$. The \blue{blue} line is the initial position and the \orange{orange} arrow is the initial momentum. Set them with the sliders, then press Play. The dashed curve shows that the whole flight is fixed before the ball moves.}
+
+The equations are of first order, so the pair at $t=0$ gives the pair a moment later, and so on. Here the steps add up to
+\begin{equation}\label{eq:ballsol}
+\vec x(t)=\cx{\vec x_0}+\frac{\ct{\vec p_0}}m\,t-\tfrac12g\,t^2\,\vec e_z,\qquad\vec p(t)=\ct{\vec p_0}-mg\,t\,\vec e_z
+\end{equation}
+The position alone would not be enough. Balls thrown from the same place with different momenta fly along different curves. The last reading under the figure is $H$, which keeps its value during the flight.
+
+\section{Maxwell's theory at one moment}
+
+Now let a field take the place of the ball. The electromagnetic field is described by a potential $A_\alpha(t,y)$, and its field strength is $F_{\alpha\beta}=\partial_\alpha A_\beta-\partial_\beta A_\alpha$. The Lagrangian density treats time and space alike:
+\begin{equation}\label{eq:maxL}\blau{21.49}
+\mathcal L=-\tfrac14F_{\alpha\beta}F^{\alpha\beta}
+\end{equation}
+To ask for the state at one moment we need moments. Choose an inertial frame, with the time $t$ and the coordinates $y^a$, $a=1,2,3$. The spaces $t=\mathrm{const}$ cut space-time into flat sheets, and the potential falls apart into $\cs{A_0}$ and the three components $\cx{A_a}$. The field strength becomes the electric and the magnetic field:
+\begin{equation}\label{eq:EB}\blau{21.51}
+F_{0a}=\cx{\dot A_a}-\partial_a\cs{A_0}=-\ct{E_a},\qquad F_{ab}=\epsilon_{abc}\,\cy{B^c}
+\end{equation}
+Solved for the fields, this is $\ct{E_a}=\partial_a\cs{A_0}-\cx{\dot A_a}$ and $\cy{B^a}=\epsilon^{abc}\partial_b\cx{A_c}$. The Lagrangian is then kinetic minus potential energy, as in mechanics:
+\begin{equation}\label{eq:EBL}\blau{21.50}
+\mathcal L=\tfrac12\left(\ct{E_aE^a}-\cy{B_aB^a}\right)
+\end{equation}
+$\ct{E_a}$ contains the velocity $\cx{\dot A_a}$, and $\cy{B^a}$ contains only derivatives along the sheet.
+
+Here $c=1$ and the units are those of Heaviside and Lorentz, so there is no $4\pi$ in Maxwell's equations. The usual electric potential is $-\cs{A_0}$, because the index is down. The indices $a,b,\dots$ of the flat sheets are raised and lowered with $\delta_{ab}$, and $\epsilon_{abc}$ is the totally antisymmetric symbol with $\epsilon_{123}=1$.
+
+\section{One variable has no momentum}
+
+The momentum of a variable is the derivative of $\mathcal L$ with respect to its velocity. For the potential this gives
+\begin{equation}\label{eq:maxmom}\blau{21.52}\key
+\ct{\Pi^a}=\frac{\partial\mathcal L}{\partial\cx{\dot A_a}}=-\ct{E^a},\qquad\Pi^0=\frac{\partial\mathcal L}{\partial\cs{\dot A_0}}=0
+\end{equation}
+Up to a sign, \emph{the electric field is the momentum of the potential}. At every point of space there is a pair $(\cx{A_a},\ct{\Pi^a})$ that corresponds to the pair $(\vec x,\vec p)$ of the ball.
+
+The variable $\cs{A_0}$ is different. Its velocity does not occur in $\mathcal L$, so its momentum vanishes, whatever the field does. A condition that follows in this way from the form of the Lagrangian alone is called a \emph{primary constraint}. There will be no equation for $\cs{\dot A_0}$.
+
+\section{The Hamiltonian}
+
+Solve \eqref{maxmom} for the velocity, $\cx{\dot A_a}=\ct{\Pi_a}+\partial_a\cs{A_0}$, and form $\ct{\Pi^a}\cx{\dot A_a}-\mathcal L$. If the fields fall off fast enough far away, a total derivative can be dropped, and the result is
+\begin{equation}\label{eq:maxH}\blau{21.56}\key
+H=\int d^3y\left[\,\tfrac12\left(\ct{\Pi_a\Pi^a}+\cy{B_aB^a}\right)+\cs{A_0}\,\partial_a\ct{E^a}\right]
+\end{equation}
+The first part is an energy density. In the second, $\cs{A_0}$ multiplies something that contains no $\cs{A_0}$. A variable that enters in this way is called a \emph{Lagrange multiplier}.
+
+\begin{derivation}{From the Lagrangian to the Hamiltonian}
+With $\ct{E^a}=-\ct{\Pi^a}$ the Lagrangian is $\mathcal L=\tfrac12(\ct{\Pi_a\Pi^a}-\cy{B_aB^a})$. Therefore
+\[\begin{aligned}\ct{\Pi^a}\cx{\dot A_a}-\mathcal L&=\ct{\Pi^a}\left(\ct{\Pi_a}+\partial_a\cs{A_0}\right)-\tfrac12\left(\ct{\Pi_a\Pi^a}-\cy{B_aB^a}\right)\\&=\tfrac12\left(\ct{\Pi_a\Pi^a}+\cy{B_aB^a}\right)+\ct{\Pi^a}\,\partial_a\cs{A_0}\\&=\tfrac12\left(\ct{\Pi_a\Pi^a}+\cy{B_aB^a}\right)-\cs{A_0}\,\partial_a\ct{\Pi^a}+\partial_a\left(\cs{A_0}\ct{\Pi^a}\right)\end{aligned}\]
+The last term is a total derivative. Where space has an edge it may not be dropped without a thought. For gravity just such a term will carry the energy, see \chapref{boundaries}.
+\end{derivation}
+
+For fields, the derivatives in Hamilton's equations become variations, $\cx{\dot A_a}=\delta H/\delta\ct{\Pi^a}$ and $\ct{\dot\Pi^a}=-\delta H/\delta\cx{A_a}$. They give
+\begin{equation}\label{eq:maxevol}\blau{21.58}\key
+\cx{\dot A_a}=\ct{\Pi_a}+\partial_a\cs{A_0},\qquad\ct{\dot\Pi^a}=-\epsilon^{abc}\partial_b\cy{B_c}
+\end{equation}
+The first equation is the definition of $\ct{E_a}$ once more. The second is Maxwell's equation $\ct{\dot E^a}=\epsilon^{abc}\partial_b\cy{B_c}$. These two equations move the field forward, just as \eqref{hamilton} moves the ball. The other two Maxwell equations $\cy{\dot B^a}=-\epsilon^{abc}\partial_b\ct{E_c}$ and $\partial_a\cy{B^a}=0$ need no work, since they hold for every field that comes from a potential.
+
+\scene{emwave}{Initial data for a wave. The fields depend on $x$ only, so each arrow stands for a whole plane. The back line shows the ``position'' $\cx{A_a}$, the middle line the ``momentum'' $\ct{\Pi^a}$, and the front line the fields $\ct{E^a}=-\ct{\Pi^a}$ and $\cy{B^a}$. The first slider changes the initial momentum and leaves the initial $\cx{A_a}$ alone. Press Play for $s=1$, $s=-1$ and $s=0$: the same hump runs to the right, runs to the left, or splits in two.}
+
+The ball taught us that the position alone is not enough. A picture of $\cx{A_a}$ at one moment does not say either where the wave is going. The answer is in the momentum, that is, in the electric field. The energy and the momentum under the figure keep their values, like $H$ for the ball.
+
+\section{The Gauss law restricts the data}
+
+There is one more variable to vary, $\cs{A_0}$. It has no momentum, so this gives no motion. It gives a condition:
+\begin{equation}\label{eq:gauss}\blau{21.60, 21.61}\key
+\frac{\delta H}{\delta\cs{A_0}}=\partial_a\ct{E^a}=0
+\end{equation}
+Compare it with \eqref{maxevol}. There is no time derivative in it. It says nothing about the next moment, but it says which electric fields are possible \emph{now}. This is the \emph{Gauss law}. It is the first example in this note of a constraint on initial data. The ball could start with any momentum, and the electromagnetic field cannot.
+
+One can also find it from the primary constraint. $\Pi^0=0$ must hold at all times, so $\dot\Pi^0=-\delta H/\delta\cs{A_0}$ must vanish too. A condition found by this second step is called a \emph{secondary constraint}. \chapref{dirac} makes a general method of it.
+
+With a charge density $\rho$ the constraint reads $\partial_a\ct{E^a}=\rho$. Integrated over a region with the surface $S$ and the outward surface element $dS_a$ it becomes
+\begin{equation}\label{eq:gaussint}\blau{21.62}
+\oint_S\ct{E^a}\,dS_a=\int\rho\,d^3y=Q
+\end{equation}
+
+\scene{gauss}{The field of a charge $q_1=1$ and a second charge $q_2$. The sphere $S$ is red where the field flows out and blue where it flows in. Move the sphere and change its size. As long as no charge crosses it, the field on it changes from point to point and the total flux does not. In a place without charge, all that flows in flows out again.}
+
+The surface knows the charge inside, although no charge sits on it. Remember this for \chapref{boundaries}: there the mass of a star will be read off at the edge of space in the same way.
+
+It is enough to impose the constraint once. Let the data satisfy $\partial_a\ct{E^a}=0$ and evolve them with \eqref{maxevol}. Then
+\begin{equation}\label{eq:gaussflow}
+\partial_t\left(\partial_a\ct{E^a}\right)=\epsilon^{abc}\,\partial_a\partial_b\,\cy{B_c}=0
+\end{equation}
+This vanishes because $\epsilon^{abc}$ changes sign when $a$ and $b$ are exchanged, and $\partial_a\partial_b$ does not. So $\partial_a\ct{E^a}$ keeps the value it had at every point. If it vanishes on the first sheet, it vanishes on all. Einstein's equations will show the same behaviour in \chapref{constraints}.
+
+\section{The field that nobody determines}
+
+What is $\cs{A_0}$ at the next moment? No equation says so. We have to supply it ourselves, as a function of time and place, and \eqref{maxevol} then moves $\cx{A_a}$ accordingly. Two people with the same initial data and different choices of $\cs{A_0}$ will find different potentials later. If the theory is to make predictions, the difference must have no meaning.
+
+\scene{freepot}{A magnetic field at rest, held by a steady current that is not drawn, without any electric field. The green hill below is the function $\cs{A_0}$, which we choose. By \eqref{maxevol} the blue arrows of $\cx{A_a}$ change at the rate $\partial_a\cs{A_0}$, that is, up the slope of the hill. The pale lines are their initial values. Press Play and watch the readings, taken at the black point: $\cx{A_a}$ changes, but $\ct{E^a}$, $\cy{B^a}$ and the integral of $\cx{A_a}\,dy^a$ around the loop $C$ do not.}
+
+Two solutions with the same data differ by a \emph{gauge transformation}, with some function $\Psi(t,y)$:
+\begin{equation}\label{eq:maxgauge}\key
+\cx{A_a}\rightarrow\cx{A_a}+\partial_a\Psi,\qquad\cs{A_0}\rightarrow\cs{A_0}+\dot\Psi,\qquad\ct{E^a},\ \cy{B^a}\ \ \text{unchanged}
+\end{equation}
+In the figure $\Psi=t\,\cs{A_0}$. The freedom in $\cs{A_0}$ is the freedom to choose $\Psi$ anew at every moment.
+
+The shift $\cs{N^a}$ of \chapref{lapse-shift} plays the same part in gravity, and it has the same colour here for that reason. It changes the labels on the sheets and not the geometry.
+
+\subsection{The constraint makes the transformations}
+
+That a constraint and a free function appear together is no accident. To see the connection we need the Poisson bracket. For two quantities $F$ and $G$ built from the fields at one moment it is
+\begin{equation}\label{eq:bracket}
+\{F,G\}=\int d^3y\left(\frac{\delta F}{\delta\cx{A_a}}\frac{\delta G}{\delta\ct{\Pi^a}}-\frac{\delta F}{\delta\ct{\Pi^a}}\frac{\delta G}{\delta\cx{A_a}}\right),\qquad\{\cx{A_a}(y),\ct{E^b}(y')\}=-\delta_a^b\,\delta(y,y')
+\end{equation}
+In this language Hamilton's equations are $\dot F=\{F,H\}$: the Hamiltonian generates the motion in time. In the same way every other quantity generates some motion. Take the Gauss law, weighted with a function $\Psi$ that vanishes far away:
+\begin{equation}\label{eq:gaussgen}\blau{21.63, 21.64}\key
+G[\Psi]=\int d^3y\,\Psi\,\partial_b\ct{E^b}:\quad\ \{\cx{A_a},G[\Psi]\}=\partial_a\Psi,\quad\{\ct{E^a},G[\Psi]\}=0
+\end{equation}
+These are the transformations \eqref{maxgauge}. \emph{The constraint generates the gauge transformations.} The term $\int\cs{A_0}\,\partial_a\ct{E^a}$ in the Hamiltonian is $G[\cs{A_0}]$. While the first part of $H$ moves the field forward, this part performs a gauge transformation on the way.
+
+$G[\Psi]$ contains only the electric field and no potential. So the brackets of two such constraints vanish:
+\begin{equation}\label{eq:maxalg}\blau{21.65}
+\{G[\Psi_1],G[\Psi_2]\}=0
+\end{equation}
+Gauge transformations of the electromagnetic field can be made in any order. For the constraints of gravity the brackets \eqref{algebra} will not vanish.
+
+\begin{derivation}{The two brackets}
+Integrate by parts and use $\ct{E^b}=-\ct{\Pi^b}$. Then $G[\Psi]=\int d^3y\,\ct{\Pi^b}\,\partial_b\Psi$, and \eqref{bracket} gives
+\[\{\cx{A_a},G[\Psi]\}=\frac{\delta G[\Psi]}{\delta\ct{\Pi^a}}=\partial_a\Psi,\qquad\{\ct{\Pi^a},G[\Psi]\}=-\frac{\delta G[\Psi]}{\delta\cx{A_a}}=0\]
+\end{derivation}
+
+\section{What is left: two polarisations}
+
+At each point we started with $3+3$ numbers, $\cx{A_a}$ and $\ct{\Pi^a}$. How many of them are physical? This is easiest to see for a single wave with the wave vector $k_a$. At one moment let
+\begin{equation}\label{eq:onewave}
+\cx{A_a}(y)=\cx{q_a}\cos(k_by^b),\qquad\ct{\Pi^a}(y)=\ct{p^a}\cos(k_by^b)
+\end{equation}
+Then $\partial_a\ct{\Pi^a}=-k_a\ct{p^a}\sin(k_by^b)$. A gauge transformation with $\Psi=\lambda\sin(k_by^b)$ adds $\partial_a\Psi=\lambda\,k_a\cos(k_by^b)$ to the potential. Therefore
+\begin{equation}\label{eq:reduce}\key
+\text{Gauss law:}\ \ k_a\ct{p^a}=0,\qquad\text{gauge:}\ \ \cx{q_a}\sim\cx{q_a}+\lambda\,k_a
+\end{equation}
+
+\scene{modes}{All initial data for one wave. Left: the Gauss law allows only momenta in the plane orthogonal to $k_a$. Leave the plane with the third slider, and the arrow turns grey. Right: the tip of $\cx{q_a}$ may slide along the green line with the last slider. This is a gauge transformation, and all points of a line are the same physical state. The magnetic field depends on $\epsilon^{abc}k_b\cx{q_c}$ only and does not notice. The green dot, where the line meets the plane, can stand for the whole line.}
+
+The same direction $k_a$ is lost twice, but in different ways. On the left it is \emph{forbidden}. On the right it is \emph{meaningless}. One constraint removes one number from the momenta and, through the transformations it generates, one from the potential:
+\begin{equation}\label{eq:maxcount}
+3+3-\underbrace{1}_{\text{Gauss law}}-\underbrace{1}_{\text{gauge}}=2+2
+\end{equation}
+Two pairs remain, the two polarisations of light. The space of data that obey the constraint, with gauge-equivalent data counted as one, is called the \emph{reduced phase space}. For gravity \chapref{constraints} will do the same count with four constraints, and it will find two polarisations again.
+
+\section{The energy, and a warning}
+
+When the Gauss law holds, the term with $\cs{A_0}$ drops out of \eqref{maxH}, and the value of the Hamiltonian is the energy of the field:
+\begin{equation}\label{eq:maxE}\blau{21.66}
+H=\int d^3y\,\tfrac12\left(\ct{E_aE^a}+\cy{B_aB^a}\right)=\int d^3y\,T_{00}
+\end{equation}
+So the Maxwell Hamiltonian has two parts: an energy that moves the field, and a constraint with a multiplier that changes the gauge.
+
+This is a good guide to gravity, up to a point. The shift $\cs{N^a}$ and the momentum constraint are close relatives of $\cs{A_0}$ and the Gauss law. The lapse $\cn{N}$ and the Hamiltonian constraint have no relative here. In Maxwell's theory the sheets are given, and the energy density stands in $H$ on its own. In gravity the sheets are ours to choose, and the energy density itself becomes a constraint with the multiplier $\cn{N}$. Inside space the Hamiltonian will then have no other part at all.
+
+\begin{summary}{The idea to keep}
+A ball has a position and a momentum, both are free, and the rest is motion. The electromagnetic field adds something new, and it comes from one variable, $\cs{A_0}$, that has no momentum. Seen from one side, it cannot be predicted, so we may choose it, and it only changes the description. Seen from the other side, varying it gives a law without motion, which the initial data have to obey. A freedom of description and a restriction on the data are two sides of one thing. Whenever you meet a multiplier in this note, look for both. The next chapter shows that this is a rule and not a peculiarity of light.
+\end{summary}

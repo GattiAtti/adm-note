@@ -1,4 +1,4 @@
-# Exact check of the statements about time functions (chapters 1 and 3).  2+1 dimensions unless stated.
+# Exact check of the statements about time functions (chapters 3 and 5).  2+1 dimensions unless stated.
 import sympy as sp
 res = []
 z = lambda M: all(sp.cancel(sp.together(sp.expand(e))) == 0 for e in (M if isinstance(M, sp.MatrixBase) else [M]))

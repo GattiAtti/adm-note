@@ -1,0 +1,46 @@
+# Exact checks of chapter 2: Dirac's method for two beads on an unmarked rail, for a ball that carries its own clock, and for a massive vector field; and the formulas behind the three figures.
+from sympy import *
+bad = []
+def ok(s, b): print(('PASS ' if b else 'FAIL ') + s, flush=True); bad.append(s) if not b else None
+zero = lambda e: all(simplify(expand(w)) == 0 for w in (e if isinstance(e, MatrixBase) else Matrix([e])))
+def pb(f, g, q, p): return sum(diff(f, a)*diff(g, b) - diff(f, b)*diff(g, a) for a, b in zip(q, p))
+def dirac(f, g, S, q, p): D = Matrix(len(S), len(S), lambda i, j: pb(S[i], S[j], q, p)).inv(); return simplify(pb(f, g, q, p) - sum(pb(f, S[i], q, p)*D[i, j]*pb(S[j], g, q, p) for i in range(len(S)) for j in range(len(S))))
+
+# 1. two beads: L = (x' - l)^2/2 + (y' - l)^2/2 - (x - y)^2/2
+x, y, l, vx, vy, vl, px, py, pl, v = symbols('x y l vx vy vl px py pl v', real=True); q, p = (x, y, l), (px, py, pl)
+L = (vx - l)**2/2 + (vy - l)**2/2 - (x - y)**2/2; V = (vx, vy, vl)
+ok('beads: the Hessian has rank 2 of 3', hessian(L, V).rank() == 2); sol = solve([px - L.diff(vx), py - L.diff(vy)], [vx, vy])
+H = expand((px*vx + py*vy - L).subs(sol)); G = px + py; ok('beads: H_0 = (px^2 + py^2)/2 + (x-y)^2/2 + l (px + py), p_l = 0', zero(H - (px**2 + py**2)/2 - (x - y)**2/2 - l*G) and L.diff(vl) == 0)
+HT = H + v*pl; ok('beads: p_l\' = -G, G\' = 0, l\' = v', zero(pb(pl, HT, q, p) + G) and zero(pb(G, HT, q, p)) and pb(l, HT, q, p) == v); ok('beads: first class', pb(pl, G, q, p) == 0)
+ok('beads: {.,G} moves x and y alike; x - y and p do not change', [pb(f, G, q, p) for f in (x, y, x - y, px, py)] == [1, 1, 0, 0, 0])
+t = symbols('t', real=True); e, X, Y, Lam = (Function(n, real=True)(t) for n in ('e', 'X', 'Y', 'Lam')); LL = lambda X, Y, Lam: (X.diff(t) - Lam)**2/2 + (Y.diff(t) - Lam)**2/2 - (X - Y)**2/2
+ok('beads: L is invariant under x, y -> + e, l -> l + e\'', zero(LL(X + e, Y + e, Lam + e.diff(t)) - LL(X, Y, Lam))); ok('beads, control: not without the change of l', not zero(LL(X + e, Y + e, Lam) - LL(X, Y, Lam)))
+r0, p0, c, w = symbols('r0 p0 c w', real=True); W = sqrt(2); r = r0*cos(W*t) + W*p0*sin(W*t); P = p0*cos(W*t) - r0/W*sin(W*t); s = 2*c*t + w*sin(2*t); lam = c + w*cos(2*t); xx, yy = (s + r)/2, (s - r)/2
+ok('figure beads: solves Hamilton\'s equations with l(t) = c + w cos 2t', zero(xx.diff(t) - P - lam) and zero(yy.diff(t) + P - lam) and zero(P.diff(t) + r)); ok('figure beads: P^2 + r^2/2 is constant', zero((P**2 + r**2/2).diff(t)))
+
+# 2. gauge condition F = x cos a + y sin a
+a = symbols('a', real=True); F = x*cos(a) + y*sin(a); q2, p2 = (x, y), (px, py); d = pb(F, G, q2, p2)
+ok('{F, G} = cos a + sin a, zero at 135 degrees', zero(d - cos(a) - sin(a)) and d.subs(a, 3*pi/4) == 0); D = lambda f, g: dirac(f, g, [F, G], q2, p2); m = sin(a)/(sin(a) + cos(a))
+ok('Dirac brackets: {x, px} = sin a/(sin a + cos a), {x - y, px} = 1, constraints drop out', zero(D(x, px) - m) and zero(D(x - y, px) - 1) and all(zero(D(f, g)) for f in (x, y, px, py) for g in (F, G)))
+pp = symbols('P', real=True); lg = pp*(sin(a) - cos(a))/(sin(a) + cos(a)); ok('F\' = 0 fixes l', zero(cos(a)*(pp + lg) + sin(a)*(-pp + lg))); rr = symbols('r', real=True); ss = rr*(sin(a) - cos(a))/(sin(a) + cos(a)); ok('the section F = 0 at given r', zero(cos(a)*(ss + rr)/2 + sin(a)*(ss - rr)/2))
+
+# 3. the ball with a clock: z(tau), t(tau), L = m z'^2/(2 t') - m g z t'
+mm, g, N = symbols('m g N', positive=True); z, T, pz, pt, vz = symbols('z T pz pt vz', real=True); vt = symbols('vt', positive=True); L = mm*vz**2/(2*vt) - mm*g*z*vt; Hb = pz**2/(2*mm) + mm*g*z; C = pt + Hb; mom = {pz: L.diff(vz), pt: L.diff(vt)}
+ok('clock: Hessian of rank 1, C = p_t + H = 0 identically, H_0 = 0', simplify(hessian(L, (vz, vt))).rank(simplify=True) == 1 and zero(C.subs(mom)) and zero((pz*vz + pt*vt - L).subs(mom)))
+Q, R = (z, T), (pz, pt); ok('clock: t\' = N, z\' = N p/m, p\' = -N m g, p_t\' = 0', [simplify(pb(f, N*C, Q, R)) for f in (T, z, pz, pt)] == [N, N*pz/mm, -N*mm*g, 0])
+u, b, Tm, z0, q0 = symbols('u b Tm z0 q0', positive=True); tt = Tm*(u + b*u*(1 - u)); zt = z0 + q0*tt/mm - g*tt**2/2; pzt = q0 - mm*g*tt; NN = Tm*(1 + b*(1 - 2*u))
+ok('figure clock: N = dt/du, and the curve solves the equations for every b', zero(tt.diff(u) - NN) and zero(zt.diff(u) - NN*pzt/mm) and zero(pzt.diff(u) + NN*mm*g) and zero((pzt**2/(2*mm) + mm*g*zt).diff(u)))
+f = Function('f')(u); Z = Function('Z')(u); Tt = Function('Tt')(u); LC = lambda Z, Tt: mm*Z.diff(u)**2/(2*Tt.diff(u)) - mm*g*Z*Tt.diff(u); h = symbols('h'); eps = Function('eps')(u)
+var = LC(Z + h*eps*Z.diff(u), Tt + h*eps*Tt.diff(u)).doit().diff(h).subs(h, 0).doit(); ok('clock: a change of the label tau changes L by a total derivative', zero(simplify(var - (eps*LC(Z, Tt)).diff(u).doit())))
+# relativistic particle: L = x'^2/(2N) - N m^2/2
+k = symbols('k0:3', real=True); sg = (-1, 1, 1); vv = symbols('u0:3', real=True); Lr = sum(s_*w_**2 for s_, w_ in zip(sg, vv))/(2*N) - N*mm**2/2; low = [Lr.diff(w_) for w_ in vv]; Hr = simplify(sum(a_*b_ for a_, b_ in zip(low, vv)) - Lr)
+ok('relativistic particle: H_0 = N (p^2 + m^2)/2', zero(Hr - N*(sum(s_*l_**2 for s_, l_ in zip(sg, low)) + mm**2)/2))
+
+# 4. massive vector field, one Fourier mode is enough because everything is linear: H = (P^2 + B^2 + m^2 A^2)/2 - m^2 A0^2/2 - A0 div P
+S = symbols('s1:4', real=True); Fn = lambda n: Function(n, real=True)(*S); A0, Ps = Fn('A0'), Matrix([Fn(f'P{i}') for i in (1, 2, 3)]); divP = sum(Ps[i].diff(S[i]) for i in range(3)); HH = -mm**2*A0**2/2 - A0*divP
+chi = HH.diff(A0); ok('massive field: dH/dA_0 = div E - m^2 A_0, and it depends on A_0', zero(chi - (-divP - mm**2*A0)) and chi.diff(A0) == -mm**2)
+
+# 5. counting: twice the number of degrees of freedom = dimension - 2 first class - second class
+n = lambda dim, first, second=0: dim - 2*first - second
+ok('counting: beads 2, clock 2, Maxwell 4, massive 6, gravity 4', [n(6, 2), n(4, 1), n(8, 2), n(8, 0, 2), n(20, 8)] == [2, 2, 4, 6, 4])
+raise SystemExit(1 if bad else 0)

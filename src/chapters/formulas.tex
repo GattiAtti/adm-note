@@ -1,6 +1,37 @@
 \title{Formulas}
 \lead{The results of all chapters on one page. The signs are explained on the \chapref{conventions}. The numbers marked ``Blau'' are those of Matthias Blau's \lecturenotes{\emph{Lecture Notes on General Relativity}}.}
 
+\section{The two models}
+
+The ball, with $H=\vec p^{\,2}/2m+mgz$:
+\begin{equation}
+\dot{\vec x}=\frac{\partial H}{\partial\vec p}=\frac{\vec p}m,\qquad\dot{\vec p}=-\frac{\partial H}{\partial\vec x}=-mg\,\vec e_z
+\end{equation}
+The Maxwell field, with $\ct{\Pi^a}=-\ct{E^a}$, $\Pi^0=0$ and $\cy{B^a}=\epsilon^{abc}\partial_b\cx{A_c}$:
+\begin{equation}
+H=\int d^3y\left[\,\tfrac12\left(\ct{\Pi_a\Pi^a}+\cy{B_aB^a}\right)+\cs{A_0}\,\partial_a\ct{E^a}\right]
+\end{equation}
+\begin{equation}
+\cx{\dot A_a}=\ct{\Pi_a}+\partial_a\cs{A_0},\qquad\ct{\dot\Pi^a}=-\epsilon^{abc}\partial_b\cy{B_c},\qquad\partial_a\ct{E^a}=0
+\end{equation}
+\begin{equation}
+\begin{aligned}G[\Psi]=\int d^3y\,\Psi\,\partial_b\ct{E^b}:\qquad&\{\cx{A_a},G[\Psi]\}=\partial_a\Psi,\qquad\{\ct{E^a},G[\Psi]\}=0\\&\{G[\Psi_1],G[\Psi_2]\}=0\end{aligned}
+\end{equation}
+
+\section{Constraints}
+
+Primary constraints $\phi_m=0$ enter with free functions, every constraint must survive, and first-class constraints $G_A$ generate the gauge transformations:
+\begin{equation}
+\begin{aligned}H_T&=H_0+\cs{v^m}\phi_m,&\qquad\{\phi_m,H_T\}&\approx0\\\delta f&=\varepsilon^A\{f,G_A\},&\qquad\{G_A,G_B\}&=U_{AB}{}^C\,G_C\end{aligned}
+\end{equation}
+\begin{equation}
+2\times(\text{degrees of freedom})=\dim-2\times(\text{first class})-(\text{second class})
+\end{equation}
+\begin{equation}
+\begin{aligned}&\text{gauge condition }F=0:\qquad\{F,G\}\neq0\\&\{f,g\}_D=\{f,g\}-\{f,S_r\}\,\Delta^{rs}\{S_s,g\},\qquad\Delta_{rs}=\{S_r,S_s\}\end{aligned}
+\end{equation}
+A system that carries its own clock has a Hamiltonian made of a constraint, $H_T=\cn{N}\,(p_t+H)$ with $\dot t=\cn{N}$.
+
 \section{Geometry of the sheets}
 
 \begin{equation}
@@ -25,6 +56,9 @@ g^{tt}=-N^{-2},\quad g^{at}=N^{-2}N^a,\quad g^{ab}=h^{ab}-N^{-2}N^aN^b
 K_{ab}=\ce{E_a^\alpha E_b^\beta}\nabla_\alpha\cn{N_\beta}=\frac1{2N}\left(\dot h_{ab}-\bar\nabla_aN_b-\bar\nabla_bN_a\right),\qquad K=h^{ab}K_{ab}=\nabla_\alpha\cn{N^\alpha}
 \end{equation}
 
+A new time $t'=\tau(t,y)$ gives new sheets. With $D=\cn{N^\alpha}\partial_\alpha\tau$ and $w^a=-h^{ab}\partial_b\tau/D$ the new normal is boosted with the velocity $w^a$ of size $v<1$, see \eqref{boost}:
+\[\cn{N'^\alpha}=\frac{\cn{N^\alpha}+w^a\ce{E_a^\alpha}}{\sqrt{1-v^2}},\qquad\cn{N'}=\frac1{D\sqrt{1-v^2}}\]
+
 \section{Einstein's equations}
 
 \begin{equation}
@@ -42,6 +76,10 @@ S=\int dt\left[\int_{\Sigma_t}\!d^3x\,\sqrt h\,N\left(\bar R+K_{ab}K^{ab}-K^2\ri
 \begin{equation}
 \pi^{ab}=\sqrt h\left(K^{ab}-h^{ab}K\right),\qquad E_{ADM}=-\frac1{8\pi G_N}\lim_{R\to\infty}\oint_{S_R}\!d^2x\,\sqrt s\left(k_S-k_S^0\right)
 \end{equation}
+
+A small move along $\xi^\alpha=\varepsilon\,\cn{N^\alpha}+\xi^a\ce{E_a^\alpha}$, with four arbitrary functions of $t$ and $y^a$, changes the action by boundary terms only, see \eqref{gauge}:
+\[\delta h_{ab}=2\varepsilon K_{ab}+L_\xi h_{ab},\qquad\delta\cn{N}=\partial_t\varepsilon-N^a\partial_a\varepsilon+\xi^a\partial_aN\]
+\[\delta\cs{N^a}=\partial_t\xi^a-[N,\xi]^a-h^{ab}\left(N\partial_b\varepsilon-\varepsilon\,\partial_bN\right)\]
 
 For a wall that meets the sheets with rapidity $\eta$, $\tanh\eta=\nu/N$:
 \begin{equation}

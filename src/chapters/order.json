@@ -1,4 +1,6 @@
 [["conventions", "Conventions"],
+ ["models", "Two models: ball and field"],
+ ["dirac", "Constraints and free functions"],
  ["slices", "Why slice space-time?"],
  ["foliations", "Sheets and labels"],
  ["lapse-shift", "Lapse and shift"],

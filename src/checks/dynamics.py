@@ -1,4 +1,4 @@
-# Exact checks of the formulas in chapters 7 and 9 that the other files do not cover.  2+1 dimensions unless stated.
+# Exact checks of the formulas in chapters 9 and 11 that the other files do not cover.  2+1 dimensions unless stated.
 import random
 import sympy as sp
 ok = lambda n, b: (print(n, 'holds' if b else 'FAILS'), b)[1]; res = []

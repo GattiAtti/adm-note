@@ -12,6 +12,8 @@ Time runs upwards and light rays run at 45 degrees, except where a caption says 
 \item \blue{blue}: the displacement $\cx{dx^\alpha}$ between two events, and in \figref{full} the first coordinate.
 \end{itemize}
 
+\chapref{models} and \chapref{dirac} come before there is a space-time to draw, and they use the colours for a system that evolves: \blue{blue} for its position ($\vec x$, or the potential $\cx{A_a}$), \orange{orange} for its momentum ($\vec p$, or $\ct{\Pi^a}$ and the electric field), \green{green} for the functions $\cs{A_0}$ and $\cs{\lambda}$, which we choose as we choose the shift, and \magenta{magenta} for the magnetic field.
+
 Angles in a drawing are not the angles of the space-time metric. Two arrows that are orthogonal in space-time usually do not look orthogonal.
 
 \section{Symbols}
@@ -24,6 +26,9 @@ $\cn{N}$, $\cn{N^\alpha}$, $\cs{N^a}$ & lapse, unit normal, shift: the index tel
 $\ce{E_a^\alpha}$ & tangent vectors of a sheet \\
 $K_{ab}$, $K$ & extrinsic curvature of a sheet, and its trace \\
 $\bar\nabla$, $\bar\Gamma$, $\bar R$ & a bar marks what belongs to the metric $h_{ab}$ of the sheet \\
+$A_\alpha$, $F_{\alpha\beta}$ & electromagnetic potential and field strength \\
+$\ct{E^a}$, $\cy{B^a}$, $\ct{\Pi^a}$ & electric and magnetic field, momentum of $\cx{A_a}$; the vector $\ct{E^a}$ is not related to $\ce{E_a^\alpha}$ \\
+$\{f,g\}$, $\approx$ & Poisson bracket, and ``equal on the constraint surface'' \\
 $r^\alpha$, $k_S$ & outward unit normal of a wall, extrinsic curvature of the edge $S_t$ in the sheet \\
 $\sqrt g$ & short for $\sqrt{|\det g_{\alpha\beta}|}$, and likewise $\sqrt h$, $\sqrt s$, $\sqrt{h_B}$ \\
 \end{tabular}
@@ -35,12 +40,15 @@ $\sqrt g$ & short for $\sqrt{|\det g_{\alpha\beta}|}$, and likewise $\sqrt h$, $
 \item The unit normal points to the future, $\cn{N_\alpha N^\alpha}=-1$ and $\cn{N_\alpha}=-N\partial_\alpha t$.
 \item The extrinsic curvature has the sign $K_{ab}=+E_a^\alpha E_b^\beta\nabla_\alpha N_\beta$. It is positive when the normals spread apart, so $K>0$ means expansion. Many texts on numerical relativity use the opposite sign.
 \item The Riemann tensor is defined by $[\nabla_\alpha,\nabla_\beta]V^\gamma=R^\gamma{}_{\delta\alpha\beta}V^\delta$, and the Ricci tensor by $R_{\alpha\beta}=g^{\gamma\delta}R_{\gamma\alpha\delta\beta}$. A sphere then has positive curvature.
+\item The electric field is $\ct{E_a}=-F_{0a}=\partial_a\cs{A_0}-\cx{\dot A_a}$ and the magnetic field is given by $F_{ab}=\epsilon_{abc}\cy{B^c}$. The momentum of $\cx{A_a}$ is then $\ct{\Pi^a}=-\ct{E^a}$, and the usual electric potential is $-\cs{A_0}$.
+\item The Poisson bracket has the sign $\{q,p\}=+1$, so $\dot f=\{f,H\}$, and a constraint $G$ generates $\delta f=\varepsilon\,\{f,G\}$.
 \end{itemize}
 
 \section{Units and normalisation}
 
 \begin{itemize}
 \item The speed of light is $c=1$. Newton's constant $G_N$ is written out, except in the simulations, where the text gives the units.
+\item Maxwell's theory has the Lagrangian density $-\frac14F_{\alpha\beta}F^{\alpha\beta}$ and Heaviside-Lorentz units, so that $\partial_a\ct{E^a}=\rho$.
 \item The Einstein-Hilbert action is $\int d^4x\,\sqrt g\,R$, without the factor $1/16\pi G_N$ unless it is written.
 \item A label such as ``Blau (21.16)'' next to an equation is its number in Matthias Blau's \lecturenotes{\emph{Lecture Notes on General Relativity}}.
 \end{itemize}
@@ -54,7 +62,7 @@ The metric is the flat one times a positive factor. Such a factor does not chang
 ds^2=\Omega^2\left(-dT^2+dX^2+dY^2\right),\qquad\Omega=1+0.6\,e^{-[(X+0.2)^2+(Y-0.1)^2]/1.8}
 \end{equation}
 The sheet $\Sigma_t$ is the surface $T=F(t,X,Y)$, which changes gradually from one hill to a hill beside a hollow:
-\[F=t+\left(1-\tfrac t{2.6}\right)0.55\,e^{-[(X-0.5)^2+(Y-0.2)^2]/1.1}+\tfrac t{2.6}\left(0.5\,e^{-[(X+0.5)^2+(Y-0.4)^2]}-0.4\,e^{-[(X-0.7)^2+(Y+0.6)^2]/0.9}\right)\]
+\[\begin{aligned}F=t&+\left(1-\tfrac t{2.6}\right)0.55\,e^{-[(X-0.5)^2+(Y-0.2)^2]/1.1}\\&+\tfrac t{2.6}\left(0.5\,e^{-[(X+0.5)^2+(Y-0.4)^2]}-0.4\,e^{-[(X-0.7)^2+(Y+0.6)^2]/0.9}\right)\end{aligned}\]
 With $F_a=\partial F/\partial X^a$ for $X^a=(X,Y)$, with $\dot F=\partial F/\partial t$ and $\sigma=\sqrt{1-F_1^2-F_2^2}$, the embedding gives the normal in the components $(T,X,Y)$, the lapse and the geometry of the sheet:
 \begin{equation}\label{eq:figsheet}
 \cn{N^\alpha}=\frac{(1,F_1,F_2)}{\Omega\,\sigma},\qquad\cn{N}=\frac{\Omega\,\dot F}\sigma,\qquad h_{ab}=\Omega^2(\delta_{ab}-F_aF_b)

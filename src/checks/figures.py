@@ -31,7 +31,7 @@ f = Function('f', real=True)(X, Y); q2 = 1 - f.diff(X)**2 - f.diff(Y)**2; q = sq
 ok('fixed label curve T = u N q + f(X(u), Y(u)) has the tangent N n + shift', zero(d[0] - NN*q - f.diff(X)*d[1] - f.diff(Y)*d[2]))
 r = symbols('r', positive=True); sl = lambda A, w: 2*A/w*sqrt(w/2)*exp(-Rational(1, 2))                   # largest slope of A exp(-r^2/w), at r^2 = w/2
 gA, gw = symbols('A w', positive=True); ok('hill A exp(-r^2/w): steepest at r^2 = w/2, slope A sqrt(2/(e w))', simplify(diff(r*exp(-r**2/gw), r).subs(r, sqrt(gw/2))) == 0 and simplify(sl(gA, gw) - gA*sqrt(2/(exp(1)*gw))) == 0)
-ok('hills of chapters 3 and 6 are spacelike: A^2 * 2/(e w) < 1', (Rational(11, 20)**2*2/(exp(1)*Rational(13, 10)) < 1) == True and (Rational(7, 10)**2*2/exp(1) < 1) == True)
+ok('hills of chapters 5 and 8 are spacelike: A^2 * 2/(e w) < 1', (Rational(11, 20)**2*2/(exp(1)*Rational(13, 10)) < 1) == True and (Rational(7, 10)**2*2/exp(1) < 1) == True)
 C, S_ = symbols('C S', real=True); fx, fy = symbols('f_x f_y', real=True); e1 = M([fx, 1, 0]); i3 = lambda a, b: (a.T*eta*b)[0]; e1 = e1/sqrt(i3(e1, e1)); e2 = M([fy, 0, 1]); e2 = e2 - i3(e2, e1)*e1; A1, A2 = C*e1 + S_*e2, -S_*e1 + C*e2
 ok('normal plane figure: straight label lines in (X, Y) with the directions of E_a lift to the tangents E_a', all(zero(v[0] - fx*v[1] - fy*v[2]) for v in (A1, A2)) and zero(i3(e1, e2)) and zero(M([i3(M([1, fx, fy]), v) for v in (A1, A2)])))
 

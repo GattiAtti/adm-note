@@ -36,16 +36,18 @@ python3 -m http.server 8765 --bind 127.0.0.1    # in this folder; then test in t
 ## Order of the argument
 
 0. `conventions`: colours, symbols, signs, units, and the space-time that most curved figures share; not numbered as a chapter
-1. `slices`: mechanics as the model (a thrown ball), why slice, the time function (what is asked of it, why it is not unique), the normal
-2. `foliations`: spheres and cylinders, then the general map and its curves
-3. `lapse-shift`: four steps (fixed sheets; normal and tangent plane; new labels on the same sheets, with the changes of coordinates that keep a foliation; the time direction split into lapse and shift; the lapse from the time function); examples with only a shift and only a lapse
-4. `metric`: line element, components, inverse, volume
-5. `curvature`: extrinsic curvature as bending and as rate of change
-6. `example`: the curved sheet, with everything at once
-7. `constraints`: constraints and evolution equations
-8. `evolution`: what initial data look like; which symmetry lets a sheet be drawn or embedded; three simulations, each with its data on the first sheet and a statement of its symmetry
-9. `boundaries`: action, Hamiltonian, closed spaces, timelike walls, corner terms, energy
-10. `formulas`: all results on one page; update it when a chapter gains a result
+1. `models`: two systems with Hamilton's equations: a thrown ball, then the Maxwell field in flat space-time (momentum and primary constraint, Gauss law, free potential, gauge transformations, two polarisations)
+2. `dirac`: Dirac's method with two small systems (two beads, a ball with its own clock): primary and secondary constraints, first and second class, gauge orbits, counting, gauge conditions, time as a gauge; compared with the Maxwell field and gravity
+3. `slices`: why slice, the time function (what is asked of it, why it is not unique), the normal
+4. `foliations`: spheres and cylinders, then the general map and its curves
+5. `lapse-shift`: four steps (fixed sheets; normal and tangent plane; new labels on the same sheets, with the changes of coordinates that keep a foliation; the time direction split into lapse and shift; the lapse from the time function); examples with only a shift and only a lapse
+6. `metric`: line element, components, inverse, volume; a change of coordinates that does not keep the sheets, as a boost at each event
+7. `curvature`: extrinsic curvature as bending and as rate of change
+8. `example`: the curved sheet, with everything at once
+9. `constraints`: constraints and evolution equations
+10. `evolution`: what initial data look like; which symmetry lets a sheet be drawn or embedded; three simulations, each with its data on the first sheet and a statement of its symmetry
+11. `boundaries`: action, Hamiltonian, why the split fixes no gauge and when a gauge is fixed, closed spaces, timelike walls, corner terms, energy
+12. `formulas`: all results on one page; update it when a chapter gains a result
 
 Each chapter uses only what comes before it. It ends with a `summary` that states the one idea to keep, in words, not a list of its results.
 
@@ -54,7 +56,9 @@ Each chapter uses only what comes before it. It ends with a `summary` that state
 The `.tex` files use a small part of LaTeX; the build stops at anything it does not know.
 
 - Text: `\title`, `\lead`, `\section`, `\subsection`, `\emph`, `\textbf`, `itemize`, `enumerate`, `tabular` (first row is the heading), quotes as ``` ``...'' ```. `\purple{..}`, `\green{..}`, `\orange{..}`, `\blue{..}`, `\magenta{..}` colour words like the arrows they name.
+- Formulas are never broken by TeX: split a long one with `aligned`; the page test reports one that is too wide.
 - Formulas: `$...$`, `\[...\]`, and numbered `\begin{equation}\label{eq:x}\blau{21.16}\key ... \end{equation}`. `\blau` gives the number in Blau's lecture notes and `\key` highlights a main result; both are optional. No `\begin` inside `$...$`.
+- Maxwell's theory and constraints are written with indices: $\partial_aE^a$, $\epsilon^{abc}\partial_bB_c$, $\partial_a\Psi$, and no $\nabla\cdot$, $\nabla\times$, $\vec E$. The sign $\nabla$ is kept for the covariant derivatives $\nabla_\alpha$ and $\bar\nabla_a$.
 - Colours in formulas: `\cn` normal and lapse, `\cs` shift, `\ct` time direction at fixed labels, `\cx` displacement, `\cy` second coordinate, `\ce` tangent vectors.
 - Boxes: `derivation` (folded), `remark`, `example`, `summary`, each with a title in braces.
 - Links that leave the note: only `\lecturenotes{text}`, to the page of Blau's lecture notes; the address is in `site.json`.
@@ -72,11 +76,11 @@ The `.tex` files use a small part of LaTeX; the build stops at anything it does 
 
 *Keep the page light.* Nothing is drawn unless something changes, and a model far from the screen gives its memory back. `gl.js` knows surfaces, triangle meshes, arrows, light cones, lines and points; its header lists the attributes. Give arrows and cones by their vectors (class `Mesh`), not as triangles. A model with large frames can set `split=1`, which stores the frames of each value of its first control in a file of its own. In a simulation, call `nextFrame(f)` instead of `requestAnimationFrame(f)` for playback, so that it pauses when it is off the screen. Savings must not change a formula, a grid or a reading.
 
-Purple is always the normal, green the shift, orange the time direction. Sheets are light purple and light cones yellow.
+Purple is always the normal, green the shift, orange the time direction. In `models` and `dirac` blue is a position, orange a momentum (also the electric field), green a free function, magenta the magnetic field. Sheets are light purple and light cones yellow.
 
 ## Credits
 
-The note grew out of Matthias Blau's [*Lecture Notes on General Relativity*](http://blau.itp.unibe.ch/Lecturenotes.html). It uses his notation, conventions and equation numbers, and the treatment in chapters 3 to 5, 7 and 9 follows his sections 18.4 and 21.1 to 21.12, several derivations step by step. The theorems on time functions quoted in chapter 1 are due to S. W. Hawking (1968) and R. Geroch (1970). The corner terms follow G. Hayward (1993) and S. W. Hawking and C. J. Hunter (1996). The wording, models and simulations were made for this note. It is an independent work that he has not reviewed.
+The note grew out of Matthias Blau's [*Lecture Notes on General Relativity*](http://blau.itp.unibe.ch/Lecturenotes.html). It uses his notation, conventions and equation numbers, and the treatment in chapters 5 to 7, 9 and 11 follows his sections 18.4 and 21.1 to 21.12, and the Maxwell part of chapter 1 his section 21.5, several derivations step by step. The theorems on time functions quoted in chapter 3 are due to S. W. Hawking (1968) and R. Geroch (1970). Chapter 2 presents the method of P. A. M. Dirac (1964), in an order and partly a notation that follow H. J. Rothe and K. D. Rothe, *Classical and Quantum Dynamics of Constrained Hamiltonian Systems* (2010). The corner terms follow G. Hayward (1993) and S. W. Hawking and C. J. Hunter (1996). The wording, models and simulations were made for this note. It is an independent work that he has not reviewed.
 
 The font is Latin Modern; its licence is in `THIRD-PARTY.md`. No other library is used.
 
