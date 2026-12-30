@@ -7,10 +7,10 @@ with $k=P/A$, $p=Q/B$, $K=k+p$ and
 \[\bar R=-\frac2{\sqrt{AB}}\,\partial_\rho\!\left(\frac{\partial_\rho\sqrt B}{\sqrt A}\right)\]
 At the start $A=1$ and $P=Q=0$, and $\sqrt B$ is computed from the constraint $\partial_\rho^2\sqrt B=\sqrt B$ in its difference form. Its solution is $r_+\cosh\rho$.
 
-\textbf{Method.} The derivatives are differences of second order on 1121 points in $|\rho|\leq7$, and the steps in time are of the Runge-Kutta type of fourth order. The known solution is not used. If $B$ and $Q$ are multiplied by the same constant, the equations do not change. So the page solves them once, with $r_+=1$, and rescales the circles for the slider.
+\textbf{Method.} The derivatives are differences of second order on 1121 points in $|\rho|\leq7$, and the steps in time are of the Runge-Kutta type of fourth order. They end at the time 1.52, shortly before the circles close. The known solution is not used. If $B$ and $Q$ are multiplied by the same constant, the equations do not change. So the page solves them once, with $r_+=1$, and rescales the circles for the slider.
 
 \textbf{Readings.} The horizon is where light rays that move outwards stop spreading, $p+\partial_\rho\sqrt B/\sqrt{AB}=0$. The mass is $B\,(1+p^2-(\partial_\rho\sqrt B)^2/AB)$ at the throat. The constraint error is the largest violation, on all sheets so far with $|\rho|\leq3$, of
 \[\bar R+2kp+2=0,\qquad\frac{\partial_\rho p+(p-k)\,\partial_\rho\ln\sqrt B}{\sqrt A}=0\]
 For comparison, the exact solution is $\sqrt A=\cos t$, $\sqrt B=r_+\cosh\rho\cos t$.
 
-\textbf{The surface} is an embedding into flat space, computed anew at every time from the computed $A$ and $B$ with \eqref{revolve}: radius $\sqrt B$ and $dz^2=A\,d\rho^2-(d\sqrt B)^2$. It exists for $\sinh\rho\leq1/r_+$, and the drawing covers this part. The dashed lines in the diagram below it mark the same limits.
+\textbf{Drawn.} The surface is an embedding into flat space, computed anew at every time from the computed $A$ and $B$ with \eqref{revolve}: radius $\sqrt B$ and $dz^2=A\,d\rho^2-(d\sqrt B)^2$. It exists for $\sinh\rho\leq1/r_+$, and the drawing covers this part. Its colour changes at the horizon, and the wire is the same surface at the start. The dashed lines in the diagram below it mark the same limits.

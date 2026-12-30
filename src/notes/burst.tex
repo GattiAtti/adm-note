@@ -1,11 +1,16 @@
 \textbf{Drawn.} The field is computed from its data. With $\cs{A_0}=0$ and the potential \eqref{ring}, Hamilton's equations become \eqref{radial} for the two functions $\cx{a}(t,r)$ and $\ct{\pi}(t,r)$. The first slider sets the data. With $g=r\,e^{-r^2/w^2}$ and $w=0.6$ they are
 \[\cx{a}(0,r)=g\cos\vartheta,\qquad\ct{\pi}(0,r)=\frac gw\sin\vartheta\]
-The page steps them forward on 480 points between $r=0$ and $6$, with central differences and time steps of $0.005$, in which $\ct{\pi}$ and $\cx{a}$ are advanced in turn (the leapfrog method).
 
-The grid on the left is the plane $y^3=0$ of flat space, with lines at equal distances. The orange arrows are $\ct{E^a}=-\ct{\Pi^a}$ in this plane, and the magenta arrows are $\cy{B^a}$ in the plane $y^2=0$. The field is the same for every direction around the axis $y^3$. On the right, the discs are the plane $y^3=0$ of $\Sigma_0$ and of $\Sigma_t$, and the colour is $\cy{B^3}$: magenta upwards, blue downwards. A wave that spreads out becomes weaker like $1/r$. To keep it visible, arrows and colours are multiplied by $1+r/w$, and very long arrows are cut off. The yellow circles have the radius $t$, and the yellow lines are light rays that leave the centre at $t=0$.
+The grid on the left is the plane $y^3=0$ of flat space, with lines at equal distances. The orange arrows are $\ct{E^a}=-\ct{\Pi^a}$ in this plane, and the magenta arrows are $\cy{B^a}$ in the plane $y^2=0$. On the right, the discs are the plane $y^3=0$ of $\Sigma_0$ and of $\Sigma_t$, and the colour is $\cy{B^3}$: magenta upwards, blue downwards. The yellow circles have the radius $t$, and the yellow lines are light rays that leave the centre at $t=0$.
+
+\textbf{Symmetry.} The field is the same for every direction around the axis $y^3$. So the two functions above hold all of it, and one plane through the axis shows the magnetic field everywhere.
+
+\textbf{Method.} The page steps the two functions forward on 480 points between $r=0$ and $6$, with central differences and time steps of $0.005$, in which $\ct{\pi}$ and $\cx{a}$ are advanced in turn (the leapfrog method). At the two ends of the grid the functions are held fixed. In the centre both vanish for a regular field, and the wave does not come near the outer end in the time that the slider allows. The equations are linear, so the page does this once for the potential alone and once for the momentum alone, and adds the two results with the factors of the formula above.
+
+\textbf{A choice of the drawing.} A wave that spreads out becomes weaker like $1/r$. To keep it visible, arrows and colours are multiplied by $1+r/w$, and very long arrows are cut off.
 
 \textbf{Readings.} The energies are integrals over the whole sheet. The integration over the angles can be done exactly and leaves
 \[\tfrac12\int d^3y\,\ct{E_aE^a}=\frac{4\pi}3\int dr\,r^2\ct{\pi}^2,\qquad\tfrac12\int d^3y\,\cy{B_aB^a}=\frac{4\pi}3\int dr\left[2\cx{a}^2+\left(\partial_r(r\cx{a})\right)^2\right]\]
-The last reading compares the computed $\cx{a}$ with the exact solution at all points. For $\vartheta=0$ this is \eqref{shell}. For the other data the solution has the same form with
+The last reading is the accuracy. It compares the computed $\cx{a}$ with the exact solution at all points. For $\vartheta=0$ this is \eqref{shell}. For the other data the solution has the same form with
 \[u=\tfrac12\cos\vartheta\,\left[U(r+t)+U(r-t)\right]+\tfrac12\sin\vartheta\,\left[V(r+t)-V(r-t)\right],\qquad V(x)=-\tfrac14w^3e^{-x^2/w^2}\]
 The reading is the largest difference, divided by the largest value $w/\sqrt{2e}$ of $g$.

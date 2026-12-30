@@ -1,9 +1,9 @@
 \title{Formulas}
-\lead{The results of all chapters on one page. The signs are explained on the \chapref{conventions}. The numbers marked ``Blau'' are those of Matthias Blau's \lecturenotes{\emph{Lecture Notes on General Relativity}}.}
+\lead{The results of all chapters on one page. Each section names the chapters it draws on. The signs are explained on the \chapref{conventions}. The numbers marked ``Blau'' are those of Matthias Blau's \lecturenotes{\emph{Lecture Notes on General Relativity}}.}
 
 \section{The two models}
 
-The ball, with $H=\vec p^{\,2}/2m+mgz$:
+From \chapref{models}. The ball, with $H=\vec p^{\,2}/2m+mgz$:
 \begin{equation}
 \dot{\vec x}=\frac{\partial H}{\partial\vec p}=\frac{\vec p}m,\qquad\dot{\vec p}=-\frac{\partial H}{\partial\vec x}=-mg\,\vec e_z
 \end{equation}
@@ -19,20 +19,22 @@ The Gauss law smeared with a weight $\cs{\Psi}$, which vanishes far away. It hol
 \begin{aligned}G[\cs{\Psi}]=\int d^3y\,\cs{\Psi}\,\partial_b\ct{E^b}:\qquad&\{\cx{A_a},G[\cs{\Psi}]\}=\partial_a\cs{\Psi},\qquad\{\ct{E^a},G[\cs{\Psi}]\}=0\\&\{G[\cs{\Psi_1}],G[\cs{\Psi_2}]\}=0\end{aligned}
 \end{equation}
 
-With $M_t$ the mean value over the sphere of radius $t$ around the point $y$ of the initial surface, the data determine
+The initial value problem, solved. With $M_t$ the mean value over the sphere of radius $t$ around the point $y$ of the initial surface, the data determine the field at every later time:
 \begin{equation}
 \ct{E^a}(t,y)=\partial_t\left(t\,M_t\left[\ct{E^a}\big|_0\right]\right)+t\,M_t\left[\epsilon^{abc}\partial_b\cy{B_c}\big|_0\right]
 \end{equation}
 
-\section{Constraints}
+\section{Constraints and free functions}
 
-Primary constraints $\phi_m=0$ enter with free functions, every constraint must survive, and first-class constraints $G_A$ generate the gauge transformations:
+From \chapref{dirac}. Primary constraints $\phi_m=0$ enter with free functions, every constraint must survive, and first-class constraints $G_A$ generate the gauge transformations:
 \begin{equation}
 \begin{aligned}H_T&=H_0+\cs{v^m}\phi_m,&\qquad\{\phi_m,H_T\}&\approx0\\\delta f&=\varepsilon^A\{f,G_A\},&\qquad\{G_A,G_B\}&=U_{AB}{}^C\,G_C\end{aligned}
 \end{equation}
+The count of degrees of freedom:
 \begin{equation}
 2\times(\text{degrees of freedom})=\dim-2\times(\text{first class})-(\text{second class})
 \end{equation}
+What a gauge condition must satisfy, and the Dirac bracket for second-class constraints:
 \begin{equation}
 \begin{aligned}&\text{gauge condition }F=0:\qquad\{F,G\}\neq0\\&\{f,g\}_D=\{f,g\}-\{f,S_r\}\,\Delta^{rs}\{S_s,g\},\qquad\Delta_{rs}=\{S_r,S_s\}\end{aligned}
 \end{equation}
@@ -53,15 +55,19 @@ A system that carries its own clock has a Hamiltonian made of a constraint, $H_T
 
 \section{Geometry of the sheets}
 
+From \chapref{slices} to \chapref{curvature}. The time direction split into lapse and shift, the tangent vectors, and the metric of a sheet:
 \begin{equation}
 \ct{(\partial_t)^\alpha}=\cn{N\,N^\alpha}+\cs{E_a^\alpha N^a},\qquad\ce{E_a^\alpha}=\frac{\partial x^\alpha}{\partial y^a},\qquad h_{ab}=g_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}
 \end{equation}
+The lapse and the unit normal, from the time function:
 \begin{equation}
 \cn{N}=\left(-g^{\alpha\beta}\,\partial_\alpha t\,\partial_\beta t\right)^{-1/2},\qquad\cn{N_\alpha}=-\cn{N}\,\partial_\alpha t,\qquad\cn{N_\alpha N^\alpha}=-1
 \end{equation}
+How lapse and shift change with other numbers on the same sheets and other labels in them:
 \begin{equation}
 t'=f(t),\ \ y'^a=y'^a(t,y):\qquad\cn{N'}=\frac{\cn{N}}{\dot f},\quad\ \cs{N'^a}=\frac1{\dot f}\left[\frac{\partial y'^a}{\partial y^b}\,\cs{N^b}-\left(\frac{\partial y'^a}{\partial t}\right)_y\right]
 \end{equation}
+The line element, the components of the metric with the volume element, and the inverse metric:
 \begin{equation}
 ds^2=\cn{-N^2dt^2}+\cs{h_{ab}(dy^a+N^adt)(dy^b+N^bdt)}
 \end{equation}
@@ -71,6 +77,7 @@ g_{tt}=-N^2+N_aN^a,\quad g_{at}=N_a,\quad g_{ab}=h_{ab},\qquad\sqrt g=N\sqrt h
 \begin{equation}
 g^{tt}=-N^{-2},\quad g^{at}=N^{-2}N^a,\quad g^{ab}=h^{ab}-N^{-2}N^aN^b
 \end{equation}
+The extrinsic curvature, as the gradient of the normal and as the rate of change of $h_{ab}$, and its trace:
 \begin{equation}
 K_{ab}=\ce{E_a^\alpha E_b^\beta}\nabla_\alpha\cn{N_\beta}=\frac1{2N}\left(\dot h_{ab}-\bar\nabla_aN_b-\bar\nabla_bN_a\right),\qquad K=h^{ab}K_{ab}=\nabla_\alpha\cn{N^\alpha}
 \end{equation}
@@ -78,27 +85,27 @@ K_{ab}=\ce{E_a^\alpha E_b^\beta}\nabla_\alpha\cn{N_\beta}=\frac1{2N}\left(\dot h
 A new time $t'=\tau(t,y)$ gives new sheets. With $D=\cn{N^\alpha}\partial_\alpha\tau$ and $w^a=-h^{ab}\partial_b\tau/D$ the new normal is boosted with the velocity $w^a$ of size $v<1$, see \eqref{boost}:
 \[\cn{N'^\alpha}=\frac{\cn{N^\alpha}+w^a\ce{E_a^\alpha}}{\sqrt{1-v^2}},\qquad\cn{N'}=\frac1{D\sqrt{1-v^2}}\]
 
-\section{Einstein's equations}
+\section{Einstein's equations, split}
 
-The curvature of a sheet:
+From \chapref{constraints}. The curvature of a sheet:
 \begin{equation}
 \begin{aligned}\bar R&=h^{ab}\left(\partial_c\bar\Gamma^c_{ab}-\partial_b\bar\Gamma^c_{ac}+\bar\Gamma^c_{cd}\bar\Gamma^d_{ab}-\bar\Gamma^c_{bd}\bar\Gamma^d_{ac}\right)\\\bar\Gamma^c_{ab}&=\tfrac12h^{cd}\left(\partial_ah_{bd}+\partial_bh_{ad}-\partial_dh_{ab}\right)\end{aligned}
 \end{equation}
-The constraints and the evolution equation:
+The Hamiltonian constraint and the momentum constraint, and then the evolution equation:
 \begin{equation}
 \bar R+K^2-K_{ab}K^{ab}=16\pi G_N\,T_{\alpha\beta}\cn{N^\alpha N^\beta},\qquad\bar\nabla_bK^b{}_a-\bar\nabla_aK=8\pi G_N\,T_{\alpha\beta}\ce{E_a^\alpha}\cn{N^\beta}
 \end{equation}
 \begin{equation}
 \partial_tK_{ab}=\bar\nabla_a\bar\nabla_bN-N\left(\bar R_{ab}+K\,K_{ab}-2K_{ac}K^c{}_b-R_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}\right)+\cs{L_NK_{ab}}
 \end{equation}
-This form holds for every metric. Einstein's equations enter through the Ricci tensor, in $3+1$ dimensions with $\rho=T_{\alpha\beta}\cn{N^\alpha N^\beta}$, $S_{ab}=T_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}$ and $S=h^{ab}S_{ab}$:
+The evolution equation holds in this form for every metric. Einstein's equations enter through the Ricci tensor, in $3+1$ dimensions with $\rho=T_{\alpha\beta}\cn{N^\alpha N^\beta}$, $S_{ab}=T_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}$ and $S=h^{ab}S_{ab}$:
 \begin{equation}
 R_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}=8\pi G_N\left(S_{ab}-\tfrac12h_{ab}\left(S-\rho\right)\right)+\Lambda\,h_{ab}
 \end{equation}
 
-\section{Action and energy}
+\section{Action, Hamiltonian and energy}
 
-The full action has two boundary terms after the split, see \eqref{twoterms}. With $a^\alpha=\cn{N^\beta}\nabla_\beta\cn{N^\alpha}$
+From \chapref{boundaries}. The full action has two boundary terms after the split, see \eqref{twoterms}. With $a^\alpha=\cn{N^\beta}\nabla_\beta\cn{N^\alpha}$
 \begin{equation}
 \begin{aligned}S_{EH}+S_{GHY}&=S_{ADM}+S_{GHY}+S_{GC}\\S_{GHY}&=+2\oint_{\partial M}\!\epsilon\,\sqrt h\;\nabla_\alpha n_{out}^\alpha\\S_{GC}&=-2\oint_{\partial M}\!\epsilon\,\sqrt h\;n^{out}_\alpha\left(a^\alpha-\cn{N^\alpha}K\right)\end{aligned}
 \end{equation}
@@ -110,6 +117,7 @@ So the full action is, without the last term if the sheets are closed,
 \begin{equation}
 S=\int dt\left[\int_{\Sigma_t}\!d^3x\,\sqrt h\,N\left(\bar R+K_{ab}K^{ab}-K^2\right)+2\oint_{S_t}\!d^2x\,\sqrt s\,N\,k_S\right]
 \end{equation}
+The Hamiltonian constraint and the momentum constraint in terms of the momenta, and the extrinsic curvature recovered from them:
 \begin{equation}
 \begin{aligned}\mathcal H&=\frac1{\sqrt h}\left(\pi_{ab}\pi^{ab}-\tfrac12\pi^2\right)-\sqrt h\,\bar R,\qquad\mathcal H_a=-2\,\bar\nabla_b\pi^b{}_a\\\sqrt h\,K_{ab}&=\pi_{ab}-\tfrac12h_{ab}\,\pi\end{aligned}
 \end{equation}
@@ -117,6 +125,7 @@ The constraints smeared with $\varepsilon$ and $\xi^a$, where $H_{ADM}=H[\cn{N}]
 \begin{equation}
 \begin{aligned}H[\varepsilon]&=\int d^3x\,\varepsilon\,\mathcal H,&\qquad\{P[\xi_1],P[\xi_2]\}&=P\left[[\xi_1,\xi_2]\right]\\P[\xi]&=\int d^3x\,\xi^a\mathcal H_a,&\{P[\xi],H[\varepsilon]\}&=H[\xi^a\partial_a\varepsilon]\\&&\{H[\varepsilon_1],H[\varepsilon_2]\}&=P\left[h^{ab}(\varepsilon_1\partial_b\varepsilon_2-\varepsilon_2\partial_b\varepsilon_1)\right]\end{aligned}
 \end{equation}
+The momentum, and the energy read at the edge of space:
 \begin{equation}
 \pi^{ab}=\sqrt h\left(K^{ab}-h^{ab}K\right),\qquad E_{ADM}=-\frac1{8\pi G_N}\lim_{R\to\infty}\oint_{S_R}\!d^2x\,\sqrt s\left(k_S-k_S^0\right)
 \end{equation}
@@ -148,7 +157,7 @@ S_{corner}=-2\oint_{S_f}\!\sqrt s\,\eta+2\oint_{S_i}\!\sqrt s\,\eta,\qquad N\sqr
 
 \section{The examples}
 
-All of these foliate flat space or flat space-time.
+The foliations worked out in \chapref{foliations} to \chapref{example}. All of them foliate flat space or flat space-time.
 
 \begin{tabular}
 Foliation & $\cn{N}$ & $\cs{N^a}$ & $h_{ab}$ & $K_{ab}$ \\

@@ -37,17 +37,17 @@ python3 -m http.server 8765 --bind 127.0.0.1    # in this folder; then test in t
 ## Order of the argument
 
 0. `conventions`: colours, symbols, signs, units, and the space-time that most curved figures share; not numbered as a chapter
-1. `models`: two systems with Hamilton's equations: a thrown ball, then the Maxwell field in flat space-time (flat 3-space as Cauchy surface, momentum and primary constraint, Gauss law, free potential, the smeared Gauss law as generator of the gauge transformations, two polarisations, and an initial value problem evolved from its data)
+1. `models`: two systems with Hamilton's equations: a thrown ball, then the Maxwell field in flat space-time (momentum and primary constraint, Gauss law, free potential, the smeared Gauss law as generator of the gauge transformations, two polarisations, flat 3-space as Cauchy surface, and an initial value problem evolved from its data)
 2. `dirac`: Dirac's method with two small systems (two beads, a ball with its own clock): primary and secondary constraints, first and second class, gauge orbits, counting, gauge conditions, time as a gauge; compared with the Maxwell field and gravity
-3. `slices`: why slice, the time function (what is asked of it, why it is not unique), the normal
-4. `foliations`: spheres and cylinders, then the general map and its curves
+3. `slices`: why slice, the time function and the three properties that make it a time, the unit normal, sheets that carry initial data (Cauchy surfaces), why the time function is not unique, what has to be found
+4. `foliations`: spheres and cylinders, then the general map, its curves and its two kinds of tangent vectors
 5. `lapse-shift`: four steps (fixed sheets; normal and tangent plane; new labels on the same sheets, with the changes of coordinates that keep a foliation; the time direction split into lapse and shift; the lapse from the time function); examples with only a shift and only a lapse
-6. `metric`: line element, components, inverse, volume; a change of coordinates that does not keep the sheets, as a boost at each event
+6. `metric`: line element, components, inverse, volume; a change of coordinates that does not keep the sheets, as a boost at each event; whether the time direction must be timelike
 7. `curvature`: extrinsic curvature as bending and as rate of change
 8. `example`: the curved sheet, with everything at once
-9. `constraints`: constraints and evolution equations; which parts are kinematics, dynamics and input
-10. `evolution`: what initial data look like; which symmetry lets a sheet be drawn or embedded; three simulations, each with its data on the first sheet and a statement of its symmetry
-11. `boundaries`: the full action (Einstein-Hilbert and Gibbons-Hawking-York) and its three parts after the Gauss-Codazzi split, Hamiltonian, Hamilton's equations (the definition of $K_{ab}$ becomes one half, six of Einstein's equations the other), how the momentum depends on the action ($f(R)$ as example), why the split fixes no gauge, the smeared constraints and what two pushes of a sheet leave when their order is changed, when a gauge is fixed; then the two boundary terms, from Gibbons-Hawking-York and from Gauss-Codazzi, evaluated on each piece of the boundary: first closed sheets, then sheets with a timelike edge, then corners; the energy read at the edge, and why closed sheets have none
+9. `constraints`: constraints and evolution equations; what no equation determines; the ball, the Maxwell field and space side by side, with the count of degrees of freedom; which parts are kinematics, dynamics and input
+10. `evolution`: what initial data look like; which symmetry lets a sheet be drawn or embedded; three simulations, each told in the same five parts (the space-time, the data on the first sheet, the slicing, what to watch, what is exact and what numerical) and with a statement of its symmetry
+11. `boundaries`: the full action (Einstein-Hilbert and Gibbons-Hawking-York) and its three parts after the Gauss-Codazzi split, Hamiltonian, Hamilton's equations (the definition of $K_{ab}$ becomes one half, six of Einstein's equations the other), how the momentum depends on the action ($f(R)$ as example), the Hamiltonian as constraints only and the two questions this raises, why the split fixes no gauge, the smeared constraints and what two pushes of a sheet leave when their order is changed, when a gauge is fixed; then the two boundary terms, from Gibbons-Hawking-York and from Gauss-Codazzi, evaluated on each piece of the boundary: first closed sheets, then sheets with a timelike edge, then corners; the energy read at the edge, and why closed sheets have none
 12. `formulas`: all results on one page; update it when a chapter gains a result
 
 Each chapter uses only what comes before it. It ends with a `summary` that states the one idea to keep, in words, not a list of its results.
@@ -77,7 +77,7 @@ The `.tex` files use a small part of LaTeX; the build stops at anything it does 
 
 *Keep the page light.* Nothing is drawn unless something changes, and a model far from the screen gives its memory back. `gl.js` knows surfaces, triangle meshes, arrows, light cones, lines and points; its header lists the attributes. Give arrows and cones by their vectors (class `Mesh`), not as triangles. A model with large frames can set `split=1`, which stores the frames of each value of its first control in a file of its own. In a simulation, call `nextFrame(f)` instead of `requestAnimationFrame(f)` for playback, so that it pauses when it is off the screen. Savings must not change a formula, a grid or a reading.
 
-Purple is always the normal, green the shift, orange the time direction. In `models` and `dirac` blue is a position, orange a momentum (also the electric field), green a free function, magenta the magnetic field. Sheets are light purple and light cones yellow.
+Purple is always the normal, green the shift, orange the time direction, and dark grey a vector that lies in a sheet. In `models` and `dirac` blue is a position, orange a momentum (also the electric field), green a free function, magenta the magnetic field. Sheets are light purple and light cones yellow.
 
 ## Credits
 

@@ -1,5 +1,7 @@
 \title{The action and its boundaries}
-\lead{In ADM variables the gravitational action looks like mechanics, kinetic minus potential energy, and it keeps the full freedom of coordinates. The complete action also has two boundary terms. Between closed spaces they cancel, and where space has an edge they leave something behind. This is where the energy is found, and a closed space has none.}
+\lead{In ADM variables the gravitational action looks like mechanics, kinetic minus potential energy. Its Hamiltonian consists of constraints only, so it keeps the full freedom of coordinates and vanishes on every solution. The energy is in two boundary terms of the complete action. On closed sheets they cancel, and where space has an edge they leave something behind: the mass of a star is read at the edge, and a closed space has no total energy.}
+
+\chapref{constraints} found the constraints and the evolution equations by splitting Einstein's equations, and \chapref{evolution} solved them. Here the same equations come out of an action, in the form that \chapref{models} and \chapref{dirac} prepared: positions and momenta, a Hamiltonian, and constraints with free functions. The chapter has two parts. The first writes the action in ADM variables, finds its Hamiltonian and asks what the split has done to the freedom of coordinates. It ends with a Hamiltonian that vanishes on every solution. The second part evaluates the terms on the boundary of space-time, which the first part puts aside, and finds the energy there.
 
 \section{The full action}
 
@@ -9,11 +11,11 @@ S=S_{EH}+S_{GHY}=\int_M\!\sqrt g\,d^4x\,R+2\oint_{\partial M}\!\epsilon\,\sqrt h
 \end{equation}
 Here $n_{out}^\alpha$ is the unit normal that points out of $M$, and $\epsilon=n_{out}^\alpha n^{out}_\alpha$ is $-1$ on a sheet and $+1$ on a timelike wall. The first part is the Einstein-Hilbert action, the second the Gibbons-Hawking-York term. The second is needed because $R$ contains second derivatives of the metric. When $S_{EH}$ is varied, derivatives of $\delta g_{\alpha\beta}$ are left on the boundary, and they do not vanish if only the metric is held fixed there. The variation of $S_{GHY}$ cancels them.
 
-Now cut $M$ into sheets. The Gauss-Codazzi equations also decompose the Ricci scalar. For spacelike sheets
+Now cut $M$ into sheets. We want the action as an integral over time of something that lives on one sheet. The Gauss-Codazzi equations, which split Einstein's equations in \chapref{constraints}, also decompose the Ricci scalar. For spacelike sheets
 \begin{equation}\label{eq:Rsplit}\blau{21.5}
 R=\bar R+K_{ab}K^{ab}-K^2-2\nabla_\alpha\left(\cn{N^\beta}\nabla_\beta\cn{N^\alpha}-\cn{N^\alpha}\nabla_\beta\cn{N^\beta}\right)
 \end{equation}
-Insert this in \eqref{Sfirst}. The last term is a total derivative, so by the theorem of Gauss it becomes an integral over $\partial M$. The action has now three parts:
+The first three terms contain the curvature of the sheet and its extrinsic curvature. The last term is a total derivative. Insert this in \eqref{Sfirst}. By the theorem of Gauss the total derivative becomes an integral over $\partial M$, and the action has now three parts:
 \begin{equation}\label{eq:Sthree}\key
 S=S_{ADM}+S_{GHY}+S_{GC}
 \end{equation}
@@ -21,17 +23,17 @@ One of them lives in the interior. With $\sqrt g=N\sqrt h$ it is
 \begin{equation}\label{eq:SADM}\blau{21.42}\key
 S_{ADM}=\int dt\,d^3x\,\sqrt h\,N\left(\bar R+K_{ab}K^{ab}-K^2\right)
 \end{equation}
-The other two live on the boundary. One was there from the start, and the other comes from the Gauss-Codazzi equations. What they add up to depends on whether the sheets have an edge, and the second half of this chapter works it out. If the sheets are closed, they cancel. So we begin with $S_{ADM}$, which is then the whole action.
+The other two live on the boundary. One was there from the start, and the other comes from the Gauss-Codazzi equations. What they add up to depends on whether the sheets have an edge, and the second part of this chapter works it out. If the sheets are closed, they cancel. So we begin with $S_{ADM}$, which is then the whole action.
 
 \section{Kinetic and potential energy}
 
-Since $K_{ab}$ contains $\dot h_{ab}$, the last two terms of \eqref{SADM} are quadratic in velocities, and $-\bar R$ plays the part of a potential. The combination $K_{ab}K^{ab}-K^2$ is the quadratic form drawn in \figref{constraint}. Written as $G^{abcd}K_{ab}K_{cd}$ it defines the DeWitt metric. Its negative direction is the overall scale of space.
+Read \eqref{SADM} as the action of a mechanical system whose position is the metric $h_{ab}$ of the sheet. Since $K_{ab}$ contains $\dot h_{ab}$, the last two terms of \eqref{SADM} are quadratic in velocities, and $-\bar R$ plays the part of a potential. The combination $K_{ab}K^{ab}-K^2$ is the quadratic form drawn in \figref{constraint}. Written as $G^{abcd}K_{ab}K_{cd}$ it defines the DeWitt metric. Its negative direction is the overall scale of space, so this kinetic energy can have either sign.
 
-The momentum conjugate to $h_{ab}$ is
+As in mechanics, the momentum is the derivative of the Lagrangian with respect to the velocity. The momentum conjugate to $h_{ab}$ is
 \begin{equation}\label{eq:mom}\blau{21.70}
 \pi^{ab}=\frac{\partial\mathcal L}{\partial\dot h_{ab}}=\sqrt h\left(K^{ab}-h^{ab}K\right)
 \end{equation}
-No time derivative of $N$ or $N^a$ occurs in the action. Varying it with respect to them gives no equations of motion, but conditions on the data. They are the two constraints.
+Lapse and shift are different: no time derivative of $N$ or $N^a$ occurs in the action. Varying it with respect to them gives no equations of motion, but conditions on the data. They are the two constraints, which now come from an action.
 
 For the lapse the variation takes one line. By \eqref{K} the extrinsic curvature is $K_{ab}=k_{ab}/2\cn{N}$, where $k_{ab}=\dot h_{ab}-\bar\nabla_aN_b-\bar\nabla_bN_a$ does not contain $\cn{N}$. So the kinetic term of the Lagrangian is proportional to $1/\cn{N}$, and the curvature term to $\cn{N}$:
 \[\mathcal L=\sqrt h\left(\frac1{4\cn{N}}\left(k_{ab}k^{ab}-k^2\right)+\cn{N}\bar R\right)\]
@@ -39,28 +41,36 @@ Neither contains a derivative of $\cn{N}$, so an ordinary derivative is enough. 
 \begin{equation}\label{eq:varN}\blau{21.79}
 \frac{\partial\mathcal L}{\partial\cn{N}}=\sqrt h\left(-\frac1{4\cn{N}^2}\left(k_{ab}k^{ab}-k^2\right)+\bar R\right)=-\sqrt h\left(K_{ab}K^{ab}-K^2-\bar R\right)=0
 \end{equation}
-This is the Hamiltonian constraint. The Lagrangian is kinetic minus potential energy, and the constraint says that kinetic plus potential energy vanishes at every point. Varying the shift gives the momentum constraint in the same way, after an integration by parts. The Hamiltonian is made of nothing else:
+This is the Hamiltonian constraint. The Lagrangian is kinetic minus potential energy, and the constraint says that kinetic plus potential energy vanishes at every point. Varying the shift gives the momentum constraint in the same way, after an integration by parts.
+
+\section{The Hamiltonian}
+
+Now pass to the Hamiltonian, which is momentum times velocity minus the Lagrangian. After an integration by parts in the term with the shift it is made of the two constraints and of nothing else:
 \begin{equation}\label{eq:H}\blau{21.97}\key
 H_{ADM}=\int d^3x\left(N\,\mathcal H+N^a\,\mathcal H_a\right),\qquad\begin{aligned}\mathcal H&=\sqrt h\left(K_{ab}K^{ab}-K^2-\bar R\right)\\\mathcal H_a&=-2\,\bar\nabla_b\pi^b{}_a\end{aligned}
 \end{equation}
+The lapse multiplies the Hamiltonian constraint, and the shift multiplies the momentum constraint.
+
 A Hamiltonian is a function of positions and momenta, here $h_{ab}$ and $\pi^{ab}$, so $K_{ab}$ has to be eliminated. The trace of \eqref{mom} is $\pi=h_{ab}\pi^{ab}=-2\sqrt h\,K$, since $h_{ab}h^{ab}=3$. With it \eqref{mom} can be solved for the extrinsic curvature:
 \begin{equation}\label{eq:Kofpi}\blau{21.72}
 \sqrt h\,K_{ab}=\pi_{ab}-\tfrac12h_{ab}\,\pi
+\end{equation}
+The Hamiltonian constraint becomes
+\begin{equation}\label{eq:Hpi}\blau{21.94}\key
+\mathcal H=\frac1{\sqrt h}\left(\pi_{ab}\pi^{ab}-\tfrac12\pi^2\right)-\sqrt h\,\bar R=0
 \end{equation}
 \begin{derivation}{The kinetic term in the momenta}
 Square \eqref{Kofpi}, and square the trace:
 \[\begin{aligned}h\,K_{ab}K^{ab}&=\pi_{ab}\pi^{ab}-\pi^2+\tfrac34\pi^2=\pi_{ab}\pi^{ab}-\tfrac14\pi^2\\h\,K^2&=\tfrac14\pi^2\end{aligned}\]
 The difference is $h\left(K_{ab}K^{ab}-K^2\right)=\pi_{ab}\pi^{ab}-\tfrac12\pi^2$. Division by $\sqrt h$ gives the first term of \eqref{Hpi}.
 \end{derivation}
-The Hamiltonian constraint becomes
-\begin{equation}\label{eq:Hpi}\blau{21.94}\key
-\mathcal H=\frac1{\sqrt h}\left(\pi_{ab}\pi^{ab}-\tfrac12\pi^2\right)-\sqrt h\,\bar R=0
-\end{equation}
-It is quadratic in the momenta and has no term linear in them, like $p^2/2m+V$. But the ``mass'' depends on the position $h_{ab}$, and the trace $\pi$ enters with the opposite sign: a change of the overall scale of space counts as negative kinetic energy.
+The constraint is quadratic in the momenta and has no term linear in them, like $p^2/2m+V$. But the ``mass'' depends on the position $h_{ab}$, and the trace $\pi$ enters with the opposite sign: a change of the overall scale of space counts as negative kinetic energy.
 
 In this form it is plain why \eqref{Hpi} is a constraint. It relates $h_{ab}$ and $\pi^{ab}$ on a single sheet and contains no time derivative, so the two cannot be chosen independently as initial data. A relation between them is not enough for that: \eqref{Kofpi} with $K_{ab}$ expressed by $\dot h_{ab}$ relates them too, but it contains a velocity and says how $h_{ab}$ evolves.
 
-With \eqref{Kofpi} the kinematic relation \eqref{hdot} becomes one half of Hamilton's equations. In first-order form the action is
+\section{Hamilton's equations}
+
+The Hamiltonian gives two equations of motion, one for the position and one for the momentum. Both follow from the action in first-order form, in which $h_{ab}$ and $\pi^{ab}$ are varied independently:
 \begin{equation}\label{eq:firstorder}\blau{21.98}
 S_{ADM}=\int dt\,d^3x\left(\pi^{ab}\dot h_{ab}-\cn{N}\mathcal H-\cs{N^a}\mathcal H_a\right)
 \end{equation}
@@ -68,7 +78,8 @@ Vary $\pi^{ab}$, and integrate the term with the shift by parts, which turns $\c
 \begin{equation}\label{eq:hamh}\blau{21.116}\key
 \dot h_{ab}=\frac{\delta H_{ADM}}{\delta\pi^{ab}}=\frac{2\cn{N}}{\sqrt h}\left(\pi_{ab}-\tfrac12h_{ab}\,\pi\right)+\cs{L_Nh_{ab}}
 \end{equation}
-This is \eqref{hdot} with $K_{ab}$ expressed by the momentum. As long as $K_{ab}$ stands there, the equation is a definition. Once $\pi^{ab}$ stands there, it also knows the action. 
+We know this equation. With \eqref{Kofpi} it is the kinematic relation \eqref{hdot}, with $K_{ab}$ expressed by the momentum. As long as $K_{ab}$ stands there, the equation is a definition. Once $\pi^{ab}$ stands there, it also knows the action.
+
 The other half, $\dot\pi^{ab}=-\delta H_{ADM}/\delta h_{ab}$, comes from varying $h_{ab}$. The metric is hidden in many places, and each contributes:
 \begin{equation}\label{eq:hampi}\blau{21.117}\key
 \begin{aligned}\dot\pi^{ab}={}&-\cn{N}\sqrt h\left(\bar R^{ab}-\tfrac12h^{ab}\bar R\right)+\sqrt h\left(\bar\nabla^a\bar\nabla^b\cn{N}-h^{ab}\,\bar\nabla^c\bar\nabla_c\cn{N}\right)\\&-\frac{2\cn{N}}{\sqrt h}\left(\pi^{ac}\pi_c{}^b-\tfrac12\pi\,\pi^{ab}\right)+\frac{\cn{N}}{2\sqrt h}\,h^{ab}\left(\pi_{cd}\pi^{cd}-\tfrac12\pi^2\right)+\cs{L_N\pi^{ab}}\end{aligned}
@@ -85,14 +96,17 @@ The shift term is $\pi^{ab}\,\cs{L_Nh_{ab}}$ up to a total derivative. One more 
 Boundary terms are left out here.
 \end{derivation}
 
-This equation is symmetric in $a$ and $b$, so it has six components. For an arbitrary metric, with $\pi^{ab}$ taken from \eqref{mom}, the left side minus the right side is $\cn{N}\sqrt h\,G^{ab}$, where $G^{ab}$ is the part $G_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}$ of the Einstein tensor with its indices raised. So \eqref{hampi} says $G_{ab}=0$: the six of Einstein's equations that the constraints leave over. The evolution equation for $K_{ab}$ in \eqref{evol} says instead that the same part of the Ricci tensor vanishes. Now
+Which of Einstein's equations is this? The equation is symmetric in $a$ and $b$, so it has six components. For an arbitrary metric, with $\pi^{ab}$ taken from \eqref{mom}, the left side minus the right side is $\cn{N}\sqrt h\,G^{ab}$, where $G^{ab}$ is the part $G_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}$ of the Einstein tensor with its indices raised. So \eqref{hampi} says $G_{ab}=0$: the six of Einstein's equations that the constraints leave over. The evolution equation for $K_{ab}$ in \eqref{evol} says instead that the same part of the Ricci tensor vanishes. The two tensors are related by
 \[R_{ab}=G_{ab}-\tfrac12h_{ab}\left(h^{cd}G_{cd}-G_{\alpha\beta}\cn{N^\alpha N^\beta}\right)\]
 and the last term is the Hamiltonian constraint. The two versions agree where it holds.
 
-The first half has a different task. It contains no law of motion, but without it the second half would not be closed, because it would not say what $\pi^{ab}$ has to do with the change of $h_{ab}$. Solve \eqref{hamh} for $\pi^{ab}$ and insert it in \eqref{hampi}. Then six equations with second time derivatives of $h_{ab}$ are left, just as $\vec p=m\dot{\vec x}$ turns $\dot{\vec p}=-mg\,\vec e_z$ into $\ddot{\vec x}=-g\,\vec e_z$.
+The two halves have different tasks. The second half is the law of motion. The first contains no law of motion, but without it the second half would not be closed, because it would not say what $\pi^{ab}$ has to do with the change of $h_{ab}$. Solve \eqref{hamh} for $\pi^{ab}$ and insert it in \eqref{hampi}. Then six equations with second time derivatives of $h_{ab}$ are left, just as $\vec p=m\dot{\vec x}$ turns $\dot{\vec p}=-mg\,\vec e_z$ into $\ddot{\vec x}=-g\,\vec e_z$.
 
+\section{The momentum depends on the action}
 
-The relation \eqref{Kofpi} is itself part of the dynamics. The definition \eqref{K} of $K_{ab}$ holds in every theory of gravity, but the momentum \eqref{mom} was read off from this particular action. Take instead the Lagrangian $\sqrt g\,f(R)$ with $f''\neq0$. Now the total derivative in \eqref{Rsplit} cannot be dropped, because it stands inside $f$, and it contains the rate of change of $K$. This rate is a new velocity, and it brings a new variable, the scalar $\varphi=f'(R)$, with a momentum $\pi_\varphi$ of its own. Instead of \eqref{Kofpi} one finds
+So the relation \eqref{Kofpi} is itself part of the dynamics. The definition \eqref{K} of $K_{ab}$ holds in every theory of gravity, but the momentum \eqref{mom} was read off from this particular action. Another action gives another momentum, and one example shows how much can change.
+
+Take the Lagrangian $\sqrt g\,f(R)$ with $f''\neq0$. Now the total derivative in \eqref{Rsplit} cannot be dropped, because it stands inside $f$, and it contains the rate of change of $K$. This rate is a new velocity, and it brings a new variable, the scalar $\varphi=f'(R)$, with a momentum $\pi_\varphi$ of its own. Instead of \eqref{Kofpi} one finds
 \begin{equation}\label{eq:KoffR}
 \sqrt h\,K_{ab}=\frac1\varphi\left(\pi_{ab}-\tfrac13h_{ab}\,\pi\right)-\tfrac16h_{ab}\,\pi_\varphi
 \end{equation}
@@ -108,15 +122,17 @@ The trace of the first is $\pi=-\sqrt h\left(2\varphi K+3\varphi_N\right)$. With
 In general relativity $\varphi=1$ and $\varphi_N=0$. Then $\pi_\varphi=\pi$, and \eqref{KoffR} becomes \eqref{Kofpi}, since $\tfrac13+\tfrac16=\tfrac12$.
 \end{derivation}
 
-Compare the Hamiltonian \eqref{H} with the Hamiltonian \eqref{maxH} of the Maxwell field. The term $\cs{N^a}\mathcal H_a$ is built like $\cs{A_0}\,\partial_aE^a$, a free function times a constraint. But there an energy density stood beside it, and here there is only another constraint. The term $\cn{N}\mathcal H$ is built like the Hamiltonian \eqref{clockH} of a ball that carries its own clock. In the language of \chapref{dirac} all four constraints are first class, and $\cn{N}$ and $\cs{N^a}$ are the free functions that belong to them.
+\section{A Hamiltonian made of constraints}
 
-For every solution $\mathcal H=0$ and $\mathcal H_a=0$, so this Hamiltonian has the value zero. A Hamiltonian that vanishes is the mark of a theory whose time is only a label. This raises a question.
+We return to general relativity and to the form of its Hamiltonian. Both models of the first chapters have prepared it. Compare \eqref{H} with the Hamiltonian \eqref{maxH} of the Maxwell field. The term $\cs{N^a}\mathcal H_a$ is built like $\cs{A_0}\,\partial_aE^a$, a free function times a constraint. But there an energy density stood beside it, and here there is only another constraint. The term $\cn{N}\mathcal H$ is built like the Hamiltonian \eqref{clockH} of a ball that carries its own clock. In the language of \chapref{dirac} all four constraints are first class, and $\cn{N}$ and $\cs{N^a}$ are the free functions that belong to them.
+
+For every solution $\mathcal H=0$ and $\mathcal H_a=0$, so this Hamiltonian has the value zero. A Hamiltonian that vanishes is the mark of a theory whose time is only a label. This raises two questions. Four free functions are left, so some freedom of coordinates has survived the split into space and time. Is it the whole freedom, or has the split used up a part of it? And if the Hamiltonian vanishes, where is the energy of a star or a black hole? The next three sections answer the first question. The second has to wait for the boundary terms.
 
 \section{Does the split fix a gauge?}
 
 General relativity allows every choice of coordinates, and the Einstein-Hilbert action treats all four alike. The ADM action has a time and three labels, and they look very different. Has part of the freedom been given up? In the language of gauge theory: does the split fix a gauge, wholly or in part?
 
-It does not. A \emph{gauge condition} is an equation that singles out some coordinate systems, four equations if it is to fix all four coordinates. The split contains no such equation.
+It does not. A \emph{gauge condition} is an equation that singles out some coordinate systems, four equations if it is to fix all four coordinates. The split contains no such equation. We look in three places: at the metric, at the action and at the constraints.
 
 \textbf{Every metric fits.} Take any space-time metric, in any coordinates in which the sheets of constant $t$ are spacelike. By \eqref{comp} and \eqref{inv} it is already in ADM form:
 \begin{equation}\label{eq:readoff}
@@ -132,19 +148,37 @@ Then the ADM variables change by
 \end{equation}
 with $[N,\xi]^a=N^b\partial_b\xi^a-\xi^b\partial_bN^a$. Here $\varepsilon$ and $\xi^a$ are four arbitrary functions of $t$ and $y^a$, as many as in the original theory, and $S_{ADM}$ changes by boundary terms only. The symmetry is all there. What has been lost is that one can \emph{see} it. The part $\xi^a$ is still visible, since the action is written with tensors of the sheet. The part $\varepsilon$ is hidden: it pushes the sheets forwards and backwards by different amounts at different places, and $\delta h_{ab}=2\varepsilon K_{ab}$ looks like a piece of evolution.
 
-\textbf{The constraints are its trace.} Because $\cn{N}$ and $\cs{N^a}$ stay free, we can vary the action with respect to them, and this gives four constraints, one for each arbitrary function. In the Hamiltonian theory they also generate the changes \eqref{gauge} of $h_{ab}$ and $\pi^{ab}$, on solutions, as the Gauss law generates the gauge transformations \eqref{gaussgen} of the potential. For this they must be smeared, as in \eqref{smeared}. There are four laws at each point, so there are four weights, a function $\varepsilon$ and a vector field $\xi^a$:
+\begin{remark}{Two freedoms that are easily confused}
+\chapref{lapse-shift} kept the sheets and found the smaller class \eqref{allowed}, with $t'=f(t)$. That was an exercise with one foliation held fixed. In \eqref{gauge} it is the case $\varepsilon=\epsilon(t)\,N$ with $\xi^a$ arbitrary. The theory itself holds no foliation fixed: $\varepsilon$ may depend on the place, and then the sheets become other sheets. If a law of gravity were invariant only under \eqref{allowed}, the sheets would be physical and one could ask experiments to find them. In general relativity they are not.
+\end{remark}
+
+\textbf{The constraints are its trace.} Because $\cn{N}$ and $\cs{N^a}$ stay free, we can vary the action with respect to them, and this gives four constraints, one for each arbitrary function. A theory in which the four functions had been given values would have no such equations.
+
+The constraints are tied to the sheets, and the sheets are not physical. What happens to the constraints when the sheets become others? By \eqref{boost} the new normal is $\cn{N'^\alpha}=\gamma\,(\cn{N^\alpha}+w^a\ce{E_a^\alpha})$ with $\gamma=1/\sqrt{1-v^2}$. The Hamiltonian constraint in empty space says that the component of $G_{\alpha\beta}$ along the normal vanishes, and on the new sheets this component is
+\begin{equation}\label{eq:mixed}
+G_{\alpha\beta}\cn{N'^\alpha N'^\beta}=\gamma^2\left(G_{\alpha\beta}\cn{N^\alpha N^\beta}+2w^a\,G_{\alpha\beta}\ce{E_a^\alpha}\cn{N^\beta}+w^aw^b\,G_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}\right)
+\end{equation}
+The first two terms are the old constraints. The third contains the old evolution equations. So constraints and evolution are not two kinds of law. The division depends on the sheets, and only all ten equations together are independent of it. The reverse is true as well: if the Hamiltonian constraint holds on every sheet that can be laid through an event, all ten equations hold there.
+
+\section{The constraints push the sheet}
+
+In the Hamiltonian theory the constraints are more than a trace of the symmetry. They generate it: on solutions they produce the changes \eqref{gauge} of $h_{ab}$ and $\pi^{ab}$, as the Gauss law generates the gauge transformations \eqref{gaussgen} of the potential. For this they must be smeared, as in \eqref{smeared}. There are four laws at each point, so there are four weights, a function $\varepsilon$ and a vector field $\xi^a$:
 \begin{equation}\label{eq:smearedgrav}\blau{21.122}
 H[\varepsilon]=\int d^3x\,\varepsilon\,\mathcal H,\qquad P[\xi]=\int d^3x\,\xi^a\mathcal H_a
 \end{equation}
-The weights have a picture. $H[\varepsilon]$ pushes each point of the sheet by the proper time $\varepsilon$ along the normal, more where $\varepsilon$ is large, and $P[\xi]$ moves the points inside the sheet along $\xi^a$. The Hamiltonian \eqref{H} is itself of this form, $H_{ADM}=H[\cn{N}]+P[\cs{N}]$: \emph{lapse and shift are weights}. The Poisson brackets of the smeared constraints close among themselves:
+The weights have a picture. $H[\varepsilon]$ pushes each point of the sheet by the proper time $\varepsilon$ along the normal, more where $\varepsilon$ is large, and $P[\xi]$ moves the points inside the sheet along $\xi^a$. The Hamiltonian \eqref{H} is itself of this form, $H_{ADM}=H[\cn{N}]+P[\cs{N}]$: \emph{lapse and shift are weights}. A step of evolution is itself a push of the sheet, together with a motion of its labels.
+
+\subsection{Two pushes, one after the other}
+
+For the Gauss law we asked what is left when two pushes are made in the opposite order. By \eqref{jacobi} the answer is the push generated by the bracket of the two smeared laws, and there it was nothing, see \eqref{maxalg}. For the constraints of gravity the brackets are
 \begin{equation}\label{eq:algebra}\blau{21.124}
 \begin{aligned}\{P[\xi_1],P[\xi_2]\}&=P\left[[\xi_1,\xi_2]\right]\\\{P[\xi],H[\varepsilon]\}&=H[\xi^a\partial_a\varepsilon]\\\{H[\varepsilon_1],H[\varepsilon_2]\}&=P\left[h^{ab}(\varepsilon_1\partial_b\varepsilon_2-\varepsilon_2\partial_b\varepsilon_1)\right]\end{aligned}
 \end{equation}
-For the Gauss law all such brackets vanish, see \eqref{maxalg}. Here they do not, and the metric in the last line is the price of the split. ``Along the normal'' means something different for every metric, so these are not the brackets of four-dimensional vector fields with fixed components. They describe how a sheet can be deformed in space-time.
+The Poisson brackets of the smeared constraints close among themselves, as they must for first-class constraints: on the right there are only smeared constraints again. But they do not vanish.
 
-Each line says what is left when two pushes are made in the opposite order. In the first, two motions of the labels are exchanged, for example a rotation and a translation. What is left is a motion of the labels. In the second, the labels move while the sheet is pushed by a hill $\varepsilon$. The hill is carried along, and the difference is a push again. The third is the surprise: two pushes along the normal leave a motion \emph{inside} the sheet. The reason is that the first push tilts the sheet, and with it the normal along which the second one goes.
+Read the three lines one by one. In the first, two motions of the labels are exchanged, for example a rotation and a translation. What is left is a motion of the labels. In the second, the labels move while the sheet is pushed by a hill $\varepsilon$. The hill is carried along, and the difference is a push again. The third is the surprise: two pushes along the normal leave a motion \emph{inside} the sheet. The reason is that the first push tilts the sheet, and with it the normal along which the second one goes.
 
-\scene{deform}{Flat space-time with a flat sheet, and two pushes along the normal. The lift pushes all points equally. The tilt pushes them in proportion to $y^1$, forwards on one side and backwards on the other. Left, the lift comes first. Then the point $p$ goes straight up and stays there, because on the axis the tilt is zero. Right, the tilt comes first. Then the lift follows the new normal, and $p$ goes sideways. For small pushes the two final sheets agree, but the labels on them do not. The green arrow is the shift between them. The dashed outline is the result of the other order.}
+\scene{deform}{Flat space-time with a flat sheet, and two pushes along the normal. The lift pushes all points equally. The tilt pushes them in proportion to $y^1$, forwards on one side and backwards on the other. Press Play, or move the first slider, to carry out the two pushes. Left, the lift comes first. Then the point $p$ goes straight up and stays there, because on the axis the tilt is zero. Right, the tilt comes first. Then the lift follows the new normal, and $p$ goes sideways. For small pushes the two final sheets agree, but the labels on them do not. The green arrow is the shift between them, and the dashed outline is the result of the other order. The other two sliders set the size of the lift and of the tilt. The readings compare the gap between the two results with the shift that the bracket predicts.}
 
 \begin{derivation}{Why the bracket of two pushes is a shift}
 Push a sheet by $\varepsilon\,\cn{N^\alpha}$. Its normal then leans towards the places where $\varepsilon$ is larger. In flat space-time it changes by
@@ -154,27 +188,21 @@ The inverse metric appears because the new normal has to be orthogonal to the ne
 By \eqref{jacobi} the difference ``first 2, then 1'' minus ``first 1, then 2'' is the push generated by $\{H[\varepsilon_1],H[\varepsilon_2]\}$. This is the last line of \eqref{algebra}. In the figure $\varepsilon_1=c$ and $\varepsilon_2=\chi\,y^1$, so $\xi^1=c\,\chi$.
 \end{derivation}
 
-\textbf{Which algebra is it?} For the Gauss law the brackets repeated the rule by which the weights combine. Try the same here, line by line. The weights $\xi^a$ are vector fields on the sheet, and their rule is the bracket $[\xi_1,\xi_2]^a$ of vector fields. This is the algebra of all small motions of the labels. The weights $\varepsilon$ are functions on the sheet, and a motion of the labels carries them along, $\varepsilon\rightarrow\xi^a\partial_a\varepsilon$. So far everything lives on the sheet, without any metric. But two functions $\varepsilon_1$ and $\varepsilon_2$ combine to a vector field only with the help of $h^{ab}$, which is itself one of the data. The rule changes from one state of the field to another. Functions and vector fields on the sheet alone therefore do not form an algebra, and one speaks of \emph{structure functions} in place of structure constants.
+The metric in the last line of \eqref{algebra} is the price of the split. ``Along the normal'' means something different for every metric, so these are not the brackets of four-dimensional vector fields with fixed components. They describe how a sheet can be deformed in space-time.
+
+\subsection{Which algebra is it?}
+
+For the Gauss law the brackets repeated the rule by which the weights combine. Try the same here, line by line. The weights $\xi^a$ are vector fields on the sheet, and their rule is the bracket $[\xi_1,\xi_2]^a$ of vector fields. This is the algebra of all small motions of the labels. The weights $\varepsilon$ are functions on the sheet, and a motion of the labels carries them along, $\varepsilon\rightarrow\xi^a\partial_a\varepsilon$. So far everything lives on the sheet, without any metric. But two functions $\varepsilon_1$ and $\varepsilon_2$ combine to a vector field only with the help of $h^{ab}$, which is itself one of the data. The rule changes from one state of the field to another. Functions and vector fields on the sheet alone therefore do not form an algebra, and one speaks of \emph{structure functions} in place of structure constants.
 
 \begin{example}{Where the algebra becomes a familiar one}
 Take a flat sheet in flat space-time, $h_{ab}=\delta_{ab}$, and only those pushes that leave it flat and keep distances on it:
 \[\varepsilon=a+b_c\,y^c,\qquad\xi^a=c^a+\epsilon^a{}_{bc}\,\omega^by^c\]
-These are $1+3+3+3=10$ parameters: a shift in time, three tilts, three translations and three rotations. The rule \eqref{algebra} does not lead out of this set, and now it has constant coefficients. A lift and a tilt give a translation, as in \figref{deform}, and two tilts give a rotation: for $\varepsilon_1=y^1$ and $\varepsilon_2=y^2$ one finds $\xi^a=(-y^2,\,y^1,\,0)$. These are the symmetries of special relativity, the Poincaré algebra, with the tilts as boosts. Such weights do not vanish far away, so for them the constraints need the boundary terms of the following sections.
+These are $1+3+3+3=10$ parameters: a shift in time, three tilts, three translations and three rotations. The rule \eqref{algebra} does not lead out of this set, and now it has constant coefficients. A lift and a tilt give a translation, as in \figref{deform}, and two tilts give a rotation: for $\varepsilon_1=y^1$ and $\varepsilon_2=y^2$ one finds $\xi^a=(-y^2,\,y^1,\,0)$. These are the symmetries of special relativity, the Poincaré algebra, with the tilts as boosts. Such weights do not vanish far away, so for them the constraints need the boundary terms of the second part of this chapter.
 \end{example}
 
-\begin{remark}{Two freedoms that are easily confused}
-\chapref{lapse-shift} kept the sheets and found the smaller class \eqref{allowed}, with $t'=f(t)$. That was an exercise with one foliation held fixed. In \eqref{gauge} it is the case $\varepsilon=\epsilon(t)\,N$ with $\xi^a$ arbitrary. The theory itself holds no foliation fixed: $\varepsilon$ may depend on the place, and then the sheets become other sheets. If a law of gravity were invariant only under \eqref{allowed}, the sheets would be physical and one could ask experiments to find them. In general relativity they are not.
-\end{remark}
+\section{When a gauge is fixed}
 
-What happens to the constraints when the sheets become others? By \eqref{boost} the new normal is $\cn{N'^\alpha}=\gamma\,(\cn{N^\alpha}+w^a\ce{E_a^\alpha})$ with $\gamma=1/\sqrt{1-v^2}$. The Hamiltonian constraint in empty space says that the component of $G_{\alpha\beta}$ along the normal vanishes, and on the new sheets this component is
-\begin{equation}\label{eq:mixed}
-G_{\alpha\beta}\cn{N'^\alpha N'^\beta}=\gamma^2\left(G_{\alpha\beta}\cn{N^\alpha N^\beta}+2w^a\,G_{\alpha\beta}\ce{E_a^\alpha}\cn{N^\beta}+w^aw^b\,G_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}\right)
-\end{equation}
-The first two terms are the old constraints. The third contains the old evolution equations. So constraints and evolution are not two kinds of law. The division depends on the sheets, and only all ten equations together are independent of it. The reverse is true as well: if the Hamiltonian constraint holds on every sheet that can be laid through an event, all ten equations hold there.
-
-\subsection{When a gauge is fixed}
-
-In \figref{gaugecut} a gauge condition was a surface that cuts each orbit once. Here we proceed in another way and prescribe the free functions themselves. The gauge is fixed when we say what $\cn{N}$ and $\cs{N^a}$ are. These are four conditions, and each run of \chapref{evolution} had its own: $\cn{N}=1$ and $\cs{N^a}=0$ for the wormhole; a uniform $K$ and $\cs{N^a}=0$ for the waves; flat sheets labelled by $R$, which determine both, for the shell.
+The split fixes no gauge. So what does? In \figref{gaugecut} a gauge condition was a surface that cuts each orbit once. Here we proceed in another way and prescribe the free functions themselves. The gauge is fixed when we say what $\cn{N}$ and $\cs{N^a}$ are. These are four conditions, and each run of \chapref{evolution} had its own: $\cn{N}=1$ and $\cs{N^a}=0$ for the wormhole; a uniform $K$ and $\cs{N^a}=0$ for the waves; flat sheets labelled by $R$, which determine both, for the shell.
 
 Even then something is left. The gauge $\cn{N}=1$, $\cs{N^a}=0$ survives a change \eqref{gauge} if
 \begin{equation}\label{eq:residual}
@@ -182,7 +210,9 @@ Even then something is left. The gauge $\cn{N}=1$, $\cs{N^a}=0$ survives a chang
 \end{equation}
 The solutions contain four functions of the three labels $y^a$ and no longer of $t$. They are the values of $\varepsilon$ and $\xi^a$ on one sheet: we may still choose the first sheet and the labels on it.
 
-\scene{gaugefree}{One gauge, many foliations. Whatever the first two sliders do, the lapse is 1 and the shift is 0 everywhere, as the first three readings show for the marked point. Yet the sheets differ, and so does $K$. The \orange{orange} lines are the curves of fixed label. They follow the normals of the first sheet, and the yellow sheet moves along them with the time $t$.}
+\scene{gaugefree}{One gauge, many foliations. The first slider bends the first sheet, and the second turns the labels on it. Whatever they do, the lapse is 1 and the shift is 0 everywhere, as the first three readings show for the marked point. Yet the sheets differ, and so does $K$, the last reading. The \orange{orange} lines are the curves of fixed label. They follow the normals of the first sheet, and the yellow sheet moves along them with the time $t$ of the third slider.}
+
+The table collects how much freedom is left at each stage.
 
 \begin{tabular}
 What has been chosen & Freedom that is left \\
@@ -192,39 +222,45 @@ $\cn{N}$ and $\cs{N^a}$ & four functions of $y^a$ \\
 also the first sheet and its labels & none \\
 \end{tabular}
 
+A gauge has to be fixed in the equations, after the action has been varied, and not in the action itself. One example shows what is lost otherwise.
+
 \begin{example}{Why the gauge must not be fixed too early}
-Fix the gauge in the equations and not in the action. Take flat space that expands, $h_{ab}=a(t)^2\delta_{ab}$, with a cosmological constant. Per unit of coordinate volume the ADM action has the Lagrangian
+Take flat space that expands, $h_{ab}=a(t)^2\delta_{ab}$, with a cosmological constant. Per unit of coordinate volume the ADM action has the Lagrangian
 \[L=-\frac{6a\dot a^2}N-2\Lambda N a^3\]
 Varying $\cn{N}$ and then setting $\cn{N}=1$ gives the constraint, varying $a$ gives nothing new, and
 \[3\,\frac{\dot a^2}{a^2}=\Lambda\]
 Now set $\cn{N}=1$ first. Only $a$ is left to vary, and all we learn is that
 \[\frac d{dt}\left[a^3\left(3\,\frac{\dot a^2}{a^2}-\Lambda\right)\right]=0\quad\Rightarrow\quad3\,\frac{\dot a^2}{a^2}=\Lambda+\frac C{a^3}\]
-with any constant $C$. The extra term is that of dust which nobody has put in. The lost equation was the Hamiltonian constraint. This is also the shortest answer to the question of this section: if the split had fixed the gauge, there would be no constraints.
+with any constant $C$. The extra term is that of dust which nobody has put in. The lost equation was the Hamiltonian constraint. This is also the shortest answer to the question whether the split fixes a gauge: if it did, there would be no constraints.
 \end{example}
 
-Two reservations belong to the answer. The split does restrict the space-time as a whole, because it must consist of spacelike sheets, one for each time, and so it has the form of a time interval times $\Sigma$. That is a condition on the space-time and not on its coordinates. And where space has an edge, changes of coordinates that reach the edge need not be mere changes of labels. This brings us back to the Hamiltonian. If it vanishes, where is the energy of a star or a black hole? In the terms we have dropped.
+Two reservations belong to the answer. The split does restrict the space-time as a whole, because it must consist of spacelike sheets, one for each time, and so it has the form of a time interval times $\Sigma$. That is a condition on the space-time and not on its coordinates. And where space has an edge, changes of coordinates that reach the edge need not be mere changes of labels.
+
+The second reservation brings us back to the Hamiltonian and to the question that is still open. If the Hamiltonian vanishes, where is the energy of a star or a black hole? It is in the two terms that we have left out.
 
 \section{Two boundary terms}
 
-We return to the full action \eqref{Sthree} and to the two terms on the boundary that were put aside. With the acceleration $a^\alpha=\cn{N^\beta}\nabla_\beta\cn{N^\alpha}$ of the normal observers, and with $\nabla_\beta\cn{N^\beta}=K$, they are
+We return to the full action \eqref{Sthree} and to its two terms on the boundary. With the acceleration $a^\alpha=\cn{N^\beta}\nabla_\beta\cn{N^\alpha}$ of the normal observers, and with $\nabla_\beta\cn{N^\beta}=K$, they are
 \begin{equation}\label{eq:twoterms}\key
 \begin{aligned}S_{GHY}&=+2\oint_{\partial M}\!\epsilon\,\sqrt h\;\nabla_\alpha n_{out}^\alpha\\S_{GC}&=-2\oint_{\partial M}\!\epsilon\,\sqrt h\;n^{out}_\alpha\left(a^\alpha-\cn{N^\alpha}K\right)\end{aligned}
 \end{equation}
 The first knows only the boundary and its own normal. The second also knows the sheets, through their normal $\cn{N^\alpha}$. Nothing more has to be assumed. We only have to ask which pieces the boundary has, and evaluate both terms on each piece.
 
-Space-time between two sheets always has the two pieces $\Sigma_f$ and $\Sigma_i$. Whether there is a third depends on the sheets themselves.
+The boundary of the space-time between two sheets always has two pieces, the final sheet $\Sigma_f$ and the initial sheet $\Sigma_i$. Whether there is a third depends on the sheets themselves, on whether a sheet ends somewhere.
 
-\scene{spaces}{Six spaces. The yellow patch is a neighbourhood of $p$, and the dots are an infinite sequence. On $S^2$ and $T^2$ every patch is a full disc and every sequence has a limit in the space.}
+\scene{spaces}{Six spaces to choose from: a sphere, a torus, a disc with its edge and without it, a plane and a half plane. The yellow patch is a neighbourhood of $p$, and the dots are an infinite sequence. On $S^2$ and $T^2$ every patch is a full disc and every sequence has a limit in the space. On each of the other four at least one of the two fails: a patch at the edge is only half a disc, or the sequence has no limit in the space.}
 
 A space is \emph{compact} if no sequence can escape from it, and it is \emph{without boundary} if every point has a full disc around it. A space with both properties is called \emph{closed}. This gives two cases: the sheets are closed, or they end at an edge $\partial\Sigma_t$. An infinite space belongs to the second case. One lets it end at a large radius and moves this edge outwards in the end.
 
-\section{First case: sheets without an edge}
+\section{First case: closed sheets}
 
 If the sheets are closed, the first and the last sheet are the whole boundary:
 \begin{equation}\label{eq:closed}
 \partial\Sigma_t=\emptyset:\qquad\partial M=\Sigma_f\cup(-\Sigma_i)
 \end{equation}
-The minus sign records that $\cn{N^\alpha}$ points to the future on both sheets. On the final sheet this is out of $M$, so $n_{out}^\alpha=\cn{N^\alpha}$, but on the initial sheet it is into $M$, so $n_{out}^\alpha=-\cn{N^\alpha}$. On both $\epsilon=-1$. The acceleration is orthogonal to the normal, $\cn{N_\alpha}a^\alpha=0$, because $\cn{N^\alpha}$ has constant length. So only $K$ is left in both terms. On $\Sigma_f$
+The minus sign records that $\cn{N^\alpha}$ points to the future on both sheets. On the final sheet this is out of $M$, so $n_{out}^\alpha=\cn{N^\alpha}$, but on the initial sheet it is into $M$, so $n_{out}^\alpha=-\cn{N^\alpha}$. On both $\epsilon=-1$.
+
+Now evaluate \eqref{twoterms}. The acceleration is orthogonal to the normal, $\cn{N_\alpha}a^\alpha=0$, because $\cn{N^\alpha}$ has constant length. So only $K$ is left in both terms. On $\Sigma_f$
 \begin{equation}\label{eq:onsheet}
 S_{GHY}=-2\int_{\Sigma_f}\!\sqrt h\,K,\qquad S_{GC}=+2\int_{\Sigma_f}\!\sqrt h\,K
 \end{equation}
@@ -232,7 +268,7 @@ and on $\Sigma_i$ both signs are reversed. The two terms cancel on each sheet se
 \begin{equation}\label{eq:Sclosed}\blau{21.8}\key
 \partial\Sigma_t=\emptyset:\qquad S_{EH}+S_{GHY}=S_{ADM}
 \end{equation}
-Nothing was dropped and nothing was assumed about the metric. For closed sheets the ADM action \emph{is} the full action.
+Nothing was dropped and nothing was assumed about the metric. For closed sheets the ADM action \emph{is} the full action. This is the statement that the first part of the chapter took on trust.
 
 \begin{example}{An expanding space}
 Take $ds^2=-dt^2+a(t)^2\delta_{ab}\,dy^ady^b$, and let the three directions close up, so that the sheets are flat tori with coordinate volume $1$. Then $K=3\dot a/a$, and
@@ -242,7 +278,7 @@ The total derivative is $S_{GC}$. It gives $6a^2\dot a=2\sqrt h\,K$ at the final
 The Einstein-Hilbert action contains an acceleration $\ddot a$, but only in a boundary term. The full action contains velocities only, like the action of a particle. That the kinetic energy is negative is no mistake: $a$ is the overall scale of space.
 \end{example}
 
-\section{Second case: sheets with a timelike edge}
+\section{Second case: sheets with an edge}
 
 If the sheets have an edge $S_t=\partial\Sigma_t$, the edges sweep out a third piece of the boundary, a wall $B$ that runs along in time:
 \begin{equation}\label{eq:wallM}\blau{21.158, 21.168}
@@ -250,28 +286,27 @@ If the sheets have an edge $S_t=\partial\Sigma_t$, the edges sweep out a third p
 \end{equation}
 On $\Sigma_f$ and $\Sigma_i$ nothing changes, since \eqref{onsheet} holds at every point of a sheet, whether the sheet has an edge or not. The two terms still cancel there. All that is new happens on $B$.
 
-The wall is timelike if its edge moves outwards more slowly than light. Compare the outward speed $\nu$ of the edge, measured in coordinate time along the unit normal of $S_t$ in the sheet, with the lapse:
+\subsection{A timelike wall}
+
+The sign $\epsilon=+1$ belongs to a timelike wall. A wall is timelike if its edge moves outwards more slowly than light. Compare the outward speed $\nu$ of the edge, measured in coordinate time along the unit normal of $S_t$ in the sheet, with the lapse:
 \begin{equation}\label{eq:nu}
 \det h_B=-(N^2-\nu^2)\det s
 \end{equation}
-Here $h_B$ is the metric on the wall and $s$ is the metric on its cross-section $S_t$.
+Here $h_B$ is the metric on the wall and $s$ is the metric on its cross-section $S_t$. The determinant is negative, and the wall timelike, as long as $\nu$ is smaller than the lapse.
 
-\scene{speeds}{Four walls that start from the same edge with different speeds. The slow walls are timelike, the wall with $\nu=N$ is null, and the fastest one is spacelike. Part of each wall is cut away.}
+\scene{speeds}{Four walls that start from the same edge with different speeds. The slow walls are timelike, the wall with $\nu=N$ is null, and the fastest one is spacelike. The cone is the light cone at the edge of $\Sigma_i$: the null wall touches it, the slower walls run inside it and the fastest outside. Part of each wall is cut away.}
+
+\subsection{The two terms on the wall}
 
 Let the wall first be orthogonal to the sheets. Its outward unit normal $r^\alpha$ then lies in the sheets, $\cn{N^\alpha}r_\alpha=0$, and $\epsilon=+1$. The term with $K$ in \eqref{twoterms} drops out, and this time it is the acceleration that stays:
 \begin{equation}\label{eq:onwall}\blau{21.160, 21.163}
 S_{GHY}=2\int_B\!\sqrt{h_B}\;\nabla_\alpha r^\alpha,\qquad S_{GC}=-2\int_B\!\sqrt{h_B}\;r_\alpha a^\alpha
 \end{equation}
-These are not opposite to each other. The trace $\nabla_\alpha r^\alpha$ of the extrinsic curvature of $B$ has two parts,
+These are not opposite to each other. To see what they have in common, split the first. The trace $\nabla_\alpha r^\alpha$ of the extrinsic curvature of $B$ has two parts,
 \begin{equation}\label{eq:ghy}\key
 \nabla_\alpha r^\alpha=k_S+r_\alpha\cn{N^\beta}\nabla_\beta\cn{N^\alpha}
 \end{equation}
-where $k_S$ is the extrinsic curvature of the edge $S_t$ inside the sheet. The first part is the bending of the wall in space, the second its bending in time. The second is $r_\alpha a^\alpha$, and $S_{GC}$ cancels it. The first survives:
-\begin{equation}\label{eq:wallsum}\blau{21.165}\key
-S_{GHY}+S_{GC}=2\int_B\!\sqrt{h_B}\;k_S
-\end{equation}
-
-\scene{wall}{Three sheets that end on a wall $B$. The unit normal $r^\alpha$ of the wall points outwards, and the wall is orthogonal to the sheets, $\cn{N^\alpha}r_\alpha=0$. The colour shows the three terms of \eqref{ghy}: first what $S_{GHY}$ contains, then the part that $S_{GC}$ cancels, and last $k_S$, the part that survives.}
+where $k_S$ is the extrinsic curvature of the edge $S_t$ inside the sheet. The first part is the bending of the wall in space, the second its bending in time.
 
 \begin{derivation}{Splitting the trace}
 The metric on the cross-section is $s^{\alpha\beta}=g^{\alpha\beta}+\cn{N^\alpha N^\beta}-r^\alpha r^\beta$, and $k_S=s^{\alpha\beta}\nabla_\alpha r_\beta$. Since $r^\beta r_\beta=1$, the last term contributes nothing:
@@ -279,6 +314,13 @@ The metric on the cross-section is $s^{\alpha\beta}=g^{\alpha\beta}+\cn{N^\alpha
 Differentiating $\cn{N^\beta}r_\beta=0$ along the normal moves the derivative to the other factor:
 \[\cn{N^\alpha N^\beta}\nabla_\alpha r_\beta=-r_\beta\cn{N^\alpha}\nabla_\alpha\cn{N^\beta}\]
 \end{derivation}
+
+The second part is $r_\alpha a^\alpha$, and $S_{GC}$ cancels it. The first survives:
+\begin{equation}\label{eq:wallsum}\blau{21.165}\key
+S_{GHY}+S_{GC}=2\int_B\!\sqrt{h_B}\;k_S
+\end{equation}
+
+\scene{wall}{Three sheets that end on a wall $B$. The unit normal $r^\alpha$ of the wall points outwards, and the wall is orthogonal to the sheets, $\cn{N^\alpha}r_\alpha=0$. The colour shows one of the three terms of \eqref{ghy}. Choose them in turn: first what $S_{GHY}$ contains, then the part that $S_{GC}$ cancels, and last $k_S$, the part that survives. The slider changes the size of the wall, and the box hides the wall.}
 
 Here is the whole account, piece by piece:
 
@@ -289,11 +331,11 @@ $\Sigma_i$ & $-\cn{N^\alpha}$ & $-1$ & $+2\int\sqrt h\,K$ & $-2\int\sqrt h\,K$ &
 $B$ & $r^\alpha$ & $+1$ & $2\int\sqrt{h_B}\,(k_S+r_\alpha a^\alpha)$ & $-2\int\sqrt{h_B}\,r_\alpha a^\alpha$ & $2\int\sqrt{h_B}\,k_S$ \\
 \end{tabular}
 
-\scene{terms}{Both cases in one space-time, an expanding sphere with one angle left out. Time runs outwards, from the inner sheet $\Sigma_i$ to the outer sheet $\Sigma_f$, and a piece is cut away to show the inside. The colour is the boundary term per unit of area, red where it is positive and blue where it is negative. Compare the two terms, then choose ``both'': the sheets lose their colour. Then give the sheets an edge. Only the wall keeps a colour, and it does not depend on how $\cn{N}$ grows. The arrows are the outward normals.}
+\scene{terms}{Both cases in one space-time, an expanding sphere with one angle left out. Time runs outwards, from the inner sheet $\Sigma_i$ to the outer sheet $\Sigma_f$, and a piece is cut away to show the inside. The colour is the boundary term per unit of area, red where it is positive and blue where it is negative, and the readings are its integrals over each piece. Compare the two terms, then choose ``both'': the sheets lose their colour. Then give the sheets an edge, and place it with the last slider. Only the wall keeps a colour, and it does not depend on how $\cn{N}$ grows, which the third control sets. The arrows are the outward normals.}
 
 \section{Integrating over the wall}
 
-For a wall orthogonal to the sheets, $\nu=0$ in \eqref{nu}, and the volume element factorises just as it did for space-time in \eqref{vol}:
+The interior part \eqref{SADM} of the action is an integral over time of an integral over the sheet. The wall term can be brought into the same form. For a wall orthogonal to the sheets, $\nu=0$ in \eqref{nu}, and the volume element factorises just as it did for space-time in \eqref{vol}:
 \begin{equation}\label{eq:sqrth}\blau{21.169}
 \sqrt{h_B}=N\sqrt s
 \end{equation}
@@ -301,13 +343,15 @@ With \eqref{wallsum} the complete action \eqref{Sthree} is therefore
 \begin{equation}\label{eq:Sfull}\blau{21.171}\key
 S=\int dt\left[\int_{\Sigma_t}\!d^3x\,\sqrt h\,N\left(\bar R+K_{ab}K^{ab}-K^2\right)+2\oint_{S_t}\!d^2x\,\sqrt s\,N\,k_S\right]
 \end{equation}
+At each time the sheet contributes an integral over its interior, and its edge contributes an integral of its own.
 
-\scene{tiles}{A spherical wall at radius $R$ in Schwarzschild space-time, with one angle left out, so that each circle stands for a sphere. Height is the proper time of static observers. Light rays are not at 45 degrees here.}
+\scene{tiles}{A spherical wall at radius $R$ in Schwarzschild space-time, with one angle left out, so that each circle stands for a sphere. Height is the proper time of static observers. Light rays are not at 45 degrees here. The first control shows the wall, one tile of it, or the sum over strips of tiles, and the slider moves the wall.}
 
 Choose ``one tile'' in \figref{tiles}. Its height is $\cn{N\,dt}$ and its base is $\sqrt s\,d^2x$. If the labels rotate, the tile becomes a parallelogram with the same base and height, and its area does not change. The shift drops out once more. Then choose ``the sum''. With $\cn{N}=\sqrt{1-2m/R}$ and $k_S=2N/R$ the strips add up to
 \begin{equation}\label{eq:wallint}
 2\int_B\sqrt{h_B}\,k_S=16\pi(R-2m)\,\Delta t
 \end{equation}
+It grows in proportion to the time: at every moment the edge adds the same amount to the action.
 
 \section{Corners}
 
@@ -317,7 +361,7 @@ So far the wall met the sheets at a right angle. If it does not, the same two te
 
 The reason is easiest to see in Euclidean space. Bend a flat sheet, and round off the edge with a small radius $\rho$:
 
-\scene{edge}{A bent sheet with a rounded edge. Make $\rho$ smaller: the strip gets narrower and its curvature larger, and the integral of $K$ across it stays the same.}
+\scene{edge}{A bent sheet with a rounded edge. The first slider is the radius $\rho$ of the rounding, and the second is the angle $\theta$ by which the sheet turns. Make $\rho$ smaller: the strip gets narrower and its curvature larger, and the integral of $K$ across it stays the same.}
 
 On the strip $K=1/\rho$, and its width is $\rho\,\theta$. Therefore
 \begin{equation}\label{eq:edge}
@@ -327,15 +371,17 @@ for every $\rho$, also in the limit of a sharp edge. The two flat pieces have $K
 
 \subsection{In space-time the angle is a rapidity}
 
-Let $n^\alpha$ be the outward unit normal of $S_t$ inside the sheet, and let $\ct{u^\alpha}$ be the future unit vector that lies in the wall and is orthogonal to $S_t$. If the edge moves outwards with speed $\nu$, the wall is tilted by a boost:
+The boundary of our region has such edges where the wall meets a sheet. Let $n^\alpha$ be the outward unit normal of $S_t$ inside the sheet, and let $\ct{u^\alpha}$ be the future unit vector that lies in the wall and is orthogonal to $S_t$. If the edge moves outwards with speed $\nu$, the wall is tilted by a boost:
 \begin{equation}\label{eq:rapidity}\key
 \ct{u^\alpha}=\cosh\eta\,\cn{N^\alpha}+\sinh\eta\,n^\alpha,\quad\ r^\alpha=\cosh\eta\,n^\alpha+\sinh\eta\,\cn{N^\alpha},\quad\ \tanh\eta=\frac\nu N
 \end{equation}
 The rapidity $\eta$ replaces the angle, and $\cn{N_\alpha}r^\alpha=-\sinh\eta$. It vanishes exactly when the wall is orthogonal to the sheet.
 
-\scene{corner}{Flat space-time between two flat sheets, with a circular wall whose rapidity $\eta$ changes evenly from $\Sigma_i$ to $\Sigma_f$. The black arc at the corner is $\eta$. The first reading is the wall integral computed directly, and it equals the sum of the other four.}
+\scene{corner}{Flat space-time between two flat sheets, with a circular wall whose rapidity $\eta$ changes evenly from $\Sigma_i$ to $\Sigma_f$. The two sliders set $\eta$ on the two sheets, and the last control moves the arrows from one corner to the other. The black arc at the corner is $\eta$. The readings belong to the calculation that follows: the first is the wall integral computed directly, and it equals the sum of the other four.}
 
 \subsection{The calculation}
+
+The calculation has two steps: first the integrand on the wall, then its integral.
 
 On the two sheets $S_{GHY}$ and $S_{GC}$ cancel as before. On the wall take both from \eqref{twoterms} with $n_{out}^\alpha=r^\alpha$ and $\epsilon=+1$, and write $\Theta=\nabla_\alpha r^\alpha$. Now $r_\alpha\cn{N^\alpha}$ is not zero, so the term with $K$ stays:
 \begin{equation}\label{eq:wallall}
@@ -345,6 +391,7 @@ For an orthogonal wall the last term is zero and the bracket is $k_S$. In genera
 \begin{equation}\label{eq:wallgen}\key
 \Theta-r_\alpha a^\alpha+r_\alpha\cn{N^\alpha}K=\cosh\eta\;k_S+\ct{u^\alpha}\partial_\alpha\eta
 \end{equation}
+The bending of the edge in space is still there, with a factor, and the rate at which the rapidity changes along the wall has joined it.
 
 \begin{derivation}{Step 1: the bracket}
 The trace over the wall splits into the directions along $S_t$ and the direction $\ct{u^\alpha}$:
@@ -366,6 +413,7 @@ The second term is a derivative along the wall. Integrating it by parts leaves a
 \begin{equation}\label{eq:corner}\key
 2\int_B\sqrt{h_B}\;\ct{u^\alpha}\partial_\alpha\eta=2\oint_{S_f}\!\sqrt s\,\eta-2\oint_{S_i}\!\sqrt s\,\eta-2\int dt\oint_{S_t}\!\eta\,\partial_t\sqrt s
 \end{equation}
+The first two terms sit at the corners. There the rapidity takes the place of the turning angle in \eqref{edge}. The third term is spread over the wall.
 
 \begin{derivation}{Step 2: the integration by parts}
 With the covariant derivative $D_\alpha$ of the wall,
@@ -397,7 +445,9 @@ The corner term was found by G.~Hayward (1993). The form of the action for a wal
 
 \section{The wall measures mass}
 
-A term $+L$ in the Lagrangian that contains no velocities enters the Hamiltonian as $-L$. So the wall contributes to the Hamiltonian, and this contribution does not vanish on solutions. If space is infinite, let it end at a sphere $S_R$ and move this edge outwards. With $N\to1$ and no shift far away, and with the factor $1/16\pi G_N$ restored, it is an energy. It diverges even for flat space, so the flat value $k_S^0$, for the same sphere in flat space, has to be subtracted:
+The action is now complete on every piece of its boundary, and the question about the energy can be answered. A term $+L$ in the Lagrangian that contains no velocities enters the Hamiltonian as $-L$. The wall term of \eqref{Sfull} is such a term. So the wall contributes to the Hamiltonian, and this contribution does not vanish on solutions.
+
+If space is infinite, let it end at a sphere $S_R$ and move this edge outwards. With $N\to1$ and no shift far away the time $t$ is that of an observer at rest there, and with the factor $1/16\pi G_N$ restored the contribution of the wall is an energy. It diverges even for flat space, so the flat value $k_S^0$, for the same sphere in flat space, has to be subtracted:
 \begin{equation}\label{eq:EADM}\blau{21.191}\key
 E_{ADM}=-\frac1{8\pi G_N}\lim_{R\to\infty}\oint_{S_R}\!d^2x\,\sqrt s\left(k_S-k_S^0\right)
 \end{equation}
@@ -407,7 +457,7 @@ E(R)=\frac R{G_N}\left(1-\sqrt{1-\frac{2m}R}\right)\;\longrightarrow\;\frac m{G_
 \end{equation}
 The last reading under \figref{tiles} shows $E(R)$. It decreases towards 1, in units of $M$, as the wall moves outwards. The energy that was missing from the Hamiltonian is found at the edge of space, as the charge inside a sphere is found from the electric field on its surface \eqref{gaussint}.
 
-\subsection{A space without an edge}
+\section{A closed space has no total energy}
 
 What if there is no edge at which the energy could be read? For closed sheets the full action is $S_{ADM}$, by \eqref{Sclosed}, and the Hamiltonian contains the constraints and nothing else. On every solution
 \begin{equation}\label{eq:Hclosed}\key
@@ -419,9 +469,9 @@ So a closed space has no total energy that could tell one solution from another.
 
 \textbf{No clock outside.} Energy belongs to a translation in time. For a star the translation is the one of an observer far away, where $\cn{N}\to1$. In a closed space nobody is far away. Every $\cn{N}$ is as good as every other, and moving a sheet forward only changes our labels.
 
-It is important that the sheets are closed, and not only without boundary. Ordinary infinite space has no boundary either, but it has a far region. That is where $E_{ADM}$ is read, if space becomes flat there fast enough.
+For both arguments the sheets must be closed, and not only without boundary. Ordinary infinite space has no boundary either, but it has a far region. That is where $E_{ADM}$ is read, if space becomes flat there fast enough.
 
-\scene{closedenergy}{A closed sheet: a three-sphere of radius $a$ at rest, filled evenly with matter, with one angle left out. The dark part ends at the edge $S$. Move the edge: up to the equator the spheres grow along $r^\alpha$, beyond it they shrink, and at $180^\circ$ the edge is gone. $E$ is the energy read at the edge, and $E_{\text{matter}}$ is the energy of the matter alone.}
+\scene{closedenergy}{A closed sheet: a three-sphere of radius $a$ at rest, filled evenly with matter, with one angle left out. The dark part ends at the edge $S$. Move the edge with the slider, or press Play: up to the equator the spheres grow along $r^\alpha$, beyond it they shrink, and at $180^\circ$ the edge is gone. $E$ is the energy read at the edge, and $E_{\text{matter}}$ is the energy of the matter alone.}
 
 \figref{closedenergy} shows how the energy gets lost. A part of a closed space does have an edge, and the expression in \eqref{EADM} can be used there, with $\cn{N}=1$ and without the limit. For the ball $\chi\leq\chi_0$ it gives
 \begin{equation}\label{eq:Eball}
@@ -440,9 +490,9 @@ On the left stands the total energy: the motion of space and its curvature count
 \end{example}
 
 \begin{summary}{The idea to keep}
-Writing gravity in ADM variables fixes nothing. All four coordinates are as free as before, and the four constraints are the proof. A gauge is fixed only when somebody decides what $\cn{N}$ and $\cs{N^a}$ are.
+In ADM variables gravity is a Hamiltonian system whose Hamiltonian consists of constraints, each multiplied by a function that we are free to choose. The split fixes nothing. All four coordinates are as free as before, and the four constraints are the proof: they push the sheet and move its labels, and a step of evolution is one such push. A gauge is fixed only when somebody decides what $\cn{N}$ and $\cs{N^a}$ are.
 
-The full action has two boundary terms. One belongs to the action from the start, and the other appears when space-time is cut into sheets. On the first and the last sheet they are equal and opposite, so a closed space has no boundary term at all. On a wall they cancel only in part. What the wall does in time drops out, and what is left is how the edge of space is bent within space. If the wall is not orthogonal to the sheets, the angle at the corner is left as well.
+Such a Hamiltonian vanishes, and what does not vanish sits on the boundary. The full action has two boundary terms. One belongs to the action from the start, and the other appears when space-time is cut into sheets. On the first and the last sheet they are equal and opposite, so a closed space has no boundary term at all. On a wall they cancel only in part. What the wall does in time drops out, and what is left is how the edge of space is bent within space. If the wall is not orthogonal to the sheets, the angle at the corner is left as well.
 
 The energy fits the same pattern. Deep inside, moving forward in time only changes our labels, so the Hamiltonian vanishes there. At the edge the lapse is no longer ours to choose, because it is tied to the clock of an observer far away. That is why the mass of a star is not found by adding up something over space. It is read off at the boundary. A closed space has no such place, and so it has no total energy to speak of. Its parts still move, and they can only be compared with each other.
 \end{summary}

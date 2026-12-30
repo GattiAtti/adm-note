@@ -19,6 +19,6 @@ function frame({R, k, s}) {
   return {traces: T, labels: {u: {p: [0, 0, 2.3], t: tex`K`, d: [16, -8]}, v: {p: [X, 0, 0], t: tex`K_{11}-K_{22}`, d: [10, 16]}, w: {p: [0, X, 0], t: tex`2K_{12}`, d: [16, -10]}, p: {p, t: tex`\ct{K_{ab}}`, d: [26, -12]}},
     num: [[tex`K_{11}`, fx(K11)], [tex`K_{22}`, fx(K22)], [tex`K_{12}`, fx(K12)], [tex`K`, fx(K11 + K22)], [tex`K_{ab}K^{ab}-K^2`, fx(K11 ** 2 + K22 ** 2 + 2 * K12 ** 2 - (K11 + K22) ** 2)], [tex`\bar R`, fx(R)]]} }
 return {cam: [1.3, -1.4, .55], box: [[-2.9, 2.9], [-2.9, 2.9], [-2.4, 2.4]], sample: [{R: 2}], frame, controls: [
-  {id: 'R', kind: 'range', label: txt`Curvature $\bar R$ of the slice`, min: -2, max: 2, step: .1, init: 1, digits: 1},
+  {id: 'R', kind: 'range', label: txt`Curvature $\bar R$ of the sheet`, min: -2, max: 2, step: .1, init: 1, digits: 1},
   {id: 'k', kind: 'range', label: txt`Trace $K$`, min: -2.6, max: 2.6, step: .1, init: 1.2, digits: 1},
   {id: 's', kind: 'range', label: txt`Direction`, min: 0, max: 6.28, step: .02, init: 5.4, digits: 2}]};

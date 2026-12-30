@@ -1,67 +1,73 @@
 \title{Constraints and free functions}
 \lead{The Maxwell field had a variable without a momentum, a law without motion, and a freedom of description. These things always come together. Dirac's method says how, and it needs nothing but Poisson brackets.}
 
-Gravity will show the same pattern on a larger scale: four variables without momenta, four constraints, four free functions. So it pays to learn the general rules once, in a place where they can be seen. We use two small systems, and we look back at the Maxwell field at every step. The first system has a free function like $\cs{A_0}$ and the shift. The second has one like the lapse, and there the constraint generates time itself.
+Gravity will show the same pattern on a larger scale: four variables without momenta, four constraints, four free functions. So it pays to learn the general rules once, in a place where they can be seen.
+
+The rules form a procedure: find the relations among the momenta, demand that they hold at all times, and sort the resulting list into two classes. The sorted list tells which functions stay free, which data describe the same state, and how many numbers are physical.
+
+We carry it out on two small systems, and we look back at the Maxwell field at every step. The first system, two beads on a rail, has a free function like $\cs{A_0}$ and the shift. The second, a ball that carries its own clock, has one like the lapse, and there the constraint generates time itself.
 
 \section{A velocity that cannot be solved for}
 
-A system has the coordinates $\cx{q^i}$, $i=1,\dots,n$, and a Lagrangian $L(q,\dot q)$. The momenta are $\ct{p_i}=\partial L/\partial\dot q^i$. To pass to the Hamiltonian we solve these equations for the velocities. This is possible if the matrix
-\begin{equation}\label{eq:hessian}
-W_{ij}=\frac{\partial\ct{p_i}}{\partial\dot q^j}=\frac{\partial^2L}{\partial\dot q^i\,\partial\dot q^j}
-\end{equation}
-is invertible. For the ball it is $m\,\delta_{ij}$. If its rank is smaller than $n$, some velocities remain unsolved, and as many of the equations contain no velocity at all. They are relations between coordinates and momenta:
-\begin{equation}\label{eq:primary}\key
-\phi_m(\cx{q},\ct{p})=0
-\end{equation}
-These are the \emph{primary constraints}. They follow from the definition of the momenta alone.
+The Maxwell Lagrangian contains no $\cs{\dot A_0}$, and everything else followed from that. The first system has the same feature, and it is small enough to be drawn completely.
 
 \begin{example}{Two beads on an unmarked rail}
-Two beads slide on a rail and pull at each other with a spring. Nobody has put marks on the rail, so only their distance means something. We describe them by coordinates $\cx{x}$ and $\cx{y}$ all the same, and let the marks move with an arbitrary velocity $\cs{\lambda}(t)$. With masses and spring constant equal to 1,
+Two beads slide on a rail and pull at each other with a spring. Nobody has put marks on the rail, so only their distance means something. We describe them by coordinates $\cx{x}$ and $\cx{y}$ all the same, read from marks of our own that may slide along the rail as we like. A point at rest then changes its coordinate at some rate $\cs{\lambda}(t)$, which is subtracted from the velocities of the beads. With masses and spring constant equal to 1,
 \begin{equation}\label{eq:beadsL}
 L=\tfrac12(\cx{\dot x}-\cs{\lambda})^2+\tfrac12(\cx{\dot y}-\cs{\lambda})^2-\tfrac12(\cx{x}-\cx{y})^2
 \end{equation}
-The velocity $\cs{\dot\lambda}$ does not occur. So $\ct{p_\lambda}=0$ is a primary constraint, just as $\Pi^0=0$ for the Maxwell field.
+We treat $\cs{\lambda}$ as a third variable. Its velocity $\cs{\dot\lambda}$ does not occur. So $\ct{p_\lambda}=0$, whatever the beads do, just as $\Pi^0=0$ for the Maxwell field.
 \end{example}
+
+In general a system has the coordinates $\cx{q^i}$, $i=1,\dots,n$, and a Lagrangian $L(q,\dot q)$. The momenta are $\ct{p_i}=\partial L/\partial\dot q^i$. To pass to the Hamiltonian we solve these equations for the velocities. This is possible if the matrix
+\begin{equation}\label{eq:hessian}
+W_{ij}=\frac{\partial\ct{p_i}}{\partial\dot q^j}=\frac{\partial^2L}{\partial\dot q^i\,\partial\dot q^j}
+\end{equation}
+is invertible. For the ball of \chapref{models} it is $m\,\delta_{ij}$. For the beads the row and the column of $\cs{\lambda}$ are zero. If the rank is smaller than $n$, some velocities remain unsolved, and as many of the equations contain no velocity at all. They are relations between coordinates and momenta:
+\begin{equation}\label{eq:primary}\key
+\phi_m(\cx{q},\ct{p})=0
+\end{equation}
+These are the \emph{primary constraints}. They follow from the definition of the momenta alone, before any equation of motion is used. The data that obey them form a surface in the space of all $(q,p)$.
 
 \section{The Hamiltonian keeps a free function}
 
-Form $H_0=\ct{p_i}\dot q^i-L$. The unsolved velocities drop out, so that $H_0$ is a function of $\cx{q}$ and $\ct{p}$. But the motion has to stay on the surface \eqref{primary}, and for this each constraint enters with a multiplier:
+Form $H_0=\ct{p_i}\dot q^i-L$. The unsolved velocities drop out, so that $H_0$ is a function of $\cx{q}$ and $\ct{p}$. But $H_0$ does not know about the constraints, and the motion has to stay on the surface \eqref{primary}. For this each constraint enters with a multiplier:
 \begin{equation}\label{eq:HT}\key
 H_T=H_0+\cs{v^m}\phi_m,\qquad\dot f\approx\{f,H_T\}
 \end{equation}
-Here $f(q,p)$ is any function, and the bracket is
+This is the \emph{total Hamiltonian}. Here $f(q,p)$ is any function, and the bracket is
 \begin{equation}\label{eq:pb}
 \{f,g\}=\frac{\partial f}{\partial\cx{q^i}}\frac{\partial g}{\partial\ct{p_i}}-\frac{\partial f}{\partial\ct{p_i}}\frac{\partial g}{\partial\cx{q^i}}
 \end{equation}
-The sign $\approx$ means ``equal on the constraint surface''. There is one rule for it: first compute all brackets, then use the constraints.
+The sign $\approx$ means ``equal on the constraint surface''. There is one rule for it: first compute all brackets, then use the constraints. A constraint vanishes on the surface, but its derivatives do not, and a bracket is made of derivatives.
 
-What are the $\cs{v^m}$? If $\phi_m$ is simply a momentum $\ct{p_m}$, then \eqref{HT} gives $\dot q^m=\cs{v^m}$. They are the velocities that could not be solved for. We did not know them before, and we do not know them now.
+What are the $\cs{v^m}$? If $\phi_m$ is itself a momentum $\ct{p_m}$, then \eqref{HT} gives $\dot q^m=\cs{v^m}$. They are the velocities that could not be solved for. We did not know them before, and we do not know them now.
 
 \begin{derivation}{Why the multipliers appear}
 Vary $H_0=p_i\dot q^i-L$. The terms with $\delta\dot q^i$ cancel by the definition of $p_i$, and with $\dot p_i=\partial L/\partial q^i$
 \[\delta H_0=\dot q^i\,\delta p_i-\dot p_i\,\delta q^i\]
 So
 \[\left(\dot q^i-\frac{\partial H_0}{\partial p_i}\right)\delta p_i-\left(\dot p_i+\frac{\partial H_0}{\partial q^i}\right)\delta q^i=0\]
-If all variations were allowed, both brackets would vanish. But they must stay on the surface, $\delta\phi_m=0$. A covector that vanishes on all directions tangent to a surface is a combination of the gradients of the functions that define it. Hence
+If all variations were allowed, both brackets would vanish, and these would be Hamilton's equations. But the variations must stay on the surface, $\delta\phi_m=0$. A covector that vanishes on all directions tangent to a surface is a combination of the gradients of the functions that define it. Hence
 \[\dot q^i=\frac{\partial H_0}{\partial p_i}+v^m\frac{\partial\phi_m}{\partial p_i},\qquad\dot p_i=-\frac{\partial H_0}{\partial q^i}-v^m\frac{\partial\phi_m}{\partial q^i}\]
 and this is \eqref{HT} for $f=q^i$ and $f=p_i$.
 \end{derivation}
 
-For the beads $\ct{p_x}=\cx{\dot x}-\cs{\lambda}$ and $\ct{p_y}=\cx{\dot y}-\cs{\lambda}$, and
+For the beads the momenta $\ct{p_x}=\cx{\dot x}-\cs{\lambda}$ and $\ct{p_y}=\cx{\dot y}-\cs{\lambda}$ give the velocities of the two beads, and
 \begin{equation}\label{eq:beadsH}
 H_T=\tfrac12\ct{p_x}^2+\tfrac12\ct{p_y}^2+\tfrac12(\cx{x}-\cx{y})^2+\cs{\lambda}\,(\ct{p_x}+\ct{p_y})+\cs{v}\,\ct{p_\lambda}
 \end{equation}
-Compare this with \eqref{maxH}: an energy, and a multiplier times an expression that does not contain it.
+Without the last term this is $H_0$. Compare it with \eqref{maxH}: an energy, and a multiplier times an expression that does not contain it. The last term is the primary constraint with its own multiplier, and it says that $\cs{v}=\cs{\dot\lambda}$.
 
 For the Maxwell field $H_0$ is the Hamiltonian \eqref{maxH}, and the only primary constraint is $\Pi^0=0$, once at every point. So the multiplier is a function $\cs{v}(t,y)$, and the total Hamiltonian is
 \begin{equation}\label{eq:maxHT}\key
 H_T=\int d^3y\left[\,\tfrac12\left(\ct{\Pi_a\Pi^a}+\cy{B_aB^a}\right)+\cs{A_0}\,\partial_a\ct{E^a}+\cs{v}\,\Pi^0\right]
 \end{equation}
-It moves all eight variables:
+With a bracket that includes the pair $(\cs{A_0},\Pi^0)$, it moves all eight variables:
 \begin{equation}\label{eq:maxHTevol}
 \begin{aligned}\cs{\dot A_0}&=\cs{v},&\qquad\cx{\dot A_a}&=\ct{\Pi_a}+\partial_a\cs{A_0}\\\dot\Pi^0&=-\partial_a\ct{E^a},&\qquad\ct{\dot\Pi^a}&=-\epsilon^{abc}\partial_b\cy{B_c}\end{aligned}
 \end{equation}
-On the right are the equations \eqref{maxevol}. On the left the new term gives $\cs{A_0}$ a velocity that we may choose. The two terms with a green factor look alike, but they are not of the same kind. $\cs{A_0}$ is one of the variables, and $\cs{v}$ is not.
+On the right are the equations \eqref{maxevol}. On the left the new term gives $\cs{A_0}$ a velocity that we may choose, and the momentum $\Pi^0$ changes at a rate set by the Gauss law. The two terms with a green factor look alike, but they are not of the same kind. $\cs{A_0}$ is one of the variables, as $\cs{\lambda}$ is, and $\cs{v}$ is not. It is the velocity that was missing.
 
 \section{Constraints must survive}
 
@@ -77,19 +83,19 @@ Three things can happen:
 \item It contains no $\cs{v^n}$ and does not hold by itself. Then it is a new law for $\cx{q}$ and $\ct{p}$, a \emph{secondary constraint}. It must survive as well, and we ask the same question again.
 \end{enumerate}
 
-After a finite number of steps nothing new appears.
+After a finite number of steps nothing new appears. The primary and the secondary constraints together define the constraint surface, and from here on $\approx$ refers to all of them.
 
 For the beads the third case comes first. Since $\{\ct{p_\lambda},H_T\}=-\partial H_T/\partial\cs{\lambda}$, the constraint $\ct{p_\lambda}=0$ survives only if
 \begin{equation}\label{eq:beadsG}
 G=\ct{p_x}+\ct{p_y}=0
 \end{equation}
-The total momentum must vanish. Then $\dot G=\{G,H_T\}=0$ holds by itself, because the energy depends on the difference $\cx{x}-\cx{y}$ only. The search ends, and $\cs{v}=\cs{\dot\lambda}$ has not been determined.
+The total momentum must vanish. Like the Gauss law, this is a law without motion, and it restricts the data. Now we ask again. $\dot G=\{G,H_T\}=0$ holds by itself, because the energy depends on the difference $\cx{x}-\cx{y}$ only. This is the first case. The search ends, and $\cs{v}=\cs{\dot\lambda}$ has not been determined.
 
 The Maxwell field went the same way: $\Pi^0=0$ led to $\partial_a\ct{E^a}=0$, this was preserved by \eqref{gaussflow}, and $\cs{\dot A_0}$ stayed free.
 
 \section{Two kinds of constraints}
 
-Whether a constraint is primary or secondary only records how we found it. Another distinction matters more. Let $C_A$ be the list of all constraints.
+Whether a constraint is primary or secondary only records how we found it. Another distinction matters more, because it decides whether a multiplier stays free. Let $C_A$ be the list of all constraints.
 
 \begin{itemize}
 \item A constraint is \emph{first class} if its brackets with all constraints vanish on the constraint surface: $\{C_A,C_B\}\approx0$ for all $B$.
@@ -105,8 +111,10 @@ There are two kinds of pairs now, $(\cs{A_0},\Pi^0)$ and $(\cx{A_a},\ct{\Pi^a})$
 \[\{F,K\}=\int d^3z\left(\frac{\delta F}{\delta\cs{A_0}}\frac{\delta K}{\delta\Pi^0}-\frac{\delta F}{\delta\Pi^0}\frac{\delta K}{\delta\cs{A_0}}+\frac{\delta F}{\delta\cx{A_a}}\frac{\delta K}{\delta\ct{\Pi^a}}-\frac{\delta F}{\delta\ct{\Pi^a}}\frac{\delta K}{\delta\cx{A_a}}\right)\]
 For $F=\Pi^0(y)$ only $\delta F/\delta\Pi^0(z)=\delta(y,z)$ is not zero. One term is left, and it asks whether $K$ contains $\cs{A_0}$:
 \[\{\Pi^0(y),K\}=-\frac{\delta K}{\delta\cs{A_0}(y)}\]
-The Gauss law $K=\partial_a\ct{E^a}(y')$ does not contain it, so the bracket vanishes. The Hamiltonian does. With $K=H$ the same formula gives $\dot\Pi^0=-\partial_a\ct{E^a}$, and this is how the Gauss law was found.
+The Gauss law $K=\partial_a\ct{E^a}(y')$ does not contain it, so the bracket vanishes. The Hamiltonian does contain it. With $K=H$ the same formula gives $\dot\Pi^0=-\partial_a\ct{E^a}$, and this is how the Gauss law was found.
 \end{derivation}
+
+A small change of the Maxwell Lagrangian gives constraints of the other class.
 
 \begin{example}{A photon with a mass}
 Add the mass term $-\frac12\mu^2A_\alpha A^\alpha=\frac12\mu^2(\cs{A_0}^2-\cx{A_aA^a})$ to the Maxwell Lagrangian. There is still no $\cs{\dot A_0}$, and $\Pi^0=0$. But now the secondary constraint is
@@ -116,27 +124,31 @@ It contains $\cs{A_0}$ itself, so $\{\Pi^0(y),\chi(y')\}=\mu^2\,\delta(y,y')$ do
 
 \section{First-class constraints generate gauge transformations}
 
-Take one state on the constraint surface, and let it evolve for a short time $\delta t$ with two different choices $\cs{v^m}$ and $\cs{v'^m}$ of the free functions. By \eqref{HT} the results differ by
+What does a free function do to the predictions? Take one state on the constraint surface, and let it evolve for a short time $\delta t$ with two different choices $\cs{v^m}$ and $\cs{v'^m}$ of the free functions. By \eqref{HT} the results differ by
 \begin{equation}\label{eq:twoways}
 \delta f=(\cs{v'^m}-\cs{v^m})\,\delta t\,\{f,\phi_m\}
 \end{equation}
-The initial data were the same, so both results must describe the same physical state. The motion generated by a first-class primary constraint changes only the description. The secondary ones join in, because the motion produces them from the primary ones. In general
+The initial data were the same, so both results must describe the same physical state. The motion generated by a first-class primary constraint changes only the description.
+
+For the beads this first step changes $\cs{\lambda}$ and nothing else. But a different $\cs{\lambda}$ carries both beads along at a different rate, and a moment later the two descriptions differ in the positions as well. This is the motion that the secondary constraint generates: $G$ moves both by the same amount, $\delta\cx{x}=\delta\cx{y}=\varepsilon$, and leaves the momenta alone. So the secondary ones join in, because the motion produces them from the primary ones. The remark at the end of this section shows a case where they do not. In general
 \begin{equation}\label{eq:gaugegen}\key
 \delta f=\varepsilon^A\{f,G_A\}
 \end{equation}
-with the sum over all first-class constraints $G_A$. This motion does not leave the constraint surface, for $\delta G_B=\varepsilon^A\{G_B,G_A\}\approx0$. Through each point runs a line, or a surface, of equivalent points, its \emph{orbit}. A physical state is an orbit and not a point.
+with the sum over all first-class constraints $G_A$. This motion does not leave the constraint surface, for $\delta G_B=\varepsilon^A\{G_B,G_A\}\approx0$. Through each point of the surface runs a line, or a surface, of equivalent points, its \emph{orbit}. A physical state is an orbit and not a point.
 
-For the beads $G$ moves both by the same amount, $\delta\cx{x}=\delta\cx{y}=\varepsilon$, and leaves the momenta alone.
+On the constraint surface of the beads the two momenta are opposite, and we write $\ct{p}$ for $\ct{p_x}$. Apart from $\cs{\lambda}$ three coordinates are left, and the orbits are straight lines.
 
-\scene{beads}{The constraint surface of the two beads, drawn completely. All points of a line in the direction $\cx{x}=\cx{y}$ are the same state. The blue curve is a solution with the free function $\cs{\lambda}(t)$ of the first two sliders, and the dashed one has $\cs{\lambda}=0$. Both start at the black point. Press Play: they go different ways, and yet at each time they lie on the same green line. On the plane at the end, where each line has become a point, there is only one motion.}
+\scene{beads}{The constraint surface of the two beads, drawn completely. All points of a line in the direction $\cx{x}=\cx{y}$ are the same state. The blue curve is a solution with the free function $\cs{\lambda}(t)$, whose mean and oscillation are set by the first two sliders, and the dashed one has $\cs{\lambda}=0$. Both start at the black point. Press Play, or move the time with the third slider: the two points go different ways, and yet at each time they lie on the same green line. On the plane at the end, where each line has become a point, there is only one motion, the closed curve.}
 
 This is the whole story of gauge theory in one picture. The equations of motion do not say where on its line the point will be. They do say on which line. A quantity with a physical meaning must have the same value along each line:
 \begin{equation}\label{eq:observable}
 \{O,G_A\}\approx0
 \end{equation}
-Such quantities are called \emph{observables}. For the beads they are $\cx{x}-\cx{y}$ and $\ct{p}$, and for the Maxwell field $\ct{E^a}$ and $\cy{B^a}$.
+Such quantities are called \emph{observables}. For the beads they are $\cx{x}-\cx{y}$ and $\ct{p}$, the two coordinates of the plane at the end of the figure. For the Maxwell field they are $\ct{E^a}$ and $\cy{B^a}$.
 
-The $\varepsilon^A$ are not all independent if the transformation is to be a symmetry of the original Lagrangian. For the beads the change of $\cs{\lambda}$ has to follow:
+\subsection{One free function for two constraints}
+
+The $\varepsilon^A$ of \eqref{gaugegen} are not all independent if the transformation is to be a symmetry of the original Lagrangian. For the beads the change of $\cs{\lambda}$ has to follow:
 \begin{equation}\label{eq:beadsgauge}
 \delta\cx{x}=\delta\cx{y}=\varepsilon,\qquad\delta\cs{\lambda}=\dot\varepsilon
 \end{equation}
@@ -146,9 +158,13 @@ Two first-class constraints share one free function and its time derivative. In 
 \end{equation}
 One can watch how the motion brings in the second constraint. Start from the same data with $\cs{\dot A_0}=\cs{v}$ and with $\cs{\dot A_0}=\cs{v}+w$, where $w(y)$ does not depend on time. After a time $t$ the solutions differ by $wt$ in $\cs{A_0}$. By \eqref{maxevol} they differ by $\frac12t^2\,\partial_aw$ in $\cx{A_a}$, and not at all in $\ct{E^a}$. This is \eqref{fullgen} with $\cs{\Psi}=\frac12wt^2$.
 
-The number of free functions is the number of \emph{primary} first-class constraints.
+So the number of free functions is the number of \emph{primary} first-class constraints: one for the beads, and one at each point of space for the Maxwell field.
 
-The conclusion can be turned around. Suppose that a Lagrangian has a symmetry with a parameter $\varepsilon(t)$ that is an arbitrary function of time. Choose $\varepsilon=0$ until some moment after the start, and different from zero later. The symmetry then turns one solution into another with the same initial data. So the equations of motion leave something open, and by \eqref{consist} this happens only if a primary constraint is first class. \emph{A gauge symmetry and a primary first-class constraint always come together.} A symmetry with a constant parameter is different. It cannot be switched on after the start. It has a conserved quantity as its generator, and nothing forces this quantity to vanish.
+\subsection{From a symmetry to a constraint}
+
+The conclusion can be turned around. Suppose that a Lagrangian has a symmetry with a parameter $\varepsilon(t)$ that is an arbitrary function of time. Choose $\varepsilon=0$ until some moment after the start, and different from zero later. The symmetry then turns one solution into another with the same initial data. So the equations of motion leave something open, and by \eqref{consist} this happens only if a primary constraint is first class. \emph{A gauge symmetry and a primary first-class constraint always come together.}
+
+A symmetry with a constant parameter is different. It cannot be switched on after the start. It has a conserved quantity as its generator, and nothing forces this quantity to vanish.
 
 \begin{remark}{A conjecture of Dirac}
 For the primary first-class constraints the argument with \eqref{twoways} is complete. That the secondary ones also generate gauge transformations is an extra statement, known as Dirac's conjecture. For the Maxwell field and for gravity it holds. It is not true for every Lagrangian. Take
@@ -156,9 +172,17 @@ For the primary first-class constraints the argument with \eqref{twoways} is com
 The primary constraint $\ct{p_\lambda}=0$ survives only if $\ct{p}^2=0$, that is $\ct{p}=0$. Both are first class. As a generator $\ct{p}$ would shift $\cx{q}$. But $\cx{\dot q}=e^{-\cs{\lambda}}\ct{p}=0$, so $\cx{q}$ keeps its initial value and is not open at all. Only $\cs{\lambda}$ is.
 \end{remark}
 
+\section{The constraints among themselves}
+
+Two gauge transformations can be made in either order. For the Gauss law the identity \eqref{jacobi} told us what the two orders differ by: the transformation that the bracket of the two generators generates. The brackets of first-class constraints vanish on the constraint surface. So they must be combinations of constraints:
+\begin{equation}\label{eq:structure}
+\{G_A,G_B\}=U_{AB}{}^C\,G_C
+\end{equation}
+So the $U_{AB}{}^C$ tell what happens when two gauge transformations are made in the opposite order. For the beads and for the Maxwell field they are zero, see \eqref{maxalg}, and the order makes no difference. In many theories they are constants, and the transformations form a group. In gravity some of them contain the metric, as \eqref{algebra} will show. So the constraints of gravity still close among themselves, but what they form is no longer a group with a fixed multiplication table.
+
 \section{How much is physical?}
 
-Each first-class constraint removes two dimensions from the space of all $(q,p)$. It restricts the data to a surface, and it makes the points of an orbit on this surface equivalent. A second-class constraint only restricts. So
+Now we can count. Each first-class constraint removes two dimensions from the space of all $(q,p)$. It restricts the data to a surface, and it makes the points of an orbit on this surface equivalent. In \figref{modes} these were the two losses of one wave, a direction that is forbidden and a direction that is meaningless. A second-class constraint only restricts. So
 \begin{equation}\label{eq:count}\key
 2\times(\text{degrees of freedom})=\dim-2\times(\text{first class})-(\text{second class})
 \end{equation}
@@ -171,22 +195,24 @@ photon with a mass, at each point & $8$ & $0$ & $2$ & $6=3+3$ \\
 gravity, at each point & $20$ & $8$ & $0$ & $4=2+2$ \\
 \end{tabular}
 
-For gravity the variables are the ten components of the metric, in the form $h_{ab}$, $\cs{N^a}$ and $\cn{N}$. The momenta of $\cn{N}$ and $\cs{N^a}$ vanish, which gives four primary constraints, and their survival requires the four secondary ones of \chapref{constraints}.
+For the beads what is left are the two observables, one position and its momentum. For the Maxwell field the count \eqref{maxcount} left out the pair $(\cs{A_0},\Pi^0)$ from the beginning. Here the pair is counted and removed again, and the same two polarisations remain.
+
+For gravity the variables are the ten components of the metric: six in the metric $h_{ab}$ of a sheet, three in the shift $\cs{N^a}$ and one in the lapse $\cn{N}$. The momenta of $\cn{N}$ and $\cs{N^a}$ vanish, which gives four primary constraints, and their survival requires the four secondary ones of \chapref{constraints}.
 
 \section{Choosing a gauge}
 
-Often one wants a single point for each state. Then one adds a condition $F=0$ by hand, a surface that cuts through the orbits. It is a good gauge condition if it cuts each orbit once. In particular the orbits must not run along the surface. $F$ has to change along them:
+A state is a whole orbit, but often one wants a single point for each state. Then one adds a condition $F=0$ by hand, a surface that cuts through the orbits. It is a good gauge condition if it cuts each orbit once. In particular the orbits must not run along the surface. $F$ has to change along them:
 \begin{equation}\label{eq:goodgauge}\key
 \{F,G\}\neq0
 \end{equation}
 
-\scene{gaugecut}{A gauge condition for the two beads. The grey tube consists of the lines that belong to one motion, and the yellow plane $F=0$ picks one point of each. Turn the plane with the first slider. The blue curve changes its shape, but it always represents the same motion. At 135 degrees the plane is parallel to the lines, the bracket $\{F,G\}$ vanishes, and the condition selects nothing.}
+\scene{gaugecut}{A gauge condition for the two beads. The grey tube consists of the lines that belong to one motion, and the yellow plane $F=0$ picks one point of each. Turn the plane with the first slider. The blue curve changes its shape, but it always represents the same motion. At 135 degrees the plane is parallel to the lines, the bracket $\{F,G\}$ vanishes, and the condition selects nothing. Press Play, or move the time with the second slider: the green line, the state at that time, goes once around the tube, and the black point is where the plane meets it.}
 
 Once $F=0$ is demanded at all times, $\dot F=0$ determines the free function $\cs{\lambda}$. Together $F$ and $G$ form a pair of second-class constraints. One can then remove variables, if the Poisson bracket is replaced by one that respects the constraints. For a set $S_r$ of second-class constraints with the matrix $\Delta_{rs}=\{S_r,S_s\}$ and its inverse $\Delta^{rs}$ this is the \emph{Dirac bracket}
 \begin{equation}\label{eq:diracbr}
 \{f,g\}_D=\{f,g\}-\{f,S_r\}\,\Delta^{rs}\,\{S_s,g\}
 \end{equation}
-Its bracket of any $f$ with an $S_r$ vanishes, so the constraints may be used before the bracket is computed. Between observables it agrees with the Poisson bracket on the constraint surface, whatever gauge was chosen.
+Its bracket of any $f$ with an $S_r$ vanishes, so the constraints may be used before the bracket is computed. Between observables it agrees with the Poisson bracket on the constraint surface, whatever gauge was chosen. Under \figref{gaugecut} the Dirac bracket of the position of one bead with $\ct{p}$ changes when the plane turns, and that of the distance $\cx{x}-\cx{y}$ with $\ct{p}$ is 1 at every angle.
 
 \begin{derivation}{Why the constraints drop out}
 Insert $g=S_t$ and use $\Delta^{rs}\Delta_{st}=\delta^r_t$:
@@ -194,33 +220,41 @@ Insert $g=S_t$ and use $\Delta^{rs}\Delta_{st}=\delta^r_t$:
 If $f$ and $g$ are observables, and the $S_r$ are gauge conditions $F$ and first-class constraints $G$, the correction contains $\{f,G\}\approx0$ or $\{G,g\}\approx0$ in each term, because $\Delta^{rs}$ has no entry between two conditions $F$ on the constraint surface.
 \end{derivation}
 
-For the Maxwell field $\partial^a\cx{A_a}=0$ is such a condition. In \figref{modes} it was the plane, which cuts every line in one point. This condition also determines $\cs{A_0}$. It must hold at all times, so $\partial^a\cx{\dot A_a}=0$. Insert $\cx{\dot A_a}=\ct{\Pi_a}+\partial_a\cs{A_0}$ from \eqref{maxevol}, and use the Gauss law with a charge density $\rho$:
+For the Maxwell field $\partial^a\cx{A_a}=0$ is such a condition. In \figref{modes} it was the plane, which cuts every line in one point. As for the beads, the condition also determines the free function. It must hold at all times, so $\partial^a\cx{\dot A_a}=0$. Insert $\cx{\dot A_a}=\ct{\Pi_a}+\partial_a\cs{A_0}$ from \eqref{maxevol}, and use the Gauss law with a charge density $\rho$:
 \begin{equation}\label{eq:coulomb}
 \partial^a\partial_a\cs{A_0}=-\partial_a\ct{\Pi^a}=\partial_a\ct{E^a}=\rho
 \end{equation}
-If $\cs{A_0}$ vanishes far away, this equation has one solution. For a charge $q$ at rest it is $\cs{A_0}=-q/4\pi r$, the potential of Coulomb with the sign of our conventions. Without charge it is $\cs{A_0}=0$. There is no time derivative in \eqref{coulomb}. So $\cs{A_0}$ has no motion of its own even now, and it follows from the charges at the same moment. It was not the theory that determined $\cs{A_0}$, but our condition. Another condition gives another $\cs{A_0}$, and the same $\ct{E^a}$ and $\cy{B^a}$.
+If $\cs{A_0}$ vanishes far away, this equation has one solution. For a charge $q$ at rest it is $\cs{A_0}=-q/4\pi r$, the potential of Coulomb with the sign of our conventions. Without charge it is $\cs{A_0}=0$.
+
+There is no time derivative in \eqref{coulomb}. So $\cs{A_0}$ has no motion of its own even now, and it follows from the charges at the same moment. It was not the theory that determined $\cs{A_0}$, but our condition. Another condition gives another $\cs{A_0}$, and the same $\ct{E^a}$ and $\cy{B^a}$.
 
 \section{When time is a gauge}
 
-The second system is the ball once more. This time we do not take the clock for granted. Label the points of its history by an arbitrary parameter $\tau$, and treat the reading $t(\tau)$ of the clock as one more variable next to the height $z(\tau)$. From here to the end of the section a dot means $d/d\tau$. The action $\int dt\,[\frac12m(dz/dt)^2-mgz]$ becomes
+The beads and the Maxwell field move in a time that is given, and their gauge transformations act within each moment. The second system puts time among the variables.
+
+It is the ball of \chapref{models} once more, thrown straight up. This time we do not take the clock for granted. Label the points of its history by an arbitrary parameter $\tau$, and treat the reading $t(\tau)$ of the clock as one more variable next to the height $z(\tau)$. From here to the end of the section a dot means $d/d\tau$. The action $\int dt\,[\frac12m(dz/dt)^2-mgz]$ becomes
 \begin{equation}\label{eq:clockL}
 L=\frac{m\,\cx{\dot z}^2}{2\,\dot t}-mgz\,\dot t
 \end{equation}
-Nothing has changed except the way of writing. But look at the momenta:
+Nothing has changed except the way of writing. The labels $\tau$ are ours, as the marks on the rail were. But look at the momenta:
 \begin{equation}\label{eq:clockC}\key
 \ct{p}=\frac{m\cx{\dot z}}{\dot t},\quad p_t=-\frac{m\cx{\dot z}^2}{2\dot t^2}-mgz\qquad\Rightarrow\qquad C=p_t+H(\cx{z},\ct{p})=0
 \end{equation}
-There is a primary constraint. It says that the momentum of the clock is minus the energy of the ball. And $\ct{p}\,\cx{\dot z}+p_t\,\dot t-L=0$, so $H_0$ vanishes. The total Hamiltonian is the constraint and nothing else:
+Both momenta contain the two velocities only in their ratio, so the velocities cannot be recovered from them. There is a primary constraint. It says that the momentum of the clock is minus the energy \eqref{ballH} of the ball. And $\ct{p}\,\cx{\dot z}+p_t\,\dot t-L=0$, so $H_0$ vanishes. The total Hamiltonian is the constraint and nothing else:
 \begin{equation}\label{eq:clockH}\key
 H_T=\cn{N}\,C,\qquad\dot t=\cn{N},\quad\cx{\dot z}=\cn{N}\,\frac{\ct{p}}m,\quad\ct{\dot p}=-\cn{N}\,mg
 \end{equation}
-The free function $\cn{N}$ is the \emph{lapse} of the ball: it says how much time passes on the clock from one label to the next. No equation determines it, because the labels are ours.
+The free function $\cn{N}$ is the \emph{lapse} of the ball: it says how much time passes on the clock from one label to the next. No equation determines it, because the labels are ours. Divide the last two equations by the first, and $\cn{N}$ drops out. What remains are the equations \eqref{hamilton} for the height, with the reading of the clock as the time.
 
-\scene{clock}{The constraint surface of a ball with a clock, drawn completely. Each curve is one flight. The purple dots on the thick curve are equal steps of the label $\tau$. The first slider makes the steps uneven, and the dots slide along the curve, but the curve itself stays. The purple plane is a moment $t$, and it cuts each curve once.}
+The constraint gives $p_t$, so the constraint surface has three coordinates: the height, the momentum and the reading of the clock.
+
+\scene{clock}{The constraint surface of a ball with a clock, drawn completely. Each curve is one flight. The purple dots on the thick curve are equal steps of the label $\tau$. The first slider makes the steps uneven, and the dots slide along the curve, but the curve itself stays. Play, or the second slider, moves the black point along the flight by its label. The purple plane is the moment $t$ of the black point, and it cuts each curve once.}
 
 Now apply the rules of this chapter. $C$ is the only constraint, so it is first class, and it generates gauge transformations. Its orbits are the curves in \figref{clock}. But these curves are the \emph{motion}. If all points of an orbit are the same physical state, then the state is a whole flight, from beginning to end, and going along it is only a change of the label.
 
 This sounds strange, but there is no contradiction. A flight is fixed by its position and momentum at one moment. These are the initial data of \chapref{models}, and the plane $t=\mathrm{const}$ is a gauge condition that reads them off. By \eqref{goodgauge} it is a good one, because $\{t,C\}=1$. The count agrees: $4-2\times1=2$.
+
+So the ball has two descriptions. In one it has a state at each moment and a Hamiltonian that moves the state. In the other it has a constraint and a free function, and a whole flight is one state. A gauge condition leads from the second to the first.
 
 General relativity is of this kind from the start. Its Hamiltonian is a sum of constraints, with $\cn{N}$ and $\cs{N^a}$ as free functions, see \eqref{H}. The difference is that nobody has hidden a clock in it. For the ball we can find $t$ again, because $p_t$ occurs in $C$ to the first power. In the Hamiltonian constraint of gravity all momenta are squared, and no variable offers itself as the time.
 
@@ -230,28 +264,24 @@ Here too all momenta are squared. The Lagrangian $L=\dot x^\alpha\dot x_\alpha/2
 The constraint is the mass shell, a hyperboloid in the space of momenta. The Hamiltonian constraint of gravity has a similar shape, see \figref{constraint}. For the particle the sign of $p_0$ still separates future from past.
 \end{example}
 
-\section{The constraints among themselves}
-
-The brackets of first-class constraints vanish on the constraint surface. So they must be combinations of constraints:
-\begin{equation}\label{eq:structure}
-\{G_A,G_B\}=U_{AB}{}^C\,G_C
-\end{equation}
-The $U_{AB}{}^C$ tell what happens when two gauge transformations are made in the opposite order. For the beads and for the Maxwell field they are zero, see \eqref{maxalg}. In many theories they are constants, and the transformations form a group. In gravity some of them contain the metric, as \eqref{algebra} will show. So the constraints of gravity still close among themselves, but what they form is no longer a group with a fixed multiplication table.
+\section{Four systems side by side}
 
 The table collects what will be needed.
 
 \begin{tabular}
- & Two beads & Maxwell field & Gravity \\
-primary constraints & $\ct{p_\lambda}=0$ & $\Pi^0=0$ & momenta of $\cn{N}$ and $\cs{N^a}$ vanish \\
-secondary constraints & $\ct{p_x}+\ct{p_y}=0$ & $\partial_a\ct{E^a}=0$ & $\mathcal H=0$ and $\mathcal H_a=0$ \\
-free functions & $\cs{\lambda}$ & $\cs{A_0}$ & $\cn{N}$ and $\cs{N^a}$ \\
-gauge transformation & move both beads & $\cx{A_a}\to\cx{A_a}+\partial_a\cs{\Psi}$ & change the sheets and their labels \\
-brackets of the constraints & zero & zero & contain the metric \\
-Hamiltonian on solutions & energy & energy & zero, up to the edge of space \\
+ & Two beads & Maxwell field & Ball with a clock & Gravity \\
+primary constraints & $\ct{p_\lambda}=0$ & $\Pi^0=0$ & $C=0$ & momenta of $\cn{N}$ and $\cs{N^a}$ vanish \\
+secondary constraints & $\ct{p_x}+\ct{p_y}=0$ & $\partial_a\ct{E^a}=0$ & none & $\mathcal H=0$ and $\mathcal H_a=0$ \\
+free functions & $\cs{\lambda}$ & $\cs{A_0}$ & $\cn{N}$ & $\cn{N}$ and $\cs{N^a}$ \\
+gauge transformation & move both beads & $\cx{A_a}\to\cx{A_a}+\partial_a\cs{\Psi}$ & move along the flight & change the sheets and their labels \\
+brackets of the constraints & zero & zero & zero & contain the metric \\
+Hamiltonian on solutions & energy & energy & zero & zero, up to the edge of space \\
 \end{tabular}
 
+The last row divides the table. In the first two columns the Hamiltonian is an energy with constraints added to it. In the last two it consists of constraints alone, and the ball with a clock is the place to see what that means.
+
 \begin{summary}{The idea to keep}
-Whenever a theory describes nature with more variables than nature has, the surplus shows up twice. Some data are forbidden, and some data are the same as others. A first-class constraint is the place where the two meet: as an equation it draws the surface of allowed data, and as a generator it draws the lines of equal data on this surface. What is physical is neither the space nor the surface, but the set of lines.
+Whenever a theory describes nature with more variables than nature has, the surplus shows up twice. Some data are forbidden, and some data are the same as others. A first-class constraint is the place where the two meet: as an equation it draws the surface of allowed data, and as a generator it draws the lines of equal data on this surface. What is physical is neither the space nor the surface, but the set of lines. Dirac's method finds all of this with one question, asked again and again: does the constraint still hold a moment later?
 
 For the beads and the Maxwell field time runs beside all this, and it carries us from line to line. For a ball with its own clock, and for gravity, the motion in time is itself one of the lines. That is why the Hamiltonian of gravity vanishes, and why this does not mean that nothing happens.
 \end{summary}

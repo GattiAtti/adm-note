@@ -1,70 +1,78 @@
 \title{Extrinsic curvature}
-\lead{The metric $h_{ab}$ tells you what an observer confined to the sheet can measure. It does not tell you how the sheet is bent inside space-time. That is the second half of the data.}
+\lead{The metric $h_{ab}$ tells us what an observer confined to a sheet can measure. It does not tell us how the sheet is bent inside space-time. The bending is a second piece of information, and it turns out to be the rate at which the geometry of the sheet changes.}
 
 \section{Following the normal}
 
-Walk along a sheet and watch the normal. If the sheet is flat inside space-time the normal stays parallel to itself. If the sheet bends, the normal tips over. The \emph{extrinsic curvature} records how fast:
+Walk along a sheet and watch the normal. If the sheet is flat inside space-time the normal stays parallel to itself. If the sheet bends, the normal tips over. To compare the normals at two events we carry one to the other by parallel transport.
+
+\scene{normals}{The normal at the centre is carried along the black curve in the sheet by parallel transport (light grey) and compared with the normal found there (\purple{purple}). The difference is the dark arrow $\ce{\delta N^\alpha}$. The \blue{blue} curve is a space-time geodesic that starts in the same direction, and the short grey lines show how far it has left the sheet. The readings compare this distance, measured on the drawn geodesic, with \eqref{geod}.}
+
+The \emph{extrinsic curvature} records how fast the normal tips over:
 \begin{equation}\label{eq:Kdef}\blau{21.29}\key
 K_{ab}=\ce{E_a^\alpha E_b^\beta}\nabla_\alpha\cn{N_\beta}
 \end{equation}
+Read it from the right. The covariant derivative is the change of the normal from one event to the next. The first tangent vector selects the direction $a$ in which we walk, and the second takes the component of the change along the direction $b$ of the sheet. Nothing is lost by this, because a unit vector can only change in directions orthogonal to itself.
 
-\scene{normals}{The normal at the centre is carried along the black curve by parallel transport (light grey) and compared with the normal found there (\purple{purple}). The difference is $\ct{\delta N^\alpha}$. The \blue{blue} curve is a space-time geodesic that starts in the same direction.}
-
-The same number has a second meaning, which you can also see in the figure. A geodesic that starts tangent to the sheet does not stay in it. After a distance $s$ in the unit direction $v^a$ it has left the sheet by
+The same number has a second meaning, which the figure also shows. A geodesic that starts tangent to a bent sheet does not stay in it. After a distance $s$ in the unit direction $v^a$ it has left the sheet by
 \begin{equation}\label{eq:geod}
 \delta t=-\frac1{2N}K_{ab}v^av^b\,s^2
 \end{equation}
-to lowest order. If $K_{ab}=0$ at a point, the sheet follows its own tangent geodesics there.
+to lowest order. The left-hand side is the change of the time function $t$ along the geodesic. If $K_{ab}=0$ at a point, the sheet follows its own tangent geodesics there.
 
-With the sign in \eqref{Kdef}, spreading normals mean positive $K_{ab}$. The trace is the rate at which the normal observers move apart:
+With the sign in \eqref{Kdef}, spreading normals mean positive $K_{ab}$. The trace is the divergence of the normals, and so the rate at which the normal observers move apart:
 \begin{equation}\label{eq:trK}
 K=h^{ab}K_{ab}=\nabla_\alpha\cn{N^\alpha}
 \end{equation}
+Where $K$ is positive, space expands for these observers.
 
 \scene{bend}{Observers who move along the normals of four curved sheets. The colour shows $K$: red where they spread apart, blue where they come together.}
 
 \section{A rate of change}
 
-If neighbouring normal observers move apart, the distance between them grows. So extrinsic curvature is also the rate of change of the geometry of space. Take a small circle on one sheet and carry it to the next, once along the normals and once at fixed label.
+If neighbouring normal observers move apart, the distance between them grows, and distances in the sheet are what $h_{ab}$ measures. So the extrinsic curvature must also be the rate of change of the geometry of space. To see how, take a small circle on one sheet and carry it to the next, once along the normals and once at fixed label.
 
-\scene{curv}{The black ring is a circle on the lower sheet. Its points are carried upwards along the \purple{normals} and along the curves of \orange{fixed label}. The readings are the three terms of the formula, component by component.}
+\scene{curv}{The black ring is a circle on the lower sheet. Its points are carried to the upper sheet along the \purple{normals} and along the curves of \orange{fixed label}, and the \green{green} arrow between the two centres is the displacement by the shift. The slider changes the shift; at zero the two rings are the same. The readings are the three terms of \eqref{hdot} at the centre of the black ring, component by component.}
 
-The change of the orange ring is the change of the purple one, plus the effect of sliding along the sheet:
+The purple ring is no longer a circle: it is stretched where the normals spread and squeezed where they come together. The change of the orange ring is the change of the purple one, plus the effect of sliding along the sheet:
 \begin{equation}\label{eq:hdot}\blau{21.38}\key
 \ct{\dot h_{ab}}=\cn{2NK_{ab}}+\cs{\bar\nabla_aN_b+\bar\nabla_bN_a}
 \end{equation}
-Here $\bar\nabla$ is the covariant derivative inside the sheet and $\dot h_{ab}=\partial_th_{ab}$ is taken at fixed label. Solved for the curvature it reads
+Here $\bar\nabla$ is the covariant derivative inside the sheet and $\dot h_{ab}=\partial_th_{ab}$ is taken at fixed label. The factor two is there because $h_{ab}$ holds squares of lengths. Solved for the curvature the equation reads
 \begin{equation}\label{eq:K}\blau{21.26, 21.28}\key
 K_{ab}=\frac1{2N}\left(\ct{\dot h_{ab}}-\cs{L_Nh_{ab}}\right),\qquad\cs{L_Nh_{ab}}=\bar\nabla_aN_b+\bar\nabla_bN_a
 \end{equation}
 The factor $1/N$ turns a rate per unit $t$ into a rate per unit proper time. The Lie derivative $\cs{L_Nh_{ab}}$ is the stretching produced by the sliding alone. If the labels only rotate or translate rigidly it vanishes, as it does for the rotating planes of \chapref{lapse-shift}.
 
+In this form $K_{ab}$ is the velocity of $h_{ab}$, as the normal observers see it.
+
 \section{Two derivations}
 
-The formula can be reached by calculation or by dragging a small square. Both are worth seeing once.
+So far \eqref{hdot} rests on a picture, and it has to be derived. There are two ways. The first starts from the definition \eqref{Kdef} and calculates until \eqref{K} appears. The second takes the rate of change of $h_{ab}$ apart by dragging a small square. Both are worth seeing once.
 
 \begin{derivation}{By calculation, with Christoffel symbols}
-Insert $\cn{N_\beta}=-N\partial_\beta t$ into \eqref{Kdef}. The derivative of $N$ multiplies $\ce{E_b^\beta}\partial_\beta t=0$ and drops out. In the coordinate $t$ itself, $\nabla_\alpha\partial_\beta t=-\Gamma^t_{\alpha\beta}$, so
+Insert $\cn{N_\beta}=-N\partial_\beta t$ into \eqref{Kdef}. The derivative of $N$ multiplies $\ce{E_b^\beta}\partial_\beta t=0$ and drops out. Since $t$ is itself a coordinate, its second partial derivatives vanish and $\nabla_\alpha\partial_\beta t=-\Gamma^t_{\alpha\beta}$, so
 \[K_{ab}=-N\ce{E_a^\alpha E_b^\beta}\nabla_\alpha\partial_\beta t=N\,\Gamma^t_{ab}\]
-Raise the index with the inverse metric \eqref{inv}:
+This shows that $K_{ab}$ is symmetric. Raise the index with the inverse metric \eqref{inv}:
 \[K_{ab}=N\left(g^{tt}\Gamma_{tab}+g^{tc}\Gamma_{cab}\right)=-N^{-1}\Gamma_{tab}+N^{-1}N^c\,\Gamma_{cab}\]
 The symbols with lower indices follow from $g_{at}=N_a$ and $g_{ab}=h_{ab}$:
 \[2\Gamma_{tab}=\partial_aN_b+\partial_bN_a-\partial_th_{ab},\qquad\Gamma_{cab}=\bar\Gamma_{cab}\]
 Together, with $N^c\bar\Gamma_{cab}=\bar\Gamma^c_{ab}N_c$,
 \[K_{ab}=\frac1{2N}\left(\partial_th_{ab}-\partial_aN_b-\partial_bN_a+2\bar\Gamma^c_{ab}N_c\right)=\frac1{2N}\left(\ct{\dot h_{ab}}-\cs{\bar\nabla_aN_b-\bar\nabla_bN_a}\right)\]
-These are Blau's equations (21.30) to (21.32).
+This is \eqref{K}. These are Blau's equations (21.30) to (21.32).
 \end{derivation}
 
-\scene{lie}{A coordinate square on the lower sheet is dragged along $\ct{\partial_t}$. The light outlines are intermediate times, and the readings belong to the corner marked $h_{ab}(t)$.}
+The second derivation has a picture of its own.
 
-The components $h_{ab}$ hold the side lengths of this square and the angle between them. Their rate of change could come from the sides or from the space-time metric. The sides contribute nothing: ``first along $\ct{\partial_t}$, then along $\ce{E_a}$'' ends at the same event as the opposite order, so the dragged side is exactly the side of the new square. What remains is how the orange arrow differs from corner to corner.
+\scene{lie}{A coordinate square on the lower sheet is dragged along $\ct{\partial_t}$ to the upper sheet, where it is a coordinate square again. The light outlines are intermediate times. The slider changes the shift. The readings are the three terms of \eqref{hdot} at the corner marked $h_{ab}(t)$.}
+
+The components $h_{ab}$ hold the side lengths of this square and the angle between them. Their rate of change could have two sources: the sides could change, or the space-time metric that measures them could. The sides contribute nothing: ``first along $\ct{\partial_t}$, then along $\ce{E_a}$'' ends at the same event as the opposite order, so the dragged side is exactly the side of the new square. What remains is the change of the space-time metric along $\ct{\partial_t}$, and this is decided by how the orange arrow differs from corner to corner.
 
 \begin{derivation}{By dragging the square}
 Mixed partial derivatives commute, so the Lie derivative of the sides vanishes:
 \[L_{\partial_t}\ce{E_a^\alpha}=[\ct{\partial_t},\partial_{y^a}]^\alpha=\frac{\partial}{\partial t}\frac{\partial x^\alpha}{\partial y^a}-\frac{\partial}{\partial y^a}\frac{\partial x^\alpha}{\partial t}=0\]
 Only the metric is left, and for any vector field $L_Vg_{\alpha\beta}=\nabla_\alpha V_\beta+\nabla_\beta V_\alpha$:
 \[\dot h_{ab}=(L_{\partial_t}g_{\alpha\beta})\ce{E_a^\alpha E_b^\beta}=\left(\nabla_\alpha\ct{(\partial_t)_\beta}+\nabla_\beta\ct{(\partial_t)_\alpha}\right)\ce{E_a^\alpha E_b^\beta}\]
-Now split $\ct{(\partial_t)_\beta}$ into $\cn{N}$ times the normal and the shift. For the first part, the product rule and $\ce{E_b^\beta}\cn{N_\beta}=0$ give
+Now split $\ct{(\partial_t)_\beta}$ into $\cn{N}$ times the normal and the shift, as in \eqref{split}. For the first part, the product rule and $\ce{E_b^\beta}\cn{N_\beta}=0$ give
 \[\ce{E_a^\alpha E_b^\beta}\nabla_\alpha(N\cn{N_\beta})=N\cn{K_{ab}}\]
 The shift is tangent to the sheet, and the projected derivative of a tangent vector is its derivative inside the sheet:
 \[\ce{E_a^\alpha E_b^\beta}\nabla_\alpha\cs{N_\beta}=\cs{\bar\nabla_aN_b}\]
@@ -73,28 +81,28 @@ Adding the same terms with $a$ and $b$ exchanged gives \eqref{hdot}. These are B
 
 \section{Extrinsic is not intrinsic}
 
-Go back to \figref{spheres} and \figref{cylinders} of \chapref{foliations}. In both cases $\cn{N}=1$ and $\cs{N^a}=0$, so \eqref{K} is simply half the radial derivative of $h_{ab}$:
+Go back to \figref{spheres} and \figref{cylinders} of \chapref{foliations}, where one component of $K_{ab}$ stayed zero on the cylinder and none did on the sphere. Both foliations fill Euclidean space, where the normal is spacelike and $N_\alpha N^\alpha=+1$. This changes the sign of the $N^2dt^2$ term in \eqref{ds2}, but not \eqref{hdot} or \eqref{K}. In both cases $\cn{N}=1$ and $\cs{N^a}=0$, so \eqref{K} is half the radial derivative of $h_{ab}$:
 \begin{equation}\label{eq:Kex}
 \begin{aligned}\text{sphere:}&\quad h_{ab}=t^2\,\mathrm{diag}(1,\sin^2\theta),&\quad K_{ab}&=\tfrac1t\,h_{ab},&\quad K&=\tfrac2t\\\text{cylinder:}&\quad h_{ab}=\mathrm{diag}(t^2,1),&\quad K_{ab}&=\mathrm{diag}(t,0),&\quad K&=\tfrac1t\end{aligned}
 \end{equation}
-Moving outwards, circles around the axis of the cylinder get longer, but lengths along the axis do not. The cylinder is flat inside: cut it open and it unrolls onto a table. Its extrinsic curvature is not zero all the same. The sphere is curved in both senses.
+Moving outwards, circles around the axis of the cylinder get longer, but lengths along the axis do not. On the sphere every length grows.
 
-In Euclidean space the normal is spacelike and $N_\alpha N^\alpha=+1$. This changes the sign of the $N^2dt^2$ term in \eqref{ds2}, but not \eqref{hdot} or \eqref{K}.
+The cylinder is flat inside: cut it open and it unrolls onto a table. Its extrinsic curvature is not zero all the same. The sphere is curved in both senses. So the geometry inside a sheet does not determine how the sheet is bent.
 
 \section{Curved space in flat space-time}
 
-The space-time version of the spheres is the set of events at the same proper time $t$ from the origin:
+In space-time the normal is timelike again. The space-time version of the spheres is the set of events at the same proper time $t$ from the origin:
 \begin{equation}\label{eq:hyp}
 x^\alpha(t,\chi,\varphi)=t\,(\cosh\chi,\ \sinh\chi\cos\varphi,\ \sinh\chi\sin\varphi)
 \end{equation}
 
-\scene{hyperboloids}{Hyperboloids inside the light cone of one event. The curves of fixed label are straight lines through that event, and they are orthogonal to the sheets.}
+\scene{hyperboloids}{Hyperboloids inside the light cone of one event. The curves of fixed label are straight lines through that event, and they are orthogonal to the sheets, so the \purple{purple} arrow is the normal and the time direction at once. The slider chooses the sheet on which the arrow is drawn and the readings are taken.}
 
 Again $\cn{N}=1$ and $\cs{N^a}=0$, and
 \begin{equation}\label{eq:hypds}
 ds^2=-dt^2+t^2\left(d\chi^2+\sinh^2\chi\,d\varphi^2\right),\qquad K_{ab}=\tfrac1t\,h_{ab},\qquad K=\tfrac2t
 \end{equation}
-Flat space-time now looks like an expanding space of constant negative curvature. Neither the expansion nor the curvature of space is a property of the space-time alone. Both depend on how it is sliced. \chapref{constraints} shows how the two must balance.
+The extrinsic curvature has the same form as for the spheres, because here too every length grows in proportion to $t$. Flat space-time now looks like an expanding space of constant negative curvature. Neither the expansion nor the curvature of space is a property of the space-time alone. Both depend on how it is sliced. \chapref{constraints} shows how the two must balance.
 
 \begin{summary}{The idea to keep}
 $K_{ab}$ is one object with two faces. Seen from space-time it is a \emph{shape}: the sheet bends, and its normals tip over. Seen from inside the sheet it is a \emph{motion}: lengths grow and shrink from one moment to the next. The two are the same because the direction in which the sheet bends is time. This is why bending can play the part that velocity plays in mechanics, and why the pair $(h_{ab},K_{ab})$ will be the initial data of gravity.

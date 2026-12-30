@@ -1,7 +1,7 @@
 \title{Why slice space-time?}
 \lead{Einstein's equations do not mention a ``now''. To ask what happens next, we first have to say what space is at one moment.}
 
-\chapref{models} showed two systems that evolve in time, a ball and the electromagnetic field. In both we gave the state at one moment, and Hamilton's equations did the rest. \chapref{dirac} gave the rules for systems in which some data are forbidden and some variables are free. This is the pattern we want general relativity to follow.
+\chapref{models} showed two systems that evolve in time, a ball and the electromagnetic field. In both we gave the state at one moment, and Hamilton's equations did the rest. \chapref{dirac} gave the rules for systems in which some data are forbidden and some variables are free.
 
 \section{What gravity should look like}
 
@@ -9,7 +9,7 @@ We would like to use general relativity in the same way: give the geometry of sp
 
 The ADM formalism singles one out by hand. It cuts space-time into a stack of spacelike sheets, calls each sheet ``space at time $t$'', and rewrites everything in terms of quantities that live on the sheets. The cut is a choice, and much of the formalism is about keeping track of that choice, so that no physical result depends on it.
 
-By the end of the note every entry for the ball and for the Maxwell field will have a partner in the third column:
+The table shows where this leads. By the end of the note every entry for the ball and for the Maxwell field will have a partner in the third column. The symbols of that column are introduced in the chapters named in the last one.
 
 \begin{tabular}
 The ball & The Maxwell field & Space-time & Found in \\
@@ -22,7 +22,9 @@ the time $t$ is given & the time $t$ is given & the time is chosen & \chapref{la
 the energy $H$ & the energy of the fields, added up over space & a term at the edge of space & \chapref{boundaries} \\
 \end{tabular}
 
-The first three lines are the same story in new variables. The next two are new for a field with a gauge freedom, and the Maxwell field already has them. The last two are what makes gravity different, and the ball with a clock in \figref{clock} was a first example of it.
+The first three lines are the same story in new variables. The next two are new for a field with a gauge freedom, and the Maxwell field already has them. The last two are what makes gravity different. The ball with a clock in \figref{clock} was a first example: its time, too, was chosen.
+
+This chapter is about the cut itself: what a stack of sheets is, what makes it a stack of moments, and how much of it is left to us.
 
 \section{The time function}
 
@@ -30,14 +32,15 @@ Take a function $t(x^\alpha)$ on space-time. All events where it has the same va
 \begin{equation}\label{eq:sheet}\blau{21.9}
 \Sigma_{t_0}=\{x^\alpha:\ t(x^\alpha)=t_0\}
 \end{equation}
-An event has only one value of $t$, so the sheets never cross. Such a stack of sheets is called a \emph{foliation}, and a function that provides it is called a \emph{time function}, if it behaves as a time should. The next section says what this means.
+An event has only one value of $t$, so the sheets never cross. Such a stack of sheets is called a \emph{foliation}. The function that provides it is called a \emph{time function} if it behaves as a time should, and the next section says what this means.
 
-\scene{slices}{Three sheets of a foliation. The \purple{purple} arrows are the unit normals $\cn{N^\alpha}$, the cones are light cones, and the grey arrow $v^\alpha$ lies in the top sheet.}
+\scene{slices}{Three sheets of a foliation of a curved space-time. The grey arrow $v^\alpha$ lies in the top sheet. The \purple{purple} arrows are the unit normals $\cn{N^\alpha}$ of the sheets, and the yellow cones are light cones. Turn the model: where a cone is drawn, the normal points inside it. Where a sheet slopes, its normal does not look perpendicular to it, and the section on the unit normal says why.}
 
-A vector $v^\alpha$ that lies in a sheet does not change $t$. So $\partial_\alpha t$ is orthogonal to the sheet, and the normal is proportional to it:
+The function $t$ also tells us which direction is orthogonal to its sheets. A vector $v^\alpha$ that lies in a sheet does not change $t$. So $\partial_\alpha t$ is orthogonal to the sheet, and the normal is proportional to it:
 \begin{equation}\label{eq:normaldir}
 v^\alpha\partial_\alpha t=0\qquad\Rightarrow\qquad\cn{N_\alpha}\sim\partial_\alpha t
 \end{equation}
+The gradient of a time function is the normal of its sheets, up to a factor. The conditions of the next section are therefore conditions on this gradient, and the factor is fixed in the section after it.
 
 \begin{derivation}{Why the gradient is normal}
 Take any curve $x^\alpha(\lambda)$ inside one sheet, with tangent $v^\alpha=dx^\alpha/d\lambda$. Along it $t$ keeps the value $t_0$:
@@ -47,7 +50,7 @@ The normal is orthogonal to all these $v^\alpha$. Up to a factor there is only o
 
 \section{What we ask of a time function}
 
-Not every function $t$ deserves the name. Three properties make it a time, and a fourth makes its sheets fit for initial data.
+Not every function $t$ deserves the name. Three properties make it a time. A fourth, which makes its sheets fit for initial data, follows in a section of its own.
 
 \textbf{1. It is smooth, and its gradient vanishes nowhere.} Then every sheet is a smooth surface. In flat space-time the function $X^2-T^2$ fails: its sheet with the value $0$ consists of two planes that cross, just where the gradient is zero.
 
@@ -61,28 +64,18 @@ The normal of each sheet is then timelike, and every direction inside the sheet 
 \begin{equation}\label{eq:grows}\key
 u^\alpha\partial_\alpha t>0
 \end{equation}
-Every observer and every light ray sees $t$ increase. Once \eqref{timelike} holds, this only decides between $t$ and $-t$.
-
-\textbf{4. Every sheet meets every history once.} A particle or light ray, followed without end in both directions, crosses each sheet exactly once. A sheet with this property is a \emph{Cauchy surface}, like the flat spaces $t=\mathrm{const}$ of \chapref{models}. Data on it know about everything that ever happens.
-
-\scene{timefunction}{The function $t=T-aX$ in flat space-time, for $c=1$. Raise the slope $a$: at $a=1$ the sheets are null, and beyond it they turn grey, because they have no timelike normal any more. Now set $a=1.25$ and $v=0.9$. The black arrow is the four-velocity of an observer, and $t$ \emph{falls} along it.}
+Every observer and every light ray sees $t$ increase. Once \eqref{timelike} holds, this only decides between $t$ and $-t$. A function with a timelike gradient grows along all these vectors, or it falls along all of them, as the box shows.
 
 \begin{derivation}{Why $t$ grows for every observer}
 Use an orthonormal frame at the event, with the first axis pointing to the future. Let $\partial_\alpha t=(p_0,\vec p)$ and $u^\alpha=(u^0,\vec u)$. Condition \eqref{timelike} says $|p_0|>|\vec p|$; choose the sign of $t$ so that $p_0>0$. For a future-directed timelike or null $u^\alpha$ we have $u^0\ge|\vec u|$ and $u^0>0$. Therefore
 \[u^\alpha\partial_\alpha t=u^0p_0+\vec u\cdot\vec p\ \ge\ u^0p_0-|\vec u||\vec p|\ \ge\ u^0\left(p_0-|\vec p|\right)>0\]
 \end{derivation}
 
+The next figure tries the second and the third property on the simplest example, a stack of planes in flat space-time. It also shows what is lost when the second fails: the third then fails with it, for some observers.
+
+\scene{timefunction}{The sheets of the function $t=T-aX$ in flat space-time, for $c=1$, with a light cone, the normal $\cn{N^\alpha}$, and in black the path and the four-velocity $u^\alpha$ of an observer. The first slider tilts the sheets and the second sets the speed of the observer. Raise the slope $a$: from $a=1$ on the sheets are drawn grey, because they are null or timelike and have no timelike normal any more. Now set $a=1.25$ and $v=0.9$. The second reading is negative: $t$ \emph{falls} along the path of this observer.}
+
 The third property has a consequence for space-time itself. Nobody can return to an event of their own past, because $t$ would have to come back to its old value after growing all the way. A space-time with closed timelike curves has no time function at all.
-
-The fourth property does not follow from the others. Take flat space-time again, and bend the sheets into bowls:
-\begin{equation}\label{eq:bowls}
-t=T+1-\sqrt{1+r^2},\qquad g^{\alpha\beta}\,\partial_\alpha t\,\partial_\beta t=-\frac1{1+r^2}<0
-\end{equation}
-This $t$ is smooth, it is defined everywhere, and its sheets are spacelike everywhere. Still, a light ray can outrun them:
-
-\scene{bowls}{The bowls \eqref{bowls}, cut in half. The black line is an observer at rest, who crosses every sheet. The yellow light ray $X=T$ starts on the sheet $t=0$. Along it $t$ grows, but it never reaches $1$, so the ray never meets the dark sheet $t=1$.}
-
-Data given on the sheet $t=1$ know nothing of this ray. If every sheet is a Cauchy surface, this cannot happen. A space-time that has a Cauchy surface is called \emph{globally hyperbolic}, and a theorem of Geroch says that it can then be sliced into Cauchy surfaces from beginning to end. This is the setting the ADM formalism usually assumes. When space has an edge, as in \chapref{boundaries}, conditions at the edge have to be added.
 
 \begin{remark}{Names in the literature}
 Many books call any continuous function a time function if it grows along every future-directed timelike or null curve. A smooth one with a timelike gradient is then called a \emph{temporal function}. We always mean the smooth kind. A theorem of Hawking says when one exists: space-time must have no closed timelike or null curves, and must not acquire any when its metric is changed a little.
@@ -90,15 +83,31 @@ Many books call any continuous function a time function if it grows along every 
 
 \section{The unit normal}
 
-We give the normal unit length and let it point to the future:
+The second property makes the direction \eqref{normaldir} timelike, so the normal can be given unit length. Of the two unit normals we take the one that points to the future:
 \begin{equation}\label{eq:norm}
 \cn{N_\alpha N^\alpha}=-1
 \end{equation}
-By \eqref{timelike} this is possible. There is a sign to watch. The vector $g^{\alpha\beta}\partial_\beta t$ points to the \emph{past} when $t$ grows towards the future, because the metric has a minus sign in the time direction. So $\cn{N_\alpha}$ is a \emph{negative} multiple of $\partial_\alpha t$.
+There is a sign to watch. The vector $g^{\alpha\beta}\partial_\beta t$ points to the \emph{past} when $t$ grows towards the future, because the metric has a minus sign in the time direction. So $\cn{N_\alpha}$ is a \emph{negative} multiple of $\partial_\alpha t$. \chapref{lapse-shift} finds the factor, and it is the lapse.
 
-In \figref{slices} the normals lean the same way as the sheet slopes. This looks wrong at first, but orthogonality uses the space-time metric, not the angles of the drawing. The steeper the sheet, the closer its normal comes to the light cone. A sheet that touched the cone would be null, and it could no longer be called space.
+In \figref{slices} the normals lean the same way as the sheet slopes. This looks wrong at first, but orthogonality uses the space-time metric, not the angles of the drawing. The steeper the sheet, the closer its normal comes to the light cone, as \figref{timefunction} shows when the slope is raised. A sheet that touched the cone would be null, and it could no longer be called space.
 
 You can read the normal as the four-velocity of an observer for whom this sheet is, close by, the set of simultaneous events. These observers will do much of the work in the next chapters.
+
+\section{Sheets that carry initial data}
+
+The three properties speak about the gradient at one event at a time. The fourth is about a sheet as a whole. We slice space-time in order to give data on one sheet and compute the rest, so a sheet must not miss anything that happens.
+
+\textbf{4. Every sheet meets every history once.} A particle or light ray, followed without end in both directions, crosses each sheet exactly once. A sheet with this property is a \emph{Cauchy surface}, like the flat spaces $t=\mathrm{const}$ of \chapref{models}. Data on it know about everything that ever happens.
+
+The fourth property does not follow from the others. Take flat space-time again, and bend the sheets into bowls:
+\begin{equation}\label{eq:bowls}
+t=T+1-\sqrt{1+r^2},\qquad g^{\alpha\beta}\,\partial_\alpha t\,\partial_\beta t=-\frac1{1+r^2}<0
+\end{equation}
+This $t$ is smooth, it is defined everywhere, and its sheets are spacelike everywhere. Still, a light ray can outrun them:
+
+\scene{bowls}{The bowls \eqref{bowls}, cut in half. The black line is an observer at rest, who crosses every sheet. The yellow line is the light ray $X=T$, which starts on the sheet $t=0$. Follow it with the slider or press Play, and watch the second reading, the value of $t$ on the ray. It grows, but it never reaches $1$, so the ray never meets the sheet $t=1$, which has a dark rim.}
+
+Data given on the sheet $t=1$ know nothing of this ray. If every sheet is a Cauchy surface, this cannot happen. A space-time that has a Cauchy surface is called \emph{globally hyperbolic}, and a theorem of Geroch says that it can then be sliced into Cauchy surfaces from beginning to end. This is the setting the ADM formalism usually assumes. When space has an edge, as in \chapref{boundaries}, conditions at the edge have to be added.
 
 \section{There are many time functions}
 
@@ -110,7 +119,7 @@ t'=f(t),\qquad f'(t)>0
 \end{equation}
 The sheets are the same, and only their numbers have changed, as when one counts the years from another date or in another unit.
 
-\textbf{Other sheets.} In flat space-time $T$ is a time function, and so is $T-aX$ for every $|a|<1$. The sheets of the second are the moments of an observer who moves with speed $a$: this is the relativity of simultaneity. The bowls are a third choice. New ones can be mixed from old ones, with weights that may be any positive numbers:
+\textbf{Other sheets.} In flat space-time $T$ is a time function, and so is $T-aX$ for every $|a|<1$, as \figref{timefunction} showed. The sheets of the second are the moments of an observer who moves with speed $a$: this is the relativity of simultaneity. The bowls are a third choice. New ones can be mixed from old ones, with weights that may be any positive numbers:
 \begin{equation}\label{eq:mix}
 t'=c_1\,t_1+c_2\,t_2,\qquad c_1,c_2>0
 \end{equation}
@@ -123,11 +132,9 @@ so the gradient of $t'$ is timelike.
 
 General relativity prefers none of them. Sometimes a \emph{solution} does: in a homogeneous universe the sheets of equal density stand out, and they define cosmic time. In general we choose $t$ to suit the problem, and no physical result may depend on it.
 
-This is where \chapref{lapse-shift} takes over. There the sheets are held fixed, and we ask what is left to choose. The answer needs both kinds of freedom above, and one more that the time function does not touch: it says \emph{when} an event happens, but not \emph{where} on the sheet. The lapse $\cn{N}$ will be read off from $t$. The shift $\cs{N^a}$ cannot be, because it belongs to the labels on the sheets.
-
 \section{What has to be found}
 
-A stack of sheets is not yet a description of space-time. We need to know three things, and each has a chapter of its own:
+A time function says \emph{when} an event happens, but not \emph{where} on the sheet. So a stack of sheets is not yet a description of space-time. We need to know three things, and each has a chapter of its own:
 
 \begin{enumerate}
 \item how points on different sheets are matched to each other (\chapref{foliations}),
@@ -135,8 +142,10 @@ A stack of sheets is not yet a description of space-time. We need to know three 
 \item how each sheet is bent inside space-time (\chapref{curvature} and \chapref{example}).
 \end{enumerate}
 
+The second item is where the freedom of the last section returns. \chapref{lapse-shift} holds the sheets fixed and asks what is left to choose: the numbers on the sheets, and the matching, which the time function does not touch. The lapse $\cn{N}$ will be read off from $t$. The shift $\cs{N^a}$ cannot be, because it belongs to the matching, that is, to the labels that \chapref{foliations} puts on the sheets. \chapref{metric} then lets the sheets themselves change.
+
 With these in hand Einstein's equations fall into two groups (\chapref{constraints}) and can be solved forward in time (\chapref{evolution}). \chapref{boundaries} looks at the action, and at what happens where space has an edge.
 
 \begin{summary}{The idea to keep}
-Space-time comes without a ``now''. When we slice it we add one, by choosing a time function, and there are infinitely many to choose from. What is not our choice is what makes it a time: its sheets must be spacelike, so that their points are independent of each other and can carry initial data, and it must grow for everybody. Everything that follows has two layers, the geometry, which is given, and the slicing, which is ours. Learning the ADM formalism is mostly learning to tell the two apart.
+Space-time comes without a ``now''. When we slice it we add one, by choosing a time function, and there are infinitely many to choose from. What is not our choice is what makes it a time: its sheets must be spacelike, so that their points are independent of each other, and it must grow for everybody. If the sheets are to carry initial data, every history must also cross each of them once. Everything that follows has two layers, the geometry, which is given, and the slicing, which is ours. Learning the ADM formalism is mostly learning to tell the two apart.
 \end{summary}

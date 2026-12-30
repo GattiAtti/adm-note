@@ -3,12 +3,12 @@
 
 \section{Pythagoras with a minus sign}
 
-Take two nearby events, one with coordinates $(t,y^a)$ and one with $(t+dt,y^a+dy^a)$. By the chain rule and \eqref{split} the displacement between them is
+A metric gives the squared distance between two nearby events. We want it in the coordinates of a foliation, so take one event with the coordinates $(t,y^a)$ and one with $(t+dt,y^a+dy^a)$. By the chain rule the displacement between them is a step along the time direction and a step inside the sheet. With \eqref{split} the first of these becomes a step along the normal and a second step inside the sheet:
 \begin{equation}\label{eq:dx}\blau{21.17}
 \begin{aligned}\cx{dx^\alpha}&=(\cn{N\,N^\alpha}+\cs{E_a^\alpha N^a})\,dt+\ce{E_a^\alpha dy^a}\\&=\cn{N\,N^\alpha dt}+\cs{E_a^\alpha(dy^a+N^adt)}\end{aligned}
 \end{equation}
 
-\scene{line}{The displacement $\cx{dx^\alpha}$ as the long side of a triangle. The readings below it are for $dt=0.1$ and $dy^a=(0.075,-0.03)$, multiplied by 100. The first is the sum of the other two.}
+\scene{line}{The displacement $\cx{dx^\alpha}$ as the long side of a triangle. The \purple{purple} side follows the normal to the upper sheet, and the \green{green} side lies in that sheet. The slider sets the shift. The readings below it are for $dt=0.1$ and $dy^a=(0.075,-0.03)$, multiplied by 100. The first is the sum of the other two.}
 
 In the second line the two steps inside the sheet are joined into one. This leaves a triangle with a right angle at the tip of the purple arrow, because the normal is orthogonal to the sheet. Its squared sides give the line element:
 \begin{equation}\label{eq:ds2}\blau{21.18}\key
@@ -18,6 +18,7 @@ The minus sign is there because the purple side is timelike. The metric $h_{ab}$
 \begin{equation}\label{eq:h}\blau{21.19}
 h_{ab}=g_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}
 \end{equation}
+The whole metric is now written with the lapse, the shift and $h_{ab}$. The shift enters only in the green side, where it is added to the change of the labels: what counts inside the sheet is the distance from the point where the normal arrives, not from the point that carries the old label.
 
 \begin{derivation}{Multiplying out}
 Write $\cs{\theta^a=dy^a+N^adt}$. Then
@@ -39,7 +40,7 @@ Sorting \eqref{ds2} by differentials gives the components in the coordinates $(t
 g_{tt}=-N^2+h_{ab}N^aN^b,\qquad g_{at}=h_{ab}N^b\equiv N_a,\qquad g_{ab}=h_{ab}
 \end{equation}
 
-\scene{comp}{A metric component is the scalar product of two basis vectors. The basis is $\ct{\partial_t}$, $\ce{E_1}$, $\ce{E_2}$, and the grey tile is spanned by the last two.}
+\scene{comp}{A metric component is the scalar product of two basis vectors. The basis is $\ct{\partial_t}$, $\ce{E_1}$, $\ce{E_2}$, and the grey tile is spanned by the last two. The slider sets the shift. At the last setting the orange arrow lies outside the light cone, and $g_{tt}$ is positive.}
 
 Each formula is a statement about the arrows:
 \begin{itemize}
@@ -48,11 +49,23 @@ Each formula is a statement about the arrows:
 \item $g_{ab}$ is grey times grey, the induced metric.
 \end{itemize}
 
-In $3+1$ dimensions the count is $10=6+1+3$: ten components of $g_{\alpha\beta}$ against six of $h_{ab}$, one lapse and three components of the shift. Nothing is lost.
+In $3+1$ dimensions the count is $10=6+1+3$: ten components of $g_{\alpha\beta}$ against six of $h_{ab}$, one lapse and three components of the shift. Nothing is lost and nothing is added. Lapse, shift and $h_{ab}$ are the ten components, arranged in another way.
 
 \section{The inverse metric and the normal}
 
-Solve \eqref{split} for the normal. Its components are $N^t=1/N$ and $-N^a/N$ along $y^a$. The inverse metric splits into a part along the normal and a part inside the sheet:
+The formula \eqref{lapse} for the lapse contains the inverse metric, and the chapters to come use the normal with its index down. We need both in the coordinates $(t,y^a)$. They are easiest to find from a picture of what a component is.
+
+Draw the coordinates as surfaces: the sheets of constant $t$, and walls of constant $y^1$ and of constant $y^2$. A covector such as $\partial_\alpha t$ is best seen as a stack of surfaces that counts how many of them an arrow crosses. The components of a vector are such counts, one for the sheets and one for each kind of wall.
+
+\scene{inverse}{The coordinates drawn as surfaces: sheets of constant $t$ and upright walls of constant $y^1$ and $y^2$. The walls consist of curves of fixed label, and the \orange{orange} one is the curve in which they cross. The slider sets the shift. With a shift, the \purple{purple} arrow crosses the walls.}
+
+The tangent vectors are the simplest case. Each of them stays in its sheet, runs along the walls of the other label, and crosses the walls of its own label at unit rate:
+\begin{equation}\label{eq:Ecomp}\blau{21.24}
+\ce{E_a^t}=0,\qquad\ce{E_a^b}=\delta_a^b
+\end{equation}
+The normal is not a coordinate direction, so solve \eqref{split} for it. Its components are $N^t=1/N$ and $-N^a/N$ along $y^a$. It crosses the sheets, and with a shift it crosses the walls as well.
+
+Now the inverse metric. The normal and the tangent vectors together span all directions, and their scalar products are $-1$ for the normal with itself, zero for the normal with a tangent vector, and $h_{ab}$ for two tangent vectors. The inverse metric therefore splits into a part along the normal and a part inside the sheet:
 \begin{equation}\label{eq:invsplit}
 g^{\alpha\beta}=-\cn{N^\alpha N^\beta}+h^{ab}\ce{E_a^\alpha E_b^\beta}
 \end{equation}
@@ -60,19 +73,20 @@ Inserting the components gives
 \begin{equation}\label{eq:inv}\blau{21.21}
 g^{tt}=-N^{-2},\qquad g^{at}=N^{-2}N^a,\qquad g^{ab}=h^{ab}-N^{-2}N^aN^b
 \end{equation}
-The first entry is known already. Since $g^{tt}=g^{\alpha\beta}\,\partial_\alpha t\,\partial_\beta t$, it is the formula \eqref{lapse} for the lapse. Now compare the others with \eqref{comp}. The lower components $g_{ab}$ are plain $h_{ab}$, but the upper ones are not plain $h^{ab}$. The figure shows why.
 
-\scene{inverse}{The coordinates drawn as surfaces: sheets of constant $t$ and upright walls of constant $y^1$ and $y^2$. With a shift, the \purple{purple} arrow crosses the walls.}
+\begin{derivation}{Checking one entry of the inverse}
+\[g^{tt}g_{tt}+g^{ta}g_{at}=-N^{-2}(-N^2+N_aN^a)+N^{-2}N^aN_a=1\]
+\end{derivation}
 
-A covector such as $\partial_\alpha t$ is best seen as a stack of surfaces that counts how many of them an arrow crosses. For the normal this gives
+The first entry is known already. Since $g^{tt}=g^{\alpha\beta}\,\partial_\alpha t\,\partial_\beta t$, it is the formula \eqref{lapse} for the lapse.
+
+Now compare the others with \eqref{comp}. The lower components $g_{ab}$ are plain $h_{ab}$, but the upper ones are not plain $h^{ab}$. The figure shows why. The lower components are products of the arrows $\ce{E_1}$ and $\ce{E_2}$, which lie in the sheet and do not know about the shift. The upper components measure the stacks of walls. The walls consist of curves of fixed label, so with a shift they are not orthogonal to the sheet, and the normal crosses them. The term that is taken off $h^{ab}$ is the product of two components of the normal.
+
+The normal with its index down is a covector, and its stack of surfaces is the stack of sheets. An arrow inside a sheet is orthogonal to the normal, so it must cross none of the surfaces. This leaves a multiple of the gradient of $t$:
 \begin{equation}\label{eq:normal}\blau{21.22, 21.23}\key
 \cn{N_\alpha=-N\,\partial_\alpha t}\qquad\Leftrightarrow\qquad\cn{N_t=-N},\quad\cn{N_a=0}
 \end{equation}
-and for the tangent vectors
-\begin{equation}\label{eq:Ecomp}\blau{21.24}
-\ce{E_a^t}=0,\qquad\ce{E_a^b}=\delta_a^b
-\end{equation}
-In \eqref{normal} the symbol $\cn{N_a=0}$ belongs to the normal and says that it is orthogonal to the sheet. It is not the shift with its index lowered.
+The factor follows from the unit length of the normal and from its direction to the future. In \eqref{normal} the symbol $\cn{N_a=0}$ belongs to the normal and says that it is orthogonal to the sheet. It is not the shift with its index lowered.
 
 \begin{derivation}{The factor in front of the gradient}
 Put $\cn{N_\alpha}=c\,\partial_\alpha t$ and normalise:
@@ -81,13 +95,11 @@ The normal has to point to the future, $N^t>0$:
 \[N^t=g^{t\alpha}\cn{N_\alpha}=c\,g^{tt}=-\frac c{N^2}>0\quad\Rightarrow\quad c=-N\]
 \end{derivation}
 
-\begin{derivation}{Checking one entry of the inverse}
-\[g^{tt}g_{tt}+g^{ta}g_{at}=-N^{-2}(-N^2+N_aN^a)+N^{-2}N^aN_a=1\]
-\end{derivation}
-
 \section{The volume element}
 
-\scene{volume}{A coordinate cell $dt\,dy^1dy^2$. The \orange{orange} box is slanted by the shift. The \purple{purple} box has the same floor and upright sides.}
+An integral over space-time, such as an action, needs the volume of a coordinate cell. The cell is a box, and the purple side of the triangle is its height:
+
+\scene{volume}{A coordinate cell $dt\,dy^1dy^2$. The \orange{orange} box is slanted by the shift. The \purple{purple} box has the same floor and upright sides. Raise the shift with the slider: the orange box leans further, and the reading of its volume does not change.}
 
 Volume is floor times height. The floor has area $\sqrt h\,dy^1dy^2$, and the height along the normal is $\cn{N\,dt}$:
 \begin{equation}\label{eq:vol}\blau{21.25}\key
@@ -102,15 +114,21 @@ Here $\sqrt g$ stands for $\sqrt{|\det g_{\alpha\beta}|}$. In the matrix of comp
 
 \section{When the sheets change too}
 
-The changes of \chapref{lapse-shift} kept the sheets, because the new time was a function of the old time only. General relativity allows more. Let the new time depend on the place as well:
+The changes of \chapref{lapse-shift} kept the sheets, because the new time was a function of the old time only. General relativity allows more. The Lorentz boost, which was not allowed there, is the simplest case: its new sheets are tilted planes, and their normal is the old one, boosted. We now show that every change of the sheets is of this kind at each single event.
+
+Let the new time depend on the place as well:
 \begin{equation}\label{eq:newtime}
 t'=\tau(t,y),\qquad y'^a=y^a
 \end{equation}
 A change of the labels can be made afterwards, with the rules we know. Now points of one old sheet get different values of $t'$. The surfaces of constant $t'$ cut through the old sheets: this is another foliation of the same space-time. The split \eqref{ds2} still holds, but with a new normal, a new lapse, a new shift and a new $h_{ab}$.
 
-How different the new sheets are is measured by two numbers at each event. One is the rate $D$ at which $t'$ grows for an old normal observer, and the other compares it with the change of $t'$ inside the old sheet:
+How different the new sheets are is measured by two numbers at each event. One is the rate $D$ at which $t'$ grows for an old normal observer. The other, $v$, compares the change of $t'$ inside the old sheet with this rate. It is the slope of the new sheet against the old one:
 \begin{equation}\label{eq:tilt}
 D=\cn{N^\alpha}\partial_\alpha\tau=\frac{\partial_t\tau-N^a\partial_a\tau}N,\qquad v=\frac1D\sqrt{h^{ab}\partial_a\tau\,\partial_b\tau}
+\end{equation}
+With these two numbers the new normal and the new lapse take a form that is an old acquaintance:
+\begin{equation}\label{eq:boost}\key
+\cn{N'^\alpha}=\frac{\cn{N^\alpha}+w^a\ce{E_a^\alpha}}{\sqrt{1-v^2}},\qquad w^a=-\frac{h^{ab}\partial_b\tau}D,\qquad\cn{N'}=\frac1{D\sqrt{1-v^2}}
 \end{equation}
 
 \begin{derivation}{The new normal is the old one, boosted}
@@ -119,17 +137,15 @@ The new normal is proportional to $\partial_\alpha\tau$. Split this gradient wit
 By \eqref{lapse} the last expression is $-1/N'^2$, and by \eqref{normal} the new normal is $-N'g^{\alpha\beta}\partial_\beta\tau$.
 \end{derivation}
 
-The result is an old acquaintance:
-\begin{equation}\label{eq:boost}\key
-\cn{N'^\alpha}=\frac{\cn{N^\alpha}+w^a\ce{E_a^\alpha}}{\sqrt{1-v^2}},\qquad w^a=-\frac{h^{ab}\partial_b\tau}D,\qquad\cn{N'}=\frac1{D\sqrt{1-v^2}}
-\end{equation}
-At each event the new normal observer moves past the old one with the velocity $w^a$ of size $v$. \emph{However complicated the change of coordinates is, at a single event it is a Lorentz boost.} It is a different boost at every event, and it is allowed as long as $v<1$. The other two quantities follow from the inverse metric and from the new tangent vectors $\ce{E'_a}=\ce{E_a}-(\partial_a\tau/\partial_t\tau)\,\ct{\partial_t}$:
+At each event the new normal observer moves past the old one with the velocity $w^a$ of size $v$. \emph{However complicated the change of coordinates is, at a single event it is a Lorentz boost.} It is a different boost at every event, and it is allowed as long as $v<1$.
+
+The other two quantities follow from the inverse metric and from the new tangent vectors $\ce{E'_a}=\ce{E_a}-(\partial_a\tau/\partial_t\tau)\,\ct{\partial_t}$:
 \begin{equation}\label{eq:newrest}
 \cs{N'^a}=N'^2\left(\frac{D\,N^a}N+h^{ab}\partial_b\tau\right),\qquad h'_{ab}=h_{ab}-\frac{N_a\partial_b\tau+N_b\partial_a\tau}{\partial_t\tau}+g_{tt}\,\frac{\partial_a\tau\,\partial_b\tau}{(\partial_t\tau)^2}
 \end{equation}
 Lapse, shift and $h_{ab}$ are mixed with each other. This never happens when the sheets are kept, where $h_{ab}$ only changes its labels.
 
-\scene{anychange}{Flat space-time with the new time $t'=T-A\,e^{-(X^2+Y^2)/1.3}$. The flat grey tile is a piece of the old sheet through the marked event, with the old normal in black. The curved surfaces are new sheets, with the new normal in \purple{purple}. Raise $A$: where the new sheets turn grey they are steeper than a light cone, and there is no lapse any more.}
+\scene{anychange}{Flat space-time with the new time $t'=T-A\,e^{-(X^2+Y^2)/1.3}$. The flat grey tile is a piece of the old sheet through the marked event, with the old normal in black. The curved surfaces are new sheets, with the new normal in \purple{purple}. The second slider moves the event, and the first reading is the size $v$ of the boost there. Raise $A$ with the first slider: where the new sheets turn grey they are steeper than a light cone, and there is no lapse any more.}
 
 \begin{example}{Four changes}
 \textbf{A boost.} Take $t'=(T-uX)/\sqrt{1-u^2}$ in flat space-time. Here $v=|u|$ everywhere. The new sheets are tilted planes, and two events that were simultaneous are so no longer. If $X$ is boosted along with $T$, the metric looks the same as before, $\cn{N'}=1$, $\cs{N'^a}=0$ and $h'_{ab}=\delta_{ab}$. The sheets are different all the same.
@@ -147,9 +163,9 @@ and the new sheets are flat space. The same space-time has a curved space with n
 
 The last two are not forbidden in general relativity. Null coordinates are very useful, and Einstein's equations hold in them as in any others. They are only not of ADM form, because their first coordinate is not a time function in the sense of \eqref{timelike}. What the split needs is $D>0$ and $v<1$ everywhere, so that $t'$ grows for every observer.
 
-\subsection{Must $\ct{\partial_t}$ be timelike?}
+\section{Must $\ct{\partial_t}$ be timelike?}
 
-No. Two arrows go with a time coordinate, and only one of them has to be timelike:
+The condition $v<1$ is asked of the normal of the sheets. One may think that the same is asked of the time direction $\ct{\partial_t}$. It is not. Two arrows go with a time coordinate, and only one of them has to be timelike:
 \begin{equation}\label{eq:twosigns}
 \begin{aligned}\cn{N^\alpha}\ \text{timelike}&\quad\Leftrightarrow\quad g^{tt}=-N^{-2}<0\\\ct{\partial_t}\ \text{timelike}&\quad\Leftrightarrow\quad g_{tt}=-N^2+N_aN^a<0\end{aligned}
 \end{equation}
@@ -168,7 +184,7 @@ The first three have good sheets and are in ADM form. The last has a timelike $\
 If $\ct{\partial_t}$ is timelike, an observer can stay at a fixed label $y^a$, and the labels may be thought of as people who carry them. If it is null or spacelike, nobody can. The labels then move over the sheets faster than light, which hurts no one, since a label is not a thing. Inside the black hole it cannot be avoided if the label is to be the size $R$ of the spheres: every observer there has to move to smaller $R$. With other labels, such as those carried along the normals, $\ct{\partial_t}$ is timelike there as well.
 
 \begin{summary}{The idea to keep}
-The space-time metric is a stack of spaces together with the instructions for stacking them. The six $h_{ab}$ say what each sheet is like inside. The four numbers $\cn{N}$ and $\cs{N^a}$ say how far away the next sheet lies and how it is shifted. The formulas for the components, the inverse and the volume are all the same right-angled triangle, read in different ways. When a formula of this chapter looks arbitrary, draw the triangle.
+The space-time metric is a stack of spaces together with the instructions for stacking them. The six $h_{ab}$ say what each sheet is like inside. The four numbers $\cn{N}$ and $\cs{N^a}$ say how far away the next sheet lies and how the labels on it are shifted. The formulas for the components, the inverse and the volume are all the same right-angled triangle, read in different ways. When a formula of this chapter looks arbitrary, draw the triangle.
 
 Another stack of the same space-time is just as good. At each event its normal differs from the old one by a boost, and lapse, shift and $h_{ab}$ are redistributed among each other. ``Space'' is not a part of space-time. It is a way of cutting it.
 \end{summary}

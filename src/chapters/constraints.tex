@@ -3,86 +3,111 @@
 
 \section{What are the initial data?}
 
-In mechanics the initial data are a position and a velocity. Here the position is the metric $h_{ab}$ of one sheet. By \eqref{K} its rate of change along the normals is the extrinsic curvature $K_{ab}$. So the initial data are a pair $(h_{ab},K_{ab})$. The lapse and the shift are not part of the data, because they only say how the next sheet is reached.
+\chapref{models} set the pattern. A ball has a position and a momentum, both can be chosen freely, and Hamilton's equations do the rest. The Maxwell field has them too, the potential and the electric field. But the Gauss law forbids some of these data, and one part of the potential has no equation of motion and must be chosen by us. In gravity we look for the same three things: the data, the conditions on them, and the functions that no equation determines.
+
+The data come first. The position is the metric $h_{ab}$ of one sheet. By \eqref{K} its rate of change along the normals is the extrinsic curvature $K_{ab}$, which is therefore the velocity. So the initial data are a pair $(h_{ab},K_{ab})$. The lapse and the shift are not part of the data, because they only say how the next sheet is reached.
 
 \section{Four equations without a second time derivative}
 
-The Gauss-Codazzi equations relate the curvature of space-time to the curvature $\bar R$ of a sheet and to $K_{ab}$. For two kinds of components of the Einstein tensor they give a complete answer:
+Einstein's equations contain second derivatives of the metric, and $K_{ab}$ is already a first derivative in time. An equation that moves the data forward must therefore contain the time derivative of $K_{ab}$. Not all ten equations do.
+
+Sort the components of the Einstein tensor by the directions of their two indices: both along the normal, one along the normal and one along the sheet, or both along the sheet. The Gauss-Codazzi equations are identities of geometry that relate the curvature of space-time to the curvature $\bar R$ of a sheet and to $K_{ab}$. For the first two kinds of components they give a complete answer:
 \begin{equation}\label{eq:GNN}\blau{21.1}
 \begin{aligned}G_{\alpha\beta}\cn{N^\alpha N^\beta}&=\tfrac12\left(\bar R+K^2-K_{ab}K^{ab}\right)\\G_{\alpha\beta}\ce{E_a^\alpha}\cn{N^\beta}&=\bar\nabla_bK^b{}_a-\bar\nabla_aK\end{aligned}
 \end{equation}
-The right-hand sides contain only $h_{ab}$, $K_{ab}$ and their derivatives \emph{along} the sheet. No derivative of $K_{ab}$ in the time direction appears. So these components of Einstein's equations do not move anything forward. They restrict the data on a single sheet, as the Gauss law \eqref{gauss} does for the electric field:
+The right-hand sides contain only $h_{ab}$, $K_{ab}$ and their derivatives \emph{along} the sheet. No derivative of $K_{ab}$ in the time direction appears. So these components of Einstein's equations do not move anything forward. They restrict the data on a single sheet:
 \begin{equation}\label{eq:constraints}\blau{21.2}\key
 \begin{aligned}\bar R+K^2-K_{ab}K^{ab}&=16\pi G_N\,T_{\alpha\beta}\cn{N^\alpha N^\beta}\\\bar\nabla_bK^b{}_a-\bar\nabla_aK&=8\pi G_N\,T_{\alpha\beta}\ce{E_a^\alpha}\cn{N^\beta}\end{aligned}
 \end{equation}
-The first is the \emph{Hamiltonian constraint}, and the second is the \emph{momentum constraint}. In $3+1$ dimensions these are $1+3=4$ equations.
+The first is the \emph{Hamiltonian constraint}, and the second is the \emph{momentum constraint}. In $3+1$ dimensions these are $1+3=4$ equations at each point.
 
-The curvature $\bar R$ is built from $h_{ab}$ alone, with the Christoffel symbols $\bar\Gamma^c_{ab}$ of the sheet:
+The Gauss law \eqref{gauss} does the same for the electric field, and the momentum constraint even looks like it: its left-hand side is a divergence inside the sheet, of a field built from the velocity $K_{ab}$. The Hamiltonian constraint is quadratic in the velocity, as the constraint of the relativistic particle in \chapref{dirac} is in the momenta.
+
+One term needs a second look. The curvature $\bar R$ is built from $h_{ab}$ alone, with the Christoffel symbols $\bar\Gamma^c_{ab}$ of the sheet:
 \begin{equation}\label{eq:Rbar}
 \begin{aligned}\bar R&=h^{ab}\left(\partial_c\bar\Gamma^c_{ab}-\partial_b\bar\Gamma^c_{ac}+\bar\Gamma^c_{cd}\bar\Gamma^d_{ab}-\bar\Gamma^c_{bd}\bar\Gamma^d_{ac}\right)\\\bar\Gamma^c_{ab}&=\tfrac12h^{cd}\left(\partial_ah_{bd}+\partial_bh_{ad}-\partial_dh_{ab}\right)\end{aligned}
 \end{equation}
-It contains second derivatives of $h_{ab}$ along the sheet, each only to the first power, and products of two first derivatives. No time derivative, no lapse and no shift occur in it.
+It contains second derivatives of $h_{ab}$ along the sheet, each only to the first power, and products of two first derivatives. No time derivative, no lapse and no shift occur in it. The constraints are equations for the data and for nothing else.
 
 \begin{derivation}{The curvature written out in the metric}
-Two traces of the first derivatives occur, $v_a=h^{cd}\partial_ah_{cd}=\partial_a\ln h$ with $h=\det h_{ab}$, and $w_a=h^{bc}\partial_bh_{ca}$. Insert the Christoffel symbols and use $\partial_ch^{ab}=-h^{ad}h^{be}\partial_ch_{de}$ for the derivatives of the inverse metric:
+Insert the Christoffel symbols into \eqref{Rbar} and use $\partial_ch^{ab}=-h^{ad}h^{be}\partial_ch_{de}$ for the derivatives of the inverse metric. Two traces of the first derivatives occur, $v_a=h^{cd}\partial_ah_{cd}=\partial_a\ln h$ with $h=\det h_{ab}$, and $w_a=h^{bc}\partial_bh_{ca}$:
 \[\begin{aligned}\bar R={}&\left(h^{ac}h^{bd}-h^{ab}h^{cd}\right)\partial_a\partial_bh_{cd}\\&+h^{ad}h^{be}h^{cf}\left(\tfrac34\,\partial_ah_{bc}\,\partial_dh_{ef}-\tfrac12\,\partial_ah_{bc}\,\partial_eh_{df}\right)\\&-h^{ab}\left(\tfrac14\,v_av_b-v_aw_b+w_aw_b\right)\end{aligned}\]
 At any one point we can choose labels in which all first derivatives of $h_{ab}$ vanish. Then only the first line is left. The other two make the result the same in all labels.
 \end{derivation}
 
 \section{The Hamiltonian constraint as a surface}
 
-In empty space the first constraint reads
+What such a condition allows can be drawn. In empty space the first constraint reads
 \begin{equation}\label{eq:vac}
 \bar R=K_{ab}K^{ab}-K^2
 \end{equation}
-Space may be curved, and it may be bent, but the two have to match. In two space dimensions we can draw all possibilities. At one point choose $h_{ab}=\delta_{ab}$. A symmetric $K_{ab}$ has three components, and
+Space may be curved, and it may be bent, but the two have to match. In two space dimensions we can draw all possibilities. At one point choose labels with $h_{ab}=\delta_{ab}$. A symmetric $K_{ab}$ has three components, and
 \begin{equation}\label{eq:cone}
 K_{ab}K^{ab}-K^2=\tfrac12(K_{11}-K_{22})^2+2K_{12}^2-\tfrac12K^2
 \end{equation}
 
-\scene{constraint}{Every point of this space is one possible $K_{ab}$. The vertical axis is the trace $K$. For a given curvature $\bar R$, the vacuum constraint allows only the points of the purple surface. Move the \orange{marked point} with the last two sliders.}
+\scene{constraint}{Every point of this space is one possible $K_{ab}$, and the vertical axis is the trace $K$. The first slider sets the curvature $\bar R$. The vacuum constraint then allows only the points of the purple surface; the yellow cone is the surface for $\bar R=0$. Move the \orange{marked point} over the surface with the last two sliders, and read off its $K_{ab}$.}
 
-The trace enters with a minus sign, so the allowed values form a hyperboloid, like the mass shell of a particle. For $\bar R=0$ it is a cone. For negative $\bar R$ it falls into two sheets, and $K$ cannot vanish: such a space has to expand or contract.
+The trace enters with a minus sign, so the allowed values form a hyperboloid, like the mass shell of a particle. For $\bar R=0$ it is a cone. For negative $\bar R$ it falls into two parts, and $K$ cannot vanish: such a space has to expand or contract.
 
 That minus sign belongs to every space, not just to this example. It is the reason why the DeWitt metric, which appears in \chapref{boundaries}, is not positive definite.
 
 \begin{example}{Two checks in flat space-time}
-Flat space-time solves the vacuum equations, so every sheet in it must satisfy \eqref{vac}.
+Flat space-time solves the vacuum equations, so every sheet in it must satisfy \eqref{vac}. We know two curved ones.
 
 The hyperboloids of \chapref{curvature} have $\bar R=-2/t^2$ and $K_{ab}=h_{ab}/t$. Then $K_{ab}K^{ab}-K^2=2/t^2-4/t^2=-2/t^2$, as required. Their expansion pays for their negative curvature.
 
 The hill of \chapref{example} has $K_{ab}=N\,\partial_a\partial_bf$, and the constraint gives its curvature without any further work:
 \[\bar R=-2N^4\det(\partial_a\partial_bf)\]
-On top of the hill the determinant is positive, so $\bar R$ is negative. In Euclidean space the top of a hill has positive curvature. The sign is reversed because the normal is timelike.
+On top of the hill the determinant is positive, so $\bar R$ is negative. In Euclidean space the top of a hill has positive curvature. The sign is reversed because the normal is timelike. This is the fit between $h_{ab}$ and $K_{ab}$ that no choice of slicing can fake.
 \end{example}
 
 \section{Six equations that move space forward}
 
-The remaining components do contain the time derivative of $K_{ab}$. Together with \eqref{hdot} they form a first-order system. In empty space it reads
+The six remaining components, with both indices along the sheet, do contain the time derivative of $K_{ab}$. Together with \eqref{hdot} they form a first-order system for the pair $(h_{ab},K_{ab})$, as Hamilton's equations \eqref{hamilton} do for the ball. In empty space it reads
 \begin{equation}\label{eq:evol}\key
 \begin{aligned}\partial_th_{ab}&=2NK_{ab}+\cs{L_Nh_{ab}}\\\partial_tK_{ab}&=\bar\nabla_a\bar\nabla_bN-N\left(\bar R_{ab}+K\,K_{ab}-2K_{ac}K^c{}_b\right)+\cs{L_NK_{ab}}\end{aligned}
 \end{equation}
-The first line is \eqref{hdot} again, and it holds for every metric. The second line holds for every metric only with one more term on the right, $+N\,R_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}$. Until this term is known, the line is a statement about geometry and moves nothing. Einstein's equations supply it. In $3+1$ dimensions, with matter and a cosmological constant $\Lambda$,
+The first line is \eqref{hdot} again, and it holds for every metric. The second line gives the change of the velocity. It holds for every metric only with one more term on the right, $+N\,R_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}$. Until this term is known, the line is a statement about geometry and moves nothing. Einstein's equations supply it. In $3+1$ dimensions, with matter and a cosmological constant $\Lambda$,
 \begin{equation}\label{eq:riccimatter}
 \begin{aligned}R_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}&=8\pi G_N\left(S_{ab}-\tfrac12h_{ab}\left(S-\rho\right)\right)+\Lambda\,h_{ab}\\\rho&=T_{\alpha\beta}\cn{N^\alpha N^\beta},\qquad S_{ab}=T_{\alpha\beta}\ce{E_a^\alpha E_b^\beta},\qquad S=h^{ab}S_{ab}\end{aligned}
 \end{equation}
-In empty space without $\Lambda$ it vanishes, and \eqref{evol} is left.
+The second line names what the normal observers measure of the matter: its energy density, its stresses, and their trace. In empty space without $\Lambda$ the term vanishes, and \eqref{evol} is left.
 
-Each term has a job. The lapse sets the pace, and a lapse that varies in space bends the next sheet by itself, through $\bar\nabla_a\bar\nabla_bN$. The shift appears only in Lie derivatives, because it does no more than move the labels. The curvature $\bar R_{ab}$ is the ``force''.
+Each term of \eqref{evol} has a job. The lapse sets the pace, and a lapse that varies in space bends the next sheet by itself, through $\bar\nabla_a\bar\nabla_bN$. The shift appears only in Lie derivatives, because it does no more than move the labels. The curvature $\bar R_{ab}$ is the ``force''.
 
 \begin{example}{The hyperboloids once more}
-With $\cn{N}=1$ and no shift, let $\hat h_{ab}=\mathrm{diag}(1,\sinh^2\chi)$, so that $h_{ab}=t^2\hat h_{ab}$, $K_{ab}=t\,\hat h_{ab}$ and $\bar R_{ab}=-\hat h_{ab}$. The right-hand side of the second equation is $-(-1+2-2)\,\hat h_{ab}=\hat h_{ab}$, and so is $\partial_tK_{ab}$.
+The second line can be tested on the hyperboloids. With $\cn{N}=1$ and no shift, let $\hat h_{ab}=\mathrm{diag}(1,\sinh^2\chi)$, so that $h_{ab}=t^2\hat h_{ab}$, $K_{ab}=t\,\hat h_{ab}$ and $\bar R_{ab}=-\hat h_{ab}$. The right-hand side of the second line is $-(-1+2-2)\,\hat h_{ab}=\hat h_{ab}$, and so is $\partial_tK_{ab}$.
 \end{example}
 
 \section{Do the constraints survive?}
 
-If the constraints hold on one sheet and \eqref{evol} is used to go forward, they hold on every later sheet. We have seen this for the Gauss law in \eqref{gaussflow}. Here it follows from the Bianchi identity $\nabla^\alpha G_{\alpha\beta}=0$. So the constraints have to be solved once, for the initial data, and afterwards they can serve as a test of the calculation. The simulations of \chapref{evolution} use them in exactly this way.
+The evolution equations produce new data on the next sheet, and these must obey the constraints again. They do: if the constraints hold on one sheet and \eqref{evol} is used to go forward, they hold on every later sheet. We have seen this for the Gauss law in \eqref{gaussflow}. Here it follows from the Bianchi identity $\nabla^\alpha G_{\alpha\beta}=0$. So the constraints have to be solved once, for the initial data, and afterwards they can serve as a test of the calculation. The simulations of \chapref{evolution} use them in exactly this way.
 
-There are also no equations for the lapse and the shift. That is not a gap. It reflects the freedom to choose coordinates, which the split has not used up, as \chapref{boundaries} shows. The next chapter shows that the choice matters in practice.
+\section{What no equation determines}
+
+All ten equations are now used, four as constraints and six for the evolution. There are no equations for the lapse and the shift. That is not a gap. It reflects the freedom to choose coordinates, which the split has not used up, as \chapref{boundaries} shows. We choose $\cn{N}$ and $\cs{N^a}$ at every time and at every point, as we chose the part of the potential that has no momentum. The choice changes the sheets and the labels, and not the space-time. The next chapter shows that it matters in practice.
+
+\section{The ball, the field and space}
+
+\chapref{slices} promised every entry for the ball and for the Maxwell field a partner in gravity. Five rows of its table can now be filled in, with the equations:
+
+\begin{tabular}
+ & The ball & The Maxwell field & Space \\
+position & where the ball is & the potential & $h_{ab}$ \\
+velocity or momentum & its momentum & the electric field & $K_{ab}$ \\
+moved forward by & Hamilton's equations \eqref{hamilton} & the equations \eqref{maxevol} & the equations \eqref{evol} \\
+conditions on the data & none & the Gauss law \eqref{gauss} & the four constraints \eqref{constraints} \\
+chosen by us & nothing & the part of the potential without a momentum & $\cn{N}$ and $\cs{N^a}$ \\
+\end{tabular}
+
+In the second row the ball and the field have a momentum, and space has a velocity. \chapref{boundaries} builds the momentum $\pi^{ab}$ from $K_{ab}$.
+
+The count of what is left can be done as in \eqref{maxcount} for light, and by the rule \eqref{count}. In $3+1$ dimensions the data are $6+6=12$ numbers at each point. Four constraints remove four of them, and four coordinate choices, one lapse and three shifts, remove four more. What remains is $4=2+2$: two degrees of freedom and their velocities. They are the two polarisations of a gravitational wave.
 
 \section{Geometry, law and input}
 
-All parts of the formalism are now on the table, and they are of three kinds. The \emph{kinematics} says how a space-time is described as a history of sheets. The \emph{dynamics} says which histories Einstein's equations allow. The \emph{input} says which of these we mean.
+All parts of the formalism are now on the table. They can also be sorted by what they are true of, and then they are of three kinds. The \emph{kinematics} says how a space-time is described as a history of sheets. The \emph{dynamics} says which histories Einstein's equations allow. The \emph{input} says which of these we mean.
 
 \begin{tabular}
  & Kinematics & Dynamics & Input \\
@@ -91,7 +116,7 @@ the ball & the velocity is $\vec v=\dot{\vec x}$ & $\vec p=m\vec v$ and $\dot{\v
 space & the line element \eqref{ds2}, the rate of change \eqref{hdot} of $h_{ab}$, the Gauss-Codazzi equations \eqref{GNN} & six equations for $\partial_tK_{ab}$, four constraints \eqref{constraints} & $h_{ab}$ and $K_{ab}$ on one sheet; $\cn{N}$ and $\cs{N^a}$ on all sheets \\
 \end{tabular}
 
-\textbf{Kinematics.} Nothing in the first column can be wrong for some space-time. Any metric, solution or not, can be cut into spacelike sheets, at least in a neighbourhood of an event, and then has a lapse, a shift, an $h_{ab}$ and a $K_{ab}$ that obey these relations. In particular $\partial_th_{ab}=2\cn{N}K_{ab}+\cs{L_Nh_{ab}}$ is the definition of $K_{ab}$ solved for the velocity. It contains no physics yet, and it is the same in every theory of gravity.
+\textbf{Kinematics.} Nothing in the first column can fail for any space-time. Any metric, solution or not, can be cut into spacelike sheets, at least in a neighbourhood of an event, and then has a lapse, a shift, an $h_{ab}$ and a $K_{ab}$ that obey these relations. In particular $\partial_th_{ab}=2\cn{N}K_{ab}+\cs{L_Nh_{ab}}$ is the definition of $K_{ab}$ solved for the velocity. It contains no physics yet, and it is the same in every theory of gravity.
 
 \textbf{Dynamics.} Physics enters at one place, where the Einstein tensor in \eqref{GNN} and the Ricci tensor in \eqref{riccimatter} are replaced by matter. Ten equations result. Six are laws of motion. The other four, the constraints, stand between the columns: they come from the dynamics, but what they act on is the input.
 
@@ -108,5 +133,5 @@ In quantum gravity ``kinematical'' often has another meaning, namely all states 
 \begin{summary}{The idea to keep}
 A ball may start anywhere with any momentum. An electric field must obey the Gauss law. Space may not start with any shape and any motion. A curved, moving space is acceptable only if it fits as a sheet into some solution of Einstein's equations, and the constraints are the conditions for that.
 
-Counting shows what is left, as in \eqref{maxcount} for light, and by the rule \eqref{count}. In $3+1$ dimensions the data are $6+6=12$ numbers at each point. Four constraints remove four of them, and four coordinate choices, one lapse and three shifts, remove four more. What remains is $4=2+2$: two degrees of freedom and their velocities. They are the two polarisations of a gravitational wave.
+Four of the ten equations are these conditions, six carry the data forward, and none is left for the lapse and the shift, which stay ours to choose. This is the pattern of the Maxwell field once more. What is forbidden and what is free come together, and when both are taken away, two polarisations remain.
 \end{summary}

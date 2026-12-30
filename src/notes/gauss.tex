@@ -1,9 +1,11 @@
 \textbf{Drawn.} Two charges at rest at $x=\mp0.92$ on the $x$ axis, in the units of Heaviside and Lorentz:
 \[\ct{E^a}(y)=\sum_i\frac{q_i}{4\pi}\,\frac{y^a-y_i^a}{|y-y_i|^3}\]
-Away from the charges $\partial_a\ct{E^a}=0$. The field lines are computed with the Runge-Kutta method of fourth order. They start at the positive charges, ten for each unit of charge in each of six half-planes, at angles that divide the flux into equal parts. The picture ends at the distance $2.6$ from the middle.
+Away from the charges $\partial_a\ct{E^a}=0$. The field lines are computed with the Runge-Kutta method of fourth order, in steps of fixed length. They start at the positive charges, ten for each unit of charge in each of six half-planes, at angles that divide the flux into equal parts. The picture ends at the distance $2.6$ from the middle.
 
-The sphere has its centre on the axis. Its colour is $4\pi R^2\,\ct{E^a}n_a$ with the outward unit normal $n_a$. This number would equal the total flux if the field were the same everywhere on the sphere. The scale ends at $\pm2$. The arrows on the sphere have the direction of $\ct{E^a}$ and a length proportional to $4\pi R^2\sqrt{\ct{E_aE^a}}$, cut off at a largest length.
+The sphere has its centre on the axis. Its colour is $4\pi R^2\,\ct{E^a}n_a$ with the outward unit normal $n_a$. This number would equal the total flux if the field were the same everywhere on the sphere. The arrows on the sphere have the direction of $\ct{E^a}$ and a length proportional to $4\pi R^2\sqrt{\ct{E_aE^a}}$.
+
+\textbf{A choice of the drawing.} The scale of the colours ends at $\pm2$, and the arrows are cut off at a largest length.
 
 \textbf{Readings.} The flux of one charge $q$ on the axis through a cap of the sphere is known exactly. If $\beta$ is the angle at the charge between the axis and the line to a point of the sphere, the cap that reaches from the pole to this point receives
 \[\Phi=\frac q2\left(\cos\beta_{pole}-\cos\beta\right)\]
-The sphere is divided into 3000 rings. Rings with a positive flux are added up under ``flows out'', and the others under ``flows in''. The difference is the third reading. The fourth is computed in another way, by asking which charges have a distance to the centre smaller than the radius.
+The sphere is divided into 3000 rings, and the flux through each ring is the difference of two caps. Rings with a positive flux are added up under ``flows out'', and the others under ``flows in''. The difference is the third reading. The fourth is computed in another way, by asking which charges have a distance to the centre smaller than the radius. That the third and the fourth agree is the law \eqref{gaussint}, and the page does not put it in.

@@ -1,7 +1,7 @@
 \title{Two models: a ball and a field}
 \lead{Before space itself evolves, two easier things do. A thrown ball shows what initial data are. The electromagnetic field shows what happens when the data are not free, and when one variable has no law of motion at all.}
 
-In mechanics you give positions and momenta at one time, and the equations of motion do the rest. It helps to see this once in full. Then we do the same for Maxwell's theory in flat space-time. There we meet a constraint, a multiplier and a gauge freedom for the first time, in a setting where everything can be drawn.
+In mechanics we give positions and momenta at one time, and the equations of motion do the rest. It helps to see this once in full, for a thrown ball. Then we ask the same of Maxwell's theory in flat space-time: what is the state of the field at one moment, and what moves it forward? The answer contains three things that the ball does not have, a constraint, a multiplier and a gauge freedom. We meet them here for the first time, in a setting where everything can be drawn, and we shall find that all three come from one variable. At the end we solve one initial value problem completely, from its data to the field at all later times.
 
 \section{How mechanics does it}
 
@@ -14,13 +14,15 @@ generates the motion through Hamilton's equations:
 \dot{\vec x}=\frac{\partial H}{\partial\vec p}=\frac{\vec p}m,\qquad\dot{\vec p}=-\frac{\partial H}{\partial\vec x}=-mg\,\vec e_z,\qquad\underbrace{\vec x(0)=\cx{\vec x_0},\quad\vec p(0)=\ct{\vec p_0}}_{\text{initial data}}
 \end{equation}
 
-\scene{mechanics}{A ball with $m=1\,\mathrm{kg}$. The \blue{blue} line is the initial position and the \orange{orange} arrow is the initial momentum. Set them with the sliders, then press Play. The dashed curve shows that the whole flight is fixed before the ball moves.}
+\scene{mechanics}{A ball with $m=1\,\mathrm{kg}$. The \blue{blue} line is the initial position and the \orange{orange} arrow is the initial momentum. The first slider sets the height of the start, and the next three set the size and the direction of the momentum. The last slider is the time, from the throw to the landing, and Play runs through it. The dashed curve is there before the ball moves: the whole flight is fixed by the data. The pale arrow on the ball is its momentum at the time shown.}
 
-The equations are of first order, so the pair at $t=0$ gives the pair a moment later, and so on. Here the steps add up to
+The equations are of first order in time. So the pair at $t=0$ gives the pair a moment later, this pair gives the next, and so on. Here the steps add up to
 \begin{equation}\label{eq:ballsol}
 \vec x(t)=\cx{\vec x_0}+\frac{\ct{\vec p_0}}m\,t-\tfrac12g\,t^2\,\vec e_z,\qquad\vec p(t)=\ct{\vec p_0}-mg\,t\,\vec e_z
 \end{equation}
 The position alone would not be enough. Balls thrown from the same place with different momenta fly along different curves. The last reading under the figure is $H$, which keeps its value during the flight.
+
+Three features of the ball will be our measure for the field. Its state is a pair of a position and a momentum. Every such pair is allowed as initial data. And each variable has its own equation of motion, so that nothing is left for us to choose. The field keeps the first feature and loses the other two.
 
 \section{Maxwell's theory at one moment}
 
@@ -28,7 +30,7 @@ Now let a field take the place of the ball. The electromagnetic field is describ
 \begin{equation}\label{eq:maxL}\blau{21.49}
 \mathcal L=-\tfrac14F_{\alpha\beta}F^{\alpha\beta}
 \end{equation}
-To ask for the state at one moment we need moments. Choose an inertial frame, with the time $t$ and the coordinates $y^a$, $a=1,2,3$. The spaces $t=\mathrm{const}$ cut space-time into sheets, and the potential falls apart into $\cs{A_0}$ and the three components $\cx{A_a}$. The field strength becomes the electric and the magnetic field:
+A state at one moment does not occur in it. To ask for one we need moments. Choose an inertial frame, with the time $t$ and the coordinates $y^a$, $a=1,2,3$. The spaces $t=\mathrm{const}$ cut space-time into sheets, and the potential falls apart into $\cs{A_0}$ and the three components $\cx{A_a}$. The field strength becomes the electric and the magnetic field:
 \begin{equation}\label{eq:EB}\blau{21.51}
 F_{0a}=\cx{\dot A_a}-\partial_a\cs{A_0}=-\ct{E_a},\qquad F_{ab}=\epsilon_{abc}\,\cy{B^c}
 \end{equation}
@@ -36,31 +38,9 @@ Solved for the fields, this is $\ct{E_a}=\partial_a\cs{A_0}-\cx{\dot A_a}$ and $
 \begin{equation}\label{eq:EBL}\blau{21.50}
 \mathcal L=\tfrac12\left(\ct{E_aE^a}-\cy{B_aB^a}\right)
 \end{equation}
-$\ct{E_a}$ contains the velocity $\cx{\dot A_a}$, and $\cy{B^a}$ contains only derivatives along the sheet.
+$\ct{E_a}$ contains the velocity $\cx{\dot A_a}$, and $\cy{B^a}$ contains only derivatives along the sheet. So the three $\cx{A_a}$ at each point of a sheet are the positions of this system, and the magnetic term is their potential energy.
 
 Here $c=1$ and the units are those of Heaviside and Lorentz, so there is no $4\pi$ in Maxwell's equations. The usual electric potential is $-\cs{A_0}$, because the index is down. The indices $a,b,\dots$ of the flat sheets are raised and lowered with $\delta_{ab}$, and $\epsilon_{abc}$ is the totally antisymmetric symbol with $\epsilon_{123}=1$.
-
-\section{The initial surface is flat space}
-
-Before we write anything on a sheet, let us look at the sheet itself. Call the sheet with the time $t$ $\Sigma_t$. Two events on it have $dt=0$, and the line element of space-time reduces to
-\begin{equation}\label{eq:flatsheet}\key
-ds^2=-dt^2+\delta_{ab}\,dy^ady^b\qquad\stackrel{dt=0}{\longrightarrow}\qquad h_{ab}\,dy^ady^b=(dy^1)^2+(dy^2)^2+(dy^3)^2
-\end{equation}
-This is the theorem of Pythagoras, $h_{ab}=\delta_{ab}$. The sheet is the flat space of Euclid, without edge and without end. It is flat in a second sense too: its normal points in the direction of $t$ everywhere, so it is not bent inside space-time. All sheets $\Sigma_t$ are copies of the same flat space.
-
-Is one of them enough to carry initial data? It must not miss anything that happens. No particle, no light ray and no other influence may pass from the past to the future without crossing it. And none may cross it twice, for then the data at one place would have a say about the data at another. A surface that every causal curve meets exactly once, if it is followed without end in both directions, is called a \emph{Cauchy surface}. \emph{Each flat space $\Sigma_t$ is a Cauchy surface of flat space-time.}
-
-\begin{derivation}{Why every causal curve crosses once}
-Along a causal curve nothing is faster than light:
-\[dt^2\ge\delta_{ab}\,dy^ady^b\]
-So $dt$ cannot vanish on the way, and towards the future $t$ grows all the time. It takes no value twice.
-
-Could the curve miss the value $t_0$? Then $t$ would stay below $t_0$ and approach some limit. Between two times the curve moves in space by at most $|t_2-t_1|$. So its position would approach a limit as well, and the curve would run into an event of space-time. There it could be continued, although we said that we follow it without end. Hence $t$ takes all values from $-\infty$ to $\infty$, and each of them once.
-\end{derivation}
-
-\scene{cauchy}{The sheet $\Sigma$ is flat space, with one direction left out. Every curve crosses it once, at a red point, however it moves and even at the speed of light. The yellow cone is made of the light rays that arrive at $P$. Only what happens in the yellow part $D$ of the sheet can influence $P$. Move $P$ upwards, and $D$ grows. The last slider bends the sheet. It is still a Cauchy surface, but its geometry $h_{ab}$ is no longer flat.}
-
-The last slider shows that the two properties are different things. To be a Cauchy surface is a matter of cause and effect, and many sheets have this property. To be flat is a property of the special sheets of an inertial frame. We take these, because on them the equations are simplest. In general relativity we shall not have this choice, since a curved space-time in general contains no sheets that are flat in both senses. There the geometry $h_{ab}$ of the sheet will belong to the initial data. Here it is known once and for all, and the data are only what we write on it: two fields $\cx{A_a}(y)$ and $\ct{\Pi^a}(y)$ on flat space.
 
 \section{One variable has no momentum}
 
@@ -71,6 +51,8 @@ The momentum of a variable is the derivative of $\mathcal L$ with respect to its
 Up to a sign, \emph{the electric field is the momentum of the potential}. At every point of space there is a pair $(\cx{A_a},\ct{\Pi^a})$ that corresponds to the pair $(\vec x,\vec p)$ of the ball.
 
 The variable $\cs{A_0}$ is different. Its velocity does not occur in $\mathcal L$, so its momentum vanishes, whatever the field does. A condition that follows in this way from the form of the Lagrangian alone is called a \emph{primary constraint}. There will be no equation for $\cs{\dot A_0}$.
+
+So each point of space has four variables and only three pairs. Everything that is new in this chapter comes from the fourth variable. It will show itself in two ways, as a condition on the data and as a function that no equation determines. First we let the three pairs move.
 
 \section{The Hamiltonian}
 
@@ -92,9 +74,11 @@ For fields, the derivatives in Hamilton's equations become variations, $\cx{\dot
 \end{equation}
 The first equation is the definition of $\ct{E_a}$ once more. The second is Maxwell's equation $\ct{\dot E^a}=\epsilon^{abc}\partial_b\cy{B_c}$. These two equations move the field forward, just as \eqref{hamilton} moves the ball. The other two Maxwell equations $\cy{\dot B^a}=-\epsilon^{abc}\partial_b\ct{E_c}$ and $\partial_a\cy{B^a}=0$ need no work, since they hold for every field that comes from a potential.
 
-\scene{emwave}{Initial data for a wave. The fields depend on $x$ only, so each arrow stands for a whole plane. The back line shows the ``position'' $\cx{A_a}$, the middle line the ``momentum'' $\ct{\Pi^a}$, and the front line the fields $\ct{E^a}=-\ct{\Pi^a}$ and $\cy{B^a}$. The first slider changes the initial momentum and leaves the initial $\cx{A_a}$ alone. Press Play for $s=1$, $s=-1$ and $s=0$: the same hump runs to the right, runs to the left, or splits in two.}
+\scene{emwave}{Initial data for a wave, and what becomes of them. The fields depend on $x$ only, so each arrow stands for a whole plane. The back line shows the ``position'' $\cx{A_a}$, the middle line the ``momentum'' $\ct{\Pi^a}$, and the front line the fields $\ct{E^a}=-\ct{\Pi^a}$ and $\cy{B^a}$. The first slider changes the initial momentum and leaves the initial $\cx{A_a}$ alone, which stays in view as the dashed curve. Press Play for $s=1$, $s=-1$ and $s=0$: the same hump runs to the right, runs to the left, or splits in two.}
 
-The ball taught us that the position alone is not enough. A picture of $\cx{A_a}$ at one moment does not say either where the wave is going. The answer is in the momentum, that is, in the electric field. The energy and the momentum under the figure keep their values, like $H$ for the ball.
+The ball taught us that the position alone is not enough. Here a picture of $\cx{A_a}$ at one moment does not say where the wave is going either. The answer is in the momentum, that is, in the electric field. The two readings under the figure, the energy of the field and the momentum that it carries along $x$, keep their values, like $H$ for the ball.
+
+So far the field is the ball once more, with a pair at every point of space. But \eqref{maxH} contains a variable that we have neither varied nor given a value. We do both in turn.
 
 \section{The Gauss law restricts the data}
 
@@ -104,18 +88,19 @@ There is one more variable to vary, $\cs{A_0}$. It has no momentum, so this give
 \end{equation}
 Compare it with \eqref{maxevol}. There is no time derivative in it. It says nothing about the next moment, but it says which electric fields are possible \emph{now}. This is the \emph{Gauss law}. It is the first example in this note of a constraint on initial data. The ball could start with any momentum, and the electromagnetic field cannot.
 
-One can also find it from the primary constraint. $\Pi^0=0$ must hold at all times, so $\dot\Pi^0=-\delta H/\delta\cs{A_0}$ must vanish too. A condition found by this second step is called a \emph{secondary constraint}. \chapref{dirac} makes a general method of it.
+The same condition follows from the primary constraint. $\Pi^0=0$ must hold at all times, so $\dot\Pi^0=-\delta H/\delta\cs{A_0}$ must vanish too. A condition found by this second step is called a \emph{secondary constraint}. \chapref{dirac} makes a general method of it.
 
-With a charge density $\rho$ the constraint reads $\partial_a\ct{E^a}=\rho$. Integrated over a region with the surface $S$ and the outward surface element $dS_a$ it becomes
+What the law demands is seen best when charges are present. With a charge density $\rho$ the constraint reads $\partial_a\ct{E^a}=\rho$. Integrated over a region with the surface $S$ and the outward surface element $dS_a$ it becomes
 \begin{equation}\label{eq:gaussint}\blau{21.62}
 \oint_S\ct{E^a}\,dS_a=\int\rho\,d^3y=Q
 \end{equation}
+The electric field that flows out of a region, added up over its surface, is the charge inside.
 
-\scene{gauss}{The field of a charge $q_1=1$ and a second charge $q_2$. The sphere $S$ is red where the field flows out and blue where it flows in. Move the sphere and change its size. As long as no charge crosses it, the field on it changes from point to point and the total flux does not. In a place without charge, all that flows in flows out again.}
+\scene{gauss}{The field of a charge $q_1=1$ and a second charge $q_2$, which the first slider sets. The sphere $S$ is red where the field flows out and blue where it flows in. Move the sphere and change its size with the other two sliders. As long as no charge crosses it, the field on it changes from point to point and the total flux does not. In a place without charge, all that flows in flows out again.}
 
-The surface knows the charge inside, although no charge sits on it. Remember this for \chapref{boundaries}: there the mass of a star will be read off at the edge of space in the same way.
+In empty space the law therefore says that the lines of the electric field do not begin and do not end. The figure shows one thing more. The surface knows the charge inside, although no charge sits on it. Remember this for \chapref{boundaries}: there the mass of a star will be read off at the edge of space in the same way.
 
-It is enough to impose the constraint once. Let the data satisfy $\partial_a\ct{E^a}=0$ and evolve them with \eqref{maxevol}. Then
+Does a law without motion have to be imposed anew at every moment? It is enough to impose it once. Let the data satisfy $\partial_a\ct{E^a}=0$ and evolve them with \eqref{maxevol}. Then
 \begin{equation}\label{eq:gaussflow}
 \partial_t\left(\partial_a\ct{E^a}\right)=\epsilon^{abc}\,\partial_a\partial_b\,\cy{B_c}=0
 \end{equation}
@@ -123,25 +108,25 @@ This vanishes because $\epsilon^{abc}$ changes sign when $a$ and $b$ are exchang
 
 \section{The field that nobody determines}
 
-What is $\cs{A_0}$ at the next moment? No equation says so. We have to supply it ourselves, as a function of time and place, and \eqref{maxevol} then moves $\cx{A_a}$ accordingly. Two people with the same initial data and different choices of $\cs{A_0}$ will find different potentials later. If the theory is to make predictions, the difference must have no meaning.
+Now the value of $\cs{A_0}$. What is it at the next moment? No equation says so. We have to supply it ourselves, as a function of time and place, and \eqref{maxevol} then moves $\cx{A_a}$ accordingly. Two people with the same initial data and different choices of $\cs{A_0}$ will find different potentials later. If the theory is to make predictions, the difference must have no meaning.
 
-\scene{freepot}{A magnetic field at rest, held by a steady current that is not drawn, without any electric field. The green hill below is the function $\cs{A_0}$, which we choose. By \eqref{maxevol} the blue arrows of $\cx{A_a}$ change at the rate $\partial_a\cs{A_0}$, that is, up the slope of the hill. The pale lines are their initial values. Press Play and watch the readings, taken at the black point: $\cx{A_a}$ changes, but $\ct{E^a}$, $\cy{B^a}$ and the integral of $\cx{A_a}\,dy^a$ around the loop $C$ do not.}
+\scene{freepot}{A magnetic field at rest, held by a steady current that is not drawn, without any electric field. The green hill below is the function $\cs{A_0}$, which we choose. The first slider sets its height. By \eqref{maxevol} the blue arrows of $\cx{A_a}$ change at the rate $\partial_a\cs{A_0}$, that is, up the slope of the hill. The pale lines are their initial values. Press Play and watch the readings, taken at the black point: $\cx{A_a}$ changes, but $\ct{E^a}$, $\cy{B^a}$ and the integral of $\cx{A_a}\,dy^a$ around the loop $C$ do not.}
 
-Two solutions with the same data differ by a \emph{gauge transformation}, with some function $\cs{\Psi}(t,y)$:
+The figure shows that it has none. The potential follows our choice, and the fields do not notice it. This holds in general. Two solutions with the same data differ by a \emph{gauge transformation}, with some function $\cs{\Psi}(t,y)$:
 \begin{equation}\label{eq:maxgauge}\key
 \cx{A_a}\rightarrow\cx{A_a}+\partial_a\cs{\Psi},\qquad\cs{A_0}\rightarrow\cs{A_0}+\cs{\dot\Psi},\qquad\ct{E^a},\ \cy{B^a}\ \ \text{unchanged}
 \end{equation}
-In the figure $\cs{\Psi}=t\,\cs{A_0}$. The freedom in $\cs{A_0}$ is the freedom to choose $\cs{\Psi}$ anew at every moment.
+The two changes cancel in $\ct{E_a}=\partial_a\cs{A_0}-\cx{\dot A_a}$, and the magnetic field changes by $\epsilon^{abc}\partial_b\partial_c\cs{\Psi}=0$. In the figure $\cs{\Psi}=t\,\cs{A_0}$. The freedom in $\cs{A_0}$ is the freedom to choose $\cs{\Psi}$ anew at every moment. The potential is a description of the field, and the same field has many descriptions.
 
 The shift $\cs{N^a}$ of \chapref{lapse-shift} plays the same part in gravity, and it has the same colour here for that reason. It changes the labels on the sheets and not the geometry.
 
 \section{The constraint makes the transformations}
 
-That a constraint and a free function appear together is no accident. To see the connection we need the Poisson bracket. For two quantities $F$ and $G$ built from the fields at one moment it is
+Both new things came from $\cs{A_0}$. Varied, it gave a law that the data must obey. Chosen, it changed the description and nothing else. That a constraint and a free function appear together is no accident, and the connection is closer than a common origin: the constraint itself produces the gauge transformations. To see this we need the Poisson bracket. For two quantities $F$ and $G$ built from the fields at one moment it is
 \begin{equation}\label{eq:bracket}
 \{F,G\}=\int d^3y\left(\frac{\delta F}{\delta\cx{A_a}}\frac{\delta G}{\delta\ct{\Pi^a}}-\frac{\delta F}{\delta\ct{\Pi^a}}\frac{\delta G}{\delta\cx{A_a}}\right),\qquad\{\cx{A_a}(y),\ct{E^b}(y')\}=-\delta_a^b\,\delta(y,y')
 \end{equation}
-In this language Hamilton's equations are $\dot F=\{F,H\}$: the Hamiltonian generates the motion in time. In the same way every other quantity generates some motion. Which motion does the Gauss law generate?
+The second formula is the bracket of the basic pair, and its minus sign is that of $\ct{\Pi^a}=-\ct{E^a}$. In this language Hamilton's equations are $\dot F=\{F,H\}$: the Hamiltonian generates the motion in time. In the same way every other quantity generates some motion. Which motion does the Gauss law generate?
 
 \subsection{What it means to smear a law}
 
@@ -155,7 +140,7 @@ G[\cs{\Psi}]=\int d^3y\,\cs{\Psi}(y)\,\partial_b\ct{E^b}(y)
 \end{equation}
 This is the \emph{smeared} Gauss law. For a given $\cs{\Psi}$ it is a single number that depends on the electric field. The function $\cs{\Psi}$ is a weight. It says how much each point counts, and it is ours to choose. It is not a field of the theory, and no equation has to hold for it.
 
-\scene{smear}{Nothing here depends on $y^3$. Left: an electric field that breaks the Gauss law at two places, and below it the weight $\cs{\Psi}$. Right, above: their product. The volume above the plane minus the volume below it is $G[\cs{\Psi}]$. Right, below: the mean value of $\partial_b\ct{E^b}$ with this weight, for every position of the weight. It is the surface on the left, seen out of focus. Make $\cs{\Psi}$ narrow, and it becomes sharp. Make $\cs{\Psi}$ wide and put it in the middle, and $G[\cs{\Psi}]$ vanishes although the law is broken. For the field that obeys the law it vanishes always.}
+\scene{smear}{Nothing here depends on $y^3$. Left: an electric field that breaks the Gauss law at two places, and below it the weight $\cs{\Psi}$. Right, above: their product. The volume above the plane minus the volume below it is $G[\cs{\Psi}]$. Right, below: the mean value of $\partial_b\ct{E^b}$ with this weight, for every position of the weight. It is the surface on the left, seen out of focus. The sliders move the weight and set its width. Make $\cs{\Psi}$ narrow, and the lower surface becomes sharp. Make $\cs{\Psi}$ wide and put it in the middle, and $G[\cs{\Psi}]$ vanishes although the law is broken. Then choose the field that obeys the law: for it $G[\cs{\Psi}]$ vanishes always.}
 
 Is anything lost when a sum over many points replaces the law at each point? With one weight, yes. The figure shows a case in which the errors at two places cancel. With all weights, no:
 \begin{equation}\label{eq:allweights}\key
@@ -169,7 +154,7 @@ Now the bracket is an ordinary function:
 \begin{equation}\label{eq:gaussgen}\blau{21.63}\key
 \delta\cx{A_a}=\{\cx{A_a},G[\cs{\Psi}]\}=\partial_a\cs{\Psi},\qquad\delta\ct{E^a}=\{\ct{E^a},G[\cs{\Psi}]\}=0
 \end{equation}
-These are the transformations \eqref{maxgauge}. \emph{The constraint generates the gauge transformations}, and the weight $\cs{\Psi}$ is the gauge function. To smear with $\cs{\Psi}$ means to say how far the transformation shall go at each point.
+This is what \eqref{maxgauge} does to the fields on a sheet. \emph{The constraint generates the gauge transformations}, and the weight $\cs{\Psi}$ is the gauge function. To smear with $\cs{\Psi}$ means to say how far the transformation shall go at each point.
 
 \begin{derivation}{The bracket, step by step}
 Start from \eqref{naked}, multiply with the weight and integrate by parts. There is no boundary term, because $\cs{\Psi}$ vanishes far away:
@@ -185,7 +170,7 @@ Why the \emph{slope} of the weight, and not the weight itself? The bracket of $\
 \delta G[\cs{\Psi}]=\phi\left(\cs{\Psi}(P)-\cs{\Psi}(Q)\right)
 \end{equation}
 
-\scene{poke}{The poke is the \orange{orange} arrow from $P$ to $Q$, and the green surface is the weight $\cs{\Psi}$. The source at $P$ and the sink at $Q$ read off the weight below them, that is, its height there. Only the difference counts, the thick magenta piece at $Q$. Turn the poke until it runs along a line of equal height: the difference vanishes. Make it short, and the difference divided by the length becomes the slope. The \blue{blue} arrow at $P$ shows this slope as a vector. It is the change $\partial_a\cs{\Psi}$ of the potential.}
+\scene{poke}{The poke is the \orange{orange} arrow from $P$ to $Q$, and the green surface is the weight $\cs{\Psi}$. The source at $P$ and the sink at $Q$ read off the weight below them, that is, its height there. Only the difference counts, the thick magenta piece at $Q$. Turn the poke with the first slider until it runs along a line of equal height: the difference vanishes. Make it short with the second, and the difference divided by the length becomes the slope. The \blue{blue} arrow at $P$ shows this slope as a vector. It is the change $\partial_a\cs{\Psi}$ of the potential. The third slider moves $P$.}
 
 For a short poke of length $\ell$ in the direction $e^a$ this is $-\phi\,\ell\,e^a\partial_a\cs{\Psi}$, and with $\ct{\Pi^a}=-\ct{E^a}$ the sign turns around. That is \eqref{gaussgen}. A constant weight has no slope and generates nothing. It counts sources and sinks alike, and a line has one of each. A line of field that closes in itself has neither, so $G[\cs{\Psi}]$ does not notice it at all.
 
@@ -195,13 +180,13 @@ Let $\cs{\Psi}=\lambda\,e^{-r^2/w^2}$ with $\lambda>0$ and $r^2=\delta_{ab}\,y^a
 The potential gets additional arrows that point towards the centre from all sides. They are zero at the centre itself and longest at $r=w/\sqrt2$. The magnetic field changes by $\epsilon^{abc}\partial_b\partial_c\cs{\Psi}=0$. The weight has moved the potential by a visible amount and has done nothing that could be measured.
 \end{example}
 
-The term $\int\cs{A_0}\,\partial_a\ct{E^a}$ in the Hamiltonian \eqref{maxH} is a smeared law too: it is $G[\cs{A_0}]$. While the first part of $H$ moves the field forward, this part performs a gauge transformation on the way. The multiplier is a weight that may be chosen anew at every moment.
+We have met one such weight already. The term $\int\cs{A_0}\,\partial_a\ct{E^a}$ in the Hamiltonian \eqref{maxH} is a smeared law too: it is $G[\cs{A_0}]$. While the first part of $H$ moves the field forward, this part performs a gauge transformation on the way. The multiplier is a weight that may be chosen anew at every moment. In \figref{freepot} it was the green hill, and the potential changed along its slope.
 
 One can turn the statement around. A quantity $F$ is gauge invariant if $\{F,G[\cs{\Psi}]\}=0$ for every weight. This is a test that can be carried out without knowing any gauge transformation.
 
 \subsection{Two transformations, one after the other}
 
-What if we push with $\cs{\Psi_1}$ and then with $\cs{\Psi_2}$, or in the opposite order? The bracket of the two smeared laws answers this. For every quantity $F$ the identity of Jacobi says
+Call the transformation that $G[\cs{\Psi}]$ generates a push with $\cs{\Psi}$. What if we push with $\cs{\Psi_1}$ and then with $\cs{\Psi_2}$, or in the opposite order? The bracket of the two smeared laws answers this. For every quantity $F$ the identity of Jacobi says
 \begin{equation}\label{eq:jacobi}
 \{\{F,G_1\},G_2\}-\{\{F,G_2\},G_1\}=\{F,\{G_1,G_2\}\}
 \end{equation}
@@ -221,7 +206,7 @@ Smearing assigns to each function $\cs{\Psi}$ on the sheet a quantity $G[\cs{\Ps
 
 \section{What is left: two polarisations}
 
-At each point we started with $3+3$ numbers, $\cx{A_a}$ and $\ct{\Pi^a}$. How many of them are physical? This is easiest to see for a single wave with the wave vector $k_a$. At one moment let
+At each point we started with $3+3$ numbers, $\cx{A_a}$ and $\ct{\Pi^a}$. The Gauss law forbids some of them, and the gauge transformations take the meaning from others. How many of them are physical? This is easiest to see for a single wave with the wave vector $k_a$. At one moment let
 \begin{equation}\label{eq:onewave}
 \cx{A_a}(y)=\cx{q_a}\cos(k_by^b),\qquad\ct{\Pi^a}(y)=\ct{p^a}\cos(k_by^b)
 \end{equation}
@@ -230,13 +215,35 @@ Then $\partial_a\ct{\Pi^a}=-k_a\ct{p^a}\sin(k_by^b)$. A gauge transformation wit
 \text{Gauss law:}\ \ k_a\ct{p^a}=0,\qquad\text{gauge:}\ \ \cx{q_a}\sim\cx{q_a}+\lambda\,k_a
 \end{equation}
 
-\scene{modes}{All initial data for one wave. Left: the Gauss law allows only momenta in the plane orthogonal to $k_a$. Leave the plane with the third slider, and the arrow turns grey. Right: the tip of $\cx{q_a}$ may slide along the green line with the last slider. This is a gauge transformation, and all points of a line are the same physical state. The magnetic field depends on $\epsilon^{abc}k_b\cx{q_c}$ only and does not notice. The green dot, where the line meets the plane, can stand for the whole line.}
+\scene{modes}{All initial data for one wave. The first slider tilts $k_a$, and the second turns both vectors. Left: the Gauss law allows only momenta in the plane orthogonal to $k_a$. Leave the plane with the third slider, and the arrow turns grey. Right: the tip of $\cx{q_a}$ may slide along the green line with the last slider. This is a gauge transformation, and all points of a line are the same physical state. The magnetic field depends on $\epsilon^{abc}k_b\cx{q_c}$ only and does not notice. The green dot, where the line meets the plane, can stand for the whole line.}
 
 The same direction $k_a$ is lost twice, but in different ways. On the left it is \emph{forbidden}. On the right it is \emph{meaningless}. One constraint removes one number from the momenta and, through the transformations it generates, one from the potential:
 \begin{equation}\label{eq:maxcount}
 3+3-\underbrace{1}_{\text{Gauss law}}-\underbrace{1}_{\text{gauge}}=2+2
 \end{equation}
-Two pairs remain, the two polarisations of light. The space of data that obey the constraint, with gauge-equivalent data counted as one, is called the \emph{reduced phase space}. For gravity \chapref{constraints} will do the same count with four constraints, and it will find two polarisations again.
+Two pairs remain, the two polarisations of light. The data that obey the constraint form the \emph{constraint surface} in the space of all data. The constraint surface, with gauge-equivalent data counted as one, is called the \emph{reduced phase space}. For gravity \chapref{constraints} will do the same count with four constraints, and it will find two polarisations again.
+
+\section{The initial surface is flat space}
+
+We know now what the data of the field are, which of them are allowed, and which of them mean the same. One thing we have not looked at: the sheet on which they are written. Call the sheet with the time $t$ $\Sigma_t$. Two events on it have $dt=0$, and the line element of space-time reduces to
+\begin{equation}\label{eq:flatsheet}\key
+ds^2=-dt^2+\delta_{ab}\,dy^ady^b\qquad\stackrel{dt=0}{\longrightarrow}\qquad h_{ab}\,dy^ady^b=(dy^1)^2+(dy^2)^2+(dy^3)^2
+\end{equation}
+This is the theorem of Pythagoras, $h_{ab}=\delta_{ab}$. The sheet is the flat space of Euclid, without edge and without end. It is flat in a second sense too: its normal points in the direction of $t$ everywhere, so it is not bent inside space-time. All sheets $\Sigma_t$ are copies of the same flat space.
+
+Is one of them enough to carry initial data? It must not miss anything that happens. No particle, no light ray and no other influence may pass from the past to the future without crossing it. And none may cross it twice, for then the data at one place would have a say about the data at another. A surface that every causal curve meets exactly once, if it is followed without end in both directions, is called a \emph{Cauchy surface}. \emph{Each flat space $\Sigma_t$ is a Cauchy surface of flat space-time.}
+
+\begin{derivation}{Why every causal curve crosses once}
+Along a causal curve nothing is faster than light:
+\[dt^2\ge\delta_{ab}\,dy^ady^b\]
+So $dt$ cannot vanish on the way, and towards the future $t$ grows all the time. It takes no value twice.
+
+Could the curve miss the value $t_0$? Then $t$ would stay below $t_0$ and approach some limit. Between two times the curve moves in space by at most $|t_2-t_1|$. So its position would approach a limit as well, and the curve would run into an event of space-time. There it could be continued, although we said that we follow it without end. Hence $t$ takes all values from $-\infty$ to $\infty$, and each of them once.
+\end{derivation}
+
+\scene{cauchy}{The sheet $\Sigma$ is flat space, with one direction left out. Every curve crosses it once, at a red point, however it moves and even at the speed of light. The second slider changes the speed of the dark curves. The yellow cone is made of the light rays that arrive at $P$. Only what happens in the yellow part $D$ of the sheet can influence $P$. Move $P$ upwards with the first slider, and $D$ grows. The last slider bends the sheet. It is still a Cauchy surface, but its geometry $h_{ab}$ is no longer flat.}
+
+The last slider shows that the two properties are different things. To be a Cauchy surface is a matter of cause and effect, and many sheets have this property. To be flat is a property of the special sheets of an inertial frame. We take these, because on them the equations are simplest. In general relativity we shall not have this choice, since a curved space-time in general contains no sheets that are flat in both senses. There the geometry $h_{ab}$ of the sheet will belong to the initial data. Here it is known once and for all, and the data are only what we write on it: two fields $\cx{A_a}(y)$ and $\ct{\Pi^a}(y)$ on flat space.
 
 \section{An initial value problem from beginning to end}
 
@@ -249,6 +256,8 @@ We have everything we need to solve a problem of motion. The recipe is always th
 \item Move the data forward with \eqref{maxevol}, from $\Sigma_0$ to $\Sigma_{dt}$, to $\Sigma_{2dt}$, and so on.
 \end{enumerate}
 
+For the ball the first step was the choice of a time, the second had no condition, and the third did not exist. The condition in the second step and the whole of the third are what the missing momentum has added.
+
 \subsection{A magnetic field is let go}
 
 A current in a small coil has held a magnetic field in place. At $t=0$ it is switched off, faster than the field can react. What does the field do, now that nothing holds it?
@@ -259,7 +268,7 @@ A current in a small coil has held a magnetic field in place. At $t=0$ it is swi
 \end{equation}
 The magnetic field in the centre is $\cy{B^3}=2$. The Gauss law holds because $\ct{\Pi^a}$ vanishes. This is like a ball that is held at rest and released: a position, and no momentum.
 
-\textbf{The equations.} The field keeps the form of circles around the axis, with an amplitude that depends on $t$ and $r$:
+\textbf{The equations.} We choose $\cs{A_0}=0$. The field keeps the form of circles around the axis, with an amplitude that depends on $t$ and $r$:
 \begin{equation}\label{eq:ring}
 \cx{A_a}=\frac{\cx{a}(t,r)}r\,(-y^2,\;y^1,\;0),\qquad\ct{\Pi^a}=\frac{\ct{\pi}(t,r)}r\,(-y^2,\;y^1,\;0)
 \end{equation}
@@ -293,7 +302,7 @@ The example is not special. For any data on $\Sigma_0$ the field at the event $(
 \begin{equation}\label{eq:means}\key
 \ct{E^a}(t,y)=\frac\partial{\partial t}\left(t\,M_t\left[\ct{E^a}\big|_0\right]\right)+t\,M_t\left[\epsilon^{abc}\partial_b\cy{B_c}\big|_0\right]
 \end{equation}
-The magnetic field obeys the same formula, with $\cy{B^a}$ in the first place and $-\epsilon^{abc}\partial_b\ct{E_c}$ in the second. The sphere is the one that the past light cone of the event cuts out of the Cauchy surface. In \figref{cauchy} it is the edge of $D$. This also explains why the shell leaves nothing behind: once the sphere around a point has grown beyond the region of the data, the mean values on it vanish.
+The magnetic field obeys the same formula, with $\cy{B^a}$ in the first place and $-\epsilon^{abc}\partial_b\ct{E_c}$ in the second. The sphere is the one that the past light cone of the event cuts out of the Cauchy surface. In \figref{cauchy} it is the edge of $D$, and of all the data in $D$ the formula uses only those at this edge. This also explains why the shell leaves nothing behind: once the sphere around a point has grown beyond the region of the data, the mean values on it vanish.
 
 \begin{derivation}{Why there is only one solution}
 Let two solutions have the same data in a ball of radius $R$ on $\Sigma_0$. Their difference is a solution whose data vanish there. Its energy density $\mathcal E=\frac12(E_aE^a+B_aB^a)$ and its energy current $S^a=\epsilon^{abc}E_bB_c$ satisfy
@@ -309,10 +318,10 @@ When the Gauss law holds, the term with $\cs{A_0}$ drops out of \eqref{maxH}, an
 \begin{equation}\label{eq:maxE}\blau{21.66}
 H=\int d^3y\,\tfrac12\left(\ct{E_aE^a}+\cy{B_aB^a}\right)=\int d^3y\,T_{00}
 \end{equation}
-So the Maxwell Hamiltonian has two parts: an energy that moves the field, and a constraint with a multiplier that changes the gauge.
+This is the energy that kept its value in \figref{emwave} and in \figref{burst}. So the Maxwell Hamiltonian has two parts: an energy that moves the field, and a constraint with a multiplier that changes the gauge.
 
 This is a good guide to gravity, up to a point. The shift $\cs{N^a}$ and the momentum constraint are close relatives of $\cs{A_0}$ and the Gauss law. The lapse $\cn{N}$ and the Hamiltonian constraint have no relative here. In Maxwell's theory the sheets are given, and the energy density stands in $H$ on its own. In gravity the sheets are ours to choose, and the energy density itself becomes a constraint with the multiplier $\cn{N}$. Inside space the Hamiltonian will then have no other part at all.
 
 \begin{summary}{The idea to keep}
-A ball has a position and a momentum, both are free, and the rest is motion. The electromagnetic field adds something new, and it comes from one variable, $\cs{A_0}$, that has no momentum. Seen from one side, it cannot be predicted, so we may choose it, and it only changes the description. Seen from the other side, varying it gives a law without motion, which the initial data have to obey. A freedom of description and a restriction on the data are two sides of one thing. Whenever you meet a multiplier in this note, look for both. To smear the law with a weight is to use both at once: the weight picks the points where the law is tested, and it is also the function by which the description changes. The next chapter shows that this is a rule and not a peculiarity of light.
+A ball has a position and a momentum, both are free, and the rest is motion. The electromagnetic field adds something new, and it comes from one variable, $\cs{A_0}$, that has no momentum. Seen from one side, it cannot be predicted, so we may choose it, and it only changes the description. Seen from the other side, varying it gives a law without motion, which the initial data have to obey. A freedom of description and a restriction on the data are two sides of one thing. Whenever a multiplier appears in this note, look for both. To smear the law with a weight is to use both at once: the weight picks the points where the law is tested, and it is also the function by which the description changes. With both taken into account the field is as predictable as the ball: allowed data on one Cauchy surface fix everything that has a meaning. The next chapter shows that this is a rule and not a peculiarity of light.
 \end{summary}

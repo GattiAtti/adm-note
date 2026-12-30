@@ -2,8 +2,10 @@
 \[\cy{B_3}=b\,e^{-r^2/w^2},\qquad r^2=(y^1)^2+(y^2)^2\]
 In empty space such a field would not stay at rest. A steady current, $j^a=\epsilon^{abc}\partial_b\cy{B_c}$, keeps it there, and this current is not drawn. The electric field vanishes. The first potential circles around the centre:
 \[\cx{A_a}(0)=\frac{b\,w^2}{2r^2}\left(1-e^{-r^2/w^2}\right)(-y^2,\;y^1,\;0)\]
-The function that we choose is $\cs{A_0}=c\,\psi$ with $\psi=e^{-[(y^1-0.55)^2+(y^2-0.4)^2]/0.7}$ and the height $c$ of the first slider. It is drawn as a green surface below the plane, at half its height. With $\ct{\Pi^a}=0$ the equation \eqref{maxevol} reads $\cx{\dot A_a}=\partial_a\cs{A_0}$ and has the solution
+The function that we choose is $\cs{A_0}=c\,\psi$ with $\psi=e^{-[(y^1-0.55)^2+(y^2-0.4)^2]/0.7}$ and the height $c$ of the first slider. With $\ct{\Pi^a}=0$ the equation \eqref{maxevol} reads $\cx{\dot A_a}=\partial_a\cs{A_0}$ and has the solution
 \[\cx{A_a}(t)=\cx{A_a}(0)+t\,c\,\partial_a\psi\]
-Only the plane $y^3=0$ is shown. The arrows of $\cx{A_a}$ are drawn at the scale $0.42$, and those of $\cy{B^a}$ at $0.75$.
+The blue arrows are this formula, and nothing is solved numerically. Only the plane $y^3=0$ is shown.
+
+\textbf{A choice of the drawing.} The function that we choose is drawn as a green surface below the plane, at half its height. The arrows of $\cx{A_a}$ are drawn at the scale $0.42$, and those of $\cy{B^a}$ at $0.75$.
 
 \textbf{Readings.} They belong to the black point $(0.9,-0.6)$. $\ct{E_a}=\partial_a\cs{A_0}-\cx{\dot A_a}$ and $\cy{B_3}=\partial_1\cx{A_2}-\partial_2\cx{A_1}$ are computed from the drawn potential by differences with the step $0.001$. The loop $C$ has the radius $\varrho=1.05$, and the integral is a sum over 240 points of the drawn potential. By the theorem of Stokes it is the magnetic flux through the loop, $\pi w^2b\,(1-e^{-\varrho^2/w^2})$, whatever $c$ and $t$ are, because $\oint_C\partial_a\psi\,dy^a=0$.

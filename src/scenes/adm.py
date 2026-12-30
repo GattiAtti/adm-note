@@ -215,8 +215,8 @@ def s_normals(c):                       # (21.29)-(21.32)
         for i in range(1, 241):                                     # carry the normal along the slice curve
             d = Z[i] - Z[i-1]; mid = (Z[i] + Z[i-1])/2; k1 = conn(mid, d, W); W = W + conn(mid, d, W + k1/2)
         gg = geo(T0, *Z[240][:2]); n = gg['n']/gg['Om']; x = Z[240]; assert abs((W*W*eta).sum()*gg['Om']**2 + 1) < 1e-4
-        s.arrow(x, k*W, '#9A9A9A', .024); s.arrow(x, k*n, NOR, .028); s.arrow(x + k*W, k*(n - W), DT_, .022)
-        if m == 1: s.L('d', x + k*(W + n)/2, r'\ct{\delta N^\alpha}', 8, -20); s.L('pt', x + .6*k*W, r'\text{carried}', 36, 8)
+        s.arrow(x, k*W, '#9A9A9A', .024); s.arrow(x, k*n, NOR, .028); s.arrow(x + k*W, k*(n - W), ED, .022)
+        if m == 1: s.L('d', x + k*(W + n)/2, r'\ce{\delta N^\alpha}', 8, -20); s.L('pt', x + .6*k*W, r'\text{carried}', 36, 8)
     s.arrow(p, k*g['n']/g['Om'], NOR, .03); s.L('n', p + k*g['n']/g['Om'], r'\cn{N^\alpha}', -20, -8); s.dots(p)
     s.L('g', a[-1], r'\cx{\text{geodesic}}', 36, -6); s.L('S0', G0[4, 0], r'\Sigma_t', 0, 16); s.L('c', Zs[1][-1], r'\text{curve in }\Sigma_t', -10, 22)
     s.num = [[r'K_{ab}v^av^b', f3(kv)], [r'-K_{ab}v^av^b/2N', f3(pred)], [r'\delta t/s^2\ \text{(geodesic)}', f3(meas)]]

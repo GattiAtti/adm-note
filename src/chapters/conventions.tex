@@ -3,20 +3,30 @@
 
 \section{How to read the pictures}
 
-Time runs upwards and light rays run at 45 degrees, except where a caption says otherwise. Drag a model to turn it. The colours mean the same thing in every formula and every drawing of space-time:
+Time runs upwards and light rays run at 45 degrees, except where a caption says otherwise. Drag a model to turn it. Angles in a drawing are not the angles of the space-time metric: two arrows that are orthogonal in space-time usually do not look orthogonal.
+
+The colours mean the same thing in every formula and every drawing of space-time:
 
 \begin{itemize}
 \item \purple{purple}: the unit normal $\cn{N^\alpha}$ of a sheet, and the lapse $\cn{N}$;
 \item \green{green}: the shift $\cs{N^a}$, a displacement inside a sheet;
 \item \orange{orange}: the direction $\ct{\partial_t}$, along which the labels $y^a$ stay fixed;
-\item \blue{blue}: the displacement $\cx{dx^\alpha}$ between two events, and in \figref{full} the first coordinate.
+\item \blue{blue}: the displacement $\cx{dx^\alpha}$ between two events, and in \figref{full} the first of the labels $y^a$;
+\item \magenta{magenta}: in \figref{full} the second of the labels $y^a$.
 \end{itemize}
 
-\chapref{models} and \chapref{dirac} come before there is a space-time to draw, and they use the colours for a system that evolves: \blue{blue} for its position ($\vec x$, or the potential $\cx{A_a}$), \orange{orange} for its momentum ($\vec p$, or $\ct{\Pi^a}$ and the electric field), \green{green} for the functions $\cs{A_0}$ and $\cs{\lambda}$, which we choose as we choose the shift, and \magenta{magenta} for the magnetic field.
+\chapref{models} and \chapref{dirac} come before there is a space-time to draw. They use the colours for a system that evolves:
 
-Angles in a drawing are not the angles of the space-time metric. Two arrows that are orthogonal in space-time usually do not look orthogonal.
+\begin{itemize}
+\item \blue{blue}: its position, $\vec x$ or the potential $\cx{A_a}$;
+\item \orange{orange}: its momentum, $\vec p$ or $\ct{\Pi^a}$, and the electric field;
+\item \green{green}: the functions $\cs{A_0}$ and $\cs{\lambda}$, which we choose as we choose the shift;
+\item \magenta{magenta}: the magnetic field.
+\end{itemize}
 
 \section{Symbols}
+
+The first rows belong to space-time and its sheets, the last three to the Maxwell field and to phase space.
 
 \begin{tabular}
 Symbol & Meaning \\
@@ -26,22 +36,24 @@ $\cn{N}$, $\cn{N^\alpha}$, $\cs{N^a}$ & lapse, unit normal, shift: the index tel
 $\ce{E_a^\alpha}$ & tangent vectors of a sheet \\
 $K_{ab}$, $K$ & extrinsic curvature of a sheet, and its trace \\
 $\bar\nabla$, $\bar\Gamma$, $\bar R$ & a bar marks what belongs to the metric $h_{ab}$ of the sheet \\
+$r^\alpha$, $k_S$ & outward unit normal of a wall, extrinsic curvature of the edge $S_t$ in the sheet \\
+$\sqrt g$ & short for $\sqrt{|\det g_{\alpha\beta}|}$, and likewise $\sqrt h$, $\sqrt s$, $\sqrt{h_B}$ \\
 $A_\alpha$, $F_{\alpha\beta}$ & electromagnetic potential and field strength \\
 $\ct{E^a}$, $\cy{B^a}$, $\ct{\Pi^a}$ & electric and magnetic field, momentum of $\cx{A_a}$; the vector $\ct{E^a}$ is not related to $\ce{E_a^\alpha}$ \\
 $\{f,g\}$, $\approx$ & Poisson bracket, and ``equal on the constraint surface'' \\
-$r^\alpha$, $k_S$ & outward unit normal of a wall, extrinsic curvature of the edge $S_t$ in the sheet \\
-$\sqrt g$ & short for $\sqrt{|\det g_{\alpha\beta}|}$, and likewise $\sqrt h$, $\sqrt s$, $\sqrt{h_B}$ \\
 \end{tabular}
+
+A label such as ``Blau (21.16)'' next to an equation is its number in Matthias Blau's \lecturenotes{\emph{Lecture Notes on General Relativity}}.
 
 \section{Signs}
 
 \begin{itemize}
-\item The signature is $(-,+,+,+)$.
-\item The unit normal points to the future, $\cn{N_\alpha N^\alpha}=-1$ and $\cn{N_\alpha}=-N\partial_\alpha t$.
-\item The extrinsic curvature has the sign $K_{ab}=+E_a^\alpha E_b^\beta\nabla_\alpha N_\beta$. It is positive when the normals spread apart, so $K>0$ means expansion. Many texts on numerical relativity use the opposite sign.
-\item The Riemann tensor is defined by $[\nabla_\alpha,\nabla_\beta]V^\gamma=R^\gamma{}_{\delta\alpha\beta}V^\delta$, and the Ricci tensor by $R_{\alpha\beta}=g^{\gamma\delta}R_{\gamma\alpha\delta\beta}$. A sphere then has positive curvature.
-\item The electric field is $\ct{E_a}=-F_{0a}=\partial_a\cs{A_0}-\cx{\dot A_a}$ and the magnetic field is given by $F_{ab}=\epsilon_{abc}\cy{B^c}$. The momentum of $\cx{A_a}$ is then $\ct{\Pi^a}=-\ct{E^a}$, and the usual electric potential is $-\cs{A_0}$.
-\item The Poisson bracket has the sign $\{q,p\}=+1$, so $\dot f=\{f,H\}$, and a constraint $G$ generates $\delta f=\varepsilon\,\{f,G\}$.
+\item \textbf{Signature.} It is $(-,+,+,+)$.
+\item \textbf{Curvature.} The Riemann tensor is defined by $[\nabla_\alpha,\nabla_\beta]V^\gamma=R^\gamma{}_{\delta\alpha\beta}V^\delta$, and the Ricci tensor by $R_{\alpha\beta}=g^{\gamma\delta}R_{\gamma\alpha\delta\beta}$. A sphere then has positive curvature.
+\item \textbf{Normal.} The unit normal points to the future, $\cn{N_\alpha N^\alpha}=-1$ and $\cn{N_\alpha}=-N\partial_\alpha t$.
+\item \textbf{Extrinsic curvature.} It has the sign $K_{ab}=+E_a^\alpha E_b^\beta\nabla_\alpha N_\beta$. It is positive when the normals spread apart, so $K>0$ means expansion. Many texts on numerical relativity use the opposite sign.
+\item \textbf{Maxwell field.} The electric field is $\ct{E_a}=-F_{0a}=\partial_a\cs{A_0}-\cx{\dot A_a}$ and the magnetic field is given by $F_{ab}=\epsilon_{abc}\cy{B^c}$. The momentum of $\cx{A_a}$ is then $\ct{\Pi^a}=-\ct{E^a}$, and the usual electric potential is $-\cs{A_0}$.
+\item \textbf{Poisson bracket.} It has the sign $\{q,p\}=+1$, so $\dot f=\{f,H\}$, and a constraint $G$ generates $\delta f=\varepsilon\,\{f,G\}$.
 \end{itemize}
 
 \section{Units and normalisation}
@@ -50,12 +62,11 @@ $\sqrt g$ & short for $\sqrt{|\det g_{\alpha\beta}|}$, and likewise $\sqrt h$, $
 \item The speed of light is $c=1$. Newton's constant $G_N$ is written out, except in the simulations, where the text gives the units.
 \item Maxwell's theory has the Lagrangian density $-\frac14F_{\alpha\beta}F^{\alpha\beta}$ and Heaviside-Lorentz units, so that $\partial_a\ct{E^a}=\rho$.
 \item The Einstein-Hilbert action is $\int d^4x\,\sqrt g\,R$, without the factor $1/16\pi G_N$ unless it is written.
-\item A label such as ``Blau (21.16)'' next to an equation is its number in Matthias Blau's \lecturenotes{\emph{Lecture Notes on General Relativity}}.
 \end{itemize}
 
 \section{The space-time of the curved figures}
 
-Most figures of \chapref{slices} to \chapref{boundaries} show one and the same curved space-time, cut into the same family of sheets. It has two dimensions of space, so that it can be drawn. Under each figure, ``The mathematics of this figure'' says what is computed there and how; this section holds what these notes share. You need it only if you want to check a figure.
+Most figures of \chapref{slices} to \chapref{boundaries} show one and the same curved space-time, cut into the same family of sheets. It has two dimensions of space, so that it can be drawn. Under each figure, ``The mathematics of this figure'' says what is computed there and how. This section collects what those notes have in common. You need it only if you want to check a figure.
 
 The metric is the flat one times a positive factor. Such a factor does not change the light cones, so light rays run at 45 degrees in the drawing:
 \begin{equation}\label{eq:figmetric}
@@ -63,16 +74,18 @@ ds^2=\Omega^2\left(-dT^2+dX^2+dY^2\right),\qquad\Omega=1+0.6\,e^{-[(X+0.2)^2+(Y-
 \end{equation}
 The sheet $\Sigma_t$ is the surface $T=F(t,X,Y)$, which changes gradually from one hill to a hill beside a hollow:
 \[\begin{aligned}F=t&+\left(1-\tfrac t{2.6}\right)0.55\,e^{-[(X-0.5)^2+(Y-0.2)^2]/1.1}\\&+\tfrac t{2.6}\left(0.5\,e^{-[(X+0.5)^2+(Y-0.4)^2]}-0.4\,e^{-[(X-0.7)^2+(Y+0.6)^2]/0.9}\right)\end{aligned}\]
-With $F_a=\partial F/\partial X^a$ for $X^a=(X,Y)$, with $\dot F=\partial F/\partial t$ and $\sigma=\sqrt{1-F_1^2-F_2^2}$, the embedding gives the normal in the components $(T,X,Y)$, the lapse and the geometry of the sheet:
+Everything about a sheet follows from this embedding. Write $F_a=\partial F/\partial X^a$ for $X^a=(X,Y)$, and $\dot F=\partial F/\partial t$ and $\sigma=\sqrt{1-F_1^2-F_2^2}$. The normal in the components $(T,X,Y)$, the lapse and the geometry of the sheet are
 \begin{equation}\label{eq:figsheet}
 \cn{N^\alpha}=\frac{(1,F_1,F_2)}{\Omega\,\sigma},\qquad\cn{N}=\frac{\Omega\,\dot F}\sigma,\qquad h_{ab}=\Omega^2(\delta_{ab}-F_aF_b)
 \end{equation}
+and its extrinsic curvature is
 \begin{equation}\label{eq:figK}
 K_{ab}=\frac{\Omega\,\partial_a\partial_bF}\sigma+h_{ab}\,\frac{F_1\,\partial_1\Omega+F_2\,\partial_2\Omega}{\Omega^2\,\sigma}
 \end{equation}
+Everything in \eqref{figsheet} and \eqref{figK} is exact, and the readings are these formulas evaluated and rounded to the digits shown.
 
-The labels $y^a$ agree with $(X,Y)$ on the sheet $t=0.5$. From there they are carried along with a shift that the slider multiplies by $c$, equal to $0$, $0.5$, $1$ or $1.9$:
+The labels $y^a$ agree with $(X,Y)$ on the sheet $t=0.5$. From there they are carried from sheet to sheet by
 \begin{equation}\label{eq:figlabels}
 \frac{dX^a}{dt}=\frac{\dot F\,F_a}{\sigma^2}+\cs{\beta^a},\qquad\cs{\beta^a}=c\,(0.5-0.12\,Y,\;0.38+0.12\,X)
 \end{equation}
-The first term is the motion along the normals, and the second is the shift in the directions $X$ and $Y$. This equation has no solution in closed form. The figures solve it with the Runge-Kutta method of fourth order. Everything in \eqref{figsheet} and \eqref{figK} is exact, and the readings are these formulas evaluated and rounded to the digits shown.
+The first term is the motion along the normals, and the second is the shift in the directions $X$ and $Y$. The slider ``Shift'' multiplies the shift by $c$, equal to $0$, $0.5$, $1$ or $1.9$, which it calls zero, moderate, strong and longer than the lapse. This $c$ is a factor of the drawing and not the speed of light. The equation has no solution in closed form, and the figures solve it with the Runge-Kutta method of fourth order.

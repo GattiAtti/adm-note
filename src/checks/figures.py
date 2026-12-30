@@ -55,4 +55,7 @@ Rr, mm, dT, dp = symbols('R m dt dphi', positive=True); n_ = sqrt(1 - 2*mm/Rr); 
 Pi, KK, tr, D2, La, hh = symbols('Pi KK K D2 Lambda h'); Rb = Pi**2 + D2 + 2*La - tr**2 + KK; ok('waves: Rbar/2 - 2 Lambda = (Pi^2 + |D psi|^2 - K^2 + K_ij K^ij)/2 - Lambda', zero(Rb/2 - 2*La - ((Pi**2 + D2 - tr**2 + KK)/2 - La)))
 # collapse: lapse equation of the simulation, light rays
 tt = symbols('t', real=True); mf = Function('m', positive=True)(tt, r); NL = Function('N', positive=True)(tt, r); vv = sqrt(2*mf/r); gg = M([[-NL**2*(1 - vv**2), NL*vv], [NL*vv, 1]]); ok('collapse: light rays dR/dt = N (+-1 - v)', all(zero((M([[1, NL*(k - vv)]])*gg*M([1, NL*(k - vv)]))[0]) for k in (1, -1)))
+# normals: the difference of two unit timelike vectors at one event is tangent to the sheet up to second order in the angle between them
+et_, be_ = symbols('eta beta', real=True); nn = M([1, 0, 0]); WW = M([cosh(et_), sinh(et_)*cos(be_), sinh(et_)*sin(be_)]); dN = nn - WW; mk = lambda a, b: (a.T*eta*b)[0]
+ok('normals: for unit n and W, n.(n - W) = (n - W)^2/2 = cosh(eta) - 1, which has no term of first order', zero(mk(WW, WW) + 1) and zero(mk(nn, dN) - mk(dN, dN)/2) and zero(mk(nn, dN) - (cosh(et_) - 1)) and (cosh(et_) - 1).diff(et_).subs(et_, 0) == 0)
 print('ALL HOLD' if not bad else f'{len(bad)} FAILED'); raise SystemExit(bool(bad))

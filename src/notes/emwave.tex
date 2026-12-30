@@ -1,10 +1,11 @@
 \textbf{Drawn.} An exact solution of Maxwell's equations in empty space, in the gauge $\cs{A_0}=0$. The potential has one component, along the vertical direction $z$, and it depends on $t$ and $x$ only:
 \[\cx{A_z}=\tfrac{1+s}2F(x-t)+\tfrac{1-s}2F(x+t),\qquad F(x)=e^{-x^2/w^2},\quad w=0.75\]
-At $t=0$ this is $\cx{A_z}=F(x)$ for every $s$. The initial momentum is $\ct{\Pi_z}=\cx{\dot A_z}=-s\,F'(x)$, so the slider $s$ changes the momentum alone. The Gauss law holds because $\ct{\Pi^a}$ points along $z$ and does not depend on $z$. The magnetic field is horizontal:
+The first term is a hump that runs to the right, and the second is one that runs to the left. At $t=0$ this is $\cx{A_z}=F(x)$ for every $s$. The initial momentum is $\ct{\Pi_z}=\cx{\dot A_z}=-s\,F'(x)$, so the slider $s$ changes the momentum alone. The Gauss law holds because $\ct{\Pi^a}$ points along $z$ and does not depend on $z$. The magnetic field is horizontal:
 \[\cy{B_y}=-\partial_x\cx{A_z},\qquad\ct{E_z}=-\ct{\Pi_z}\]
+The dashed curve is the initial potential.
 
-The three lines lie side by side only to keep the arrows apart. The fields have the same value at all points with the same $x$. The arrow of a field with the value 1 has the length 1. The dashed curve is the initial potential.
+\textbf{A choice of the drawing.} The fields have the same value at all points with the same $x$. The three lines lie side by side only to keep the arrows apart. The arrow of a field with the value 1 has the length 1.
 
 \textbf{Readings.} The energy and the momentum belong to a column along $x$ with unit cross-section:
 \[\int dx\,\tfrac12\left(\ct{E_aE^a}+\cy{B_aB^a}\right)=\frac{1+s^2}2\,I,\qquad\int dx\,\epsilon^{xbc}\ct{E_b}\cy{B_c}=s\,I,\qquad I=\int dx\,F'^2=\frac1w\sqrt{\frac\pi2}\]
-They are added up anew from the fields at the time shown, with 1200 steps between $x=-8$ and $8$. For such smooth functions the error is far below the digits shown.
+The right sides are the exact values, and they do not depend on the time. The readings do not use them. They are added up anew from the fields at the time shown, with 1200 steps between $x=-8$ and $8$. For such smooth functions the error is far below the digits shown.
