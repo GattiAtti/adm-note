@@ -1,0 +1,9 @@
+\textbf{Free data.} On the torus $-\pi\leq x,y\leq\pi$ with $\ell=1$ and $8\pi G_N=1$ the wave is a sum of two packets, repeated periodically:
+\[\psi=\sum_{i=1,2}a_i\exp\!\left(-\frac{l_i^2}{2\sigma_i^2}-\frac{w_i^2}{2\tau_i^2}\right),\qquad\hat\Pi=-\sum_i\partial_{l_i}\psi_i+c^j\partial_j\psi\]
+Here $l_i$ and $w_i$ are coordinates along and across the direction of motion of packet $i$. The first term makes each packet move forwards. The two constants $c^j$ are chosen so that $\int\hat\Pi\,\partial_j\psi=0$. The total momentum has to vanish, because otherwise the momentum constraint has no solution on a torus. The slider multiplies both amplitudes $a_i$.
+
+\textbf{Solving the constraints} \eqref{conf}, on $128\times128$ points with derivatives from the Fourier transform. The equation for $W_i$ is linear and is solved by dividing by $-(k_x^2+k_y^2)$. The equation for $u$,
+\[2\partial^2u=2e^{2u}-e^{-2u}\left(\hat A_{ij}\hat A_{ij}+\hat\Pi^2\right)-|\partial\psi|^2\]
+is not linear and is solved with Newton's method. Both constraints then hold with an error below $10^{-6}$ at every point.
+
+\textbf{Drawn.} The heights are $1.1\,\psi$, $0.3\,\hat\Pi$ and $3\,(u-\bar u)$ with the mean value $\bar u$. The bars have the directions with $K_{ij}v^j=k\,h_{ij}v^j$ and $h_{ij}v^iv^j=1$, and extend $0.42\,|k|$ to either side, measured in $h_{ij}$. Every second grid point is drawn.

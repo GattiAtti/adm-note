@@ -12,9 +12,9 @@ UP = np.array([0, 0, .015])
 
 def dots(P, col, size, sym='circle'):
     P = np.atleast_2d(P)
-    return dict(type='scatter3d', mode='markers', x=R4(P[:, 0]), y=R4(P[:, 1]), z=R4(P[:, 2]), hoverinfo='skip', showlegend=False,
-                marker=dict(size=size, color=col, symbol=sym, line=dict(width=0)))
-def patch(X): return surf(X, AMB, 1., lighting=dict(ambient=.95, diffuse=.1, specular=0, roughness=1, fresnel=0))
+    return dict(type='scatter3d', mode='markers', x=R4(P[:, 0]), y=R4(P[:, 1]), z=R4(P[:, 2]), 
+                marker=dict(size=size, color=col, symbol=sym))
+def patch(X): return surf(X, AMB, 1., matt=1)
 def disc(f, x0, y0, eps, a0=0, a1=2*pi, rmax=None):
     a = np.linspace(a0, a1, 61)[None]; s = np.linspace(0, 1, 9)[:, None]
     r = np.full_like(a, eps) if rmax is None else np.minimum(eps, rmax(a))
@@ -56,7 +56,7 @@ def planes(half):
     M = 2.6; A, Rr = np.meshgrid(np.linspace(-pi/2 if half else 0, pi/2 if half else 2*pi, 97), np.linspace(0, M, 60), indexing='ij')
     x, y = Rr*cs(A), Rr*sn(A); G = wavy(x, y)
     fade = surf(G, None, .95, surfacecolor=R4(np.clip((Rr - 1.2)/(M - 1.3), 0, 1)), cmin=0, cmax=1, colorscale=[[0, PUR], [.5, '#C5C1F0'], [1, '#FFFFFF']])
-    fade['lighting'] = dict(ambient=.95, diffuse=.15, specular=0, roughness=1, fresnel=0)
+    fade['matt'] = 1
     tr = [fade]; u = np.linspace(-1.7, 1.7, 60)
     for c in np.arange(-1.6, 1.7, .4):
         w = np.sqrt(max(0, 1.95**2 - c*c)); g = np.linspace(-w, w, 60); tr.append(lines([wavy(c + 0*g, g) + UP/2] if (c >= 0 or not half) else [wavy(0*g[:2], g[:2])], '#8B84D6', 1.5))

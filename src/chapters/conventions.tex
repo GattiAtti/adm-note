@@ -44,3 +44,27 @@ $\sqrt g$ & short for $\sqrt{|\det g_{\alpha\beta}|}$, and likewise $\sqrt h$, $
 \item The Einstein-Hilbert action is $\int d^4x\,\sqrt g\,R$, without the factor $1/16\pi G_N$ unless it is written.
 \item A label such as ``Blau (21.16)'' next to an equation is its number in Matthias Blau's \emph{Lecture Notes on General Relativity}.
 \end{itemize}
+
+\section{The space-time of the curved figures}
+
+Most figures of \chapref{slices} to \chapref{boundaries} show one and the same curved space-time, cut into the same family of sheets. It has two dimensions of space, so that it can be drawn. Under each figure, ``The mathematics of this figure'' says what is computed there and how; this section holds what these notes share. You need it only if you want to check a figure.
+
+The metric is the flat one times a positive factor. Such a factor does not change the light cones, so light rays run at 45 degrees in the drawing:
+\begin{equation}\label{eq:figmetric}
+ds^2=\Omega^2\left(-dT^2+dX^2+dY^2\right),\qquad\Omega=1+0.6\,e^{-[(X+0.2)^2+(Y-0.1)^2]/1.8}
+\end{equation}
+The sheet $\Sigma_t$ is the surface $T=F(t,X,Y)$, which changes gradually from one hill to a hill beside a hollow:
+\[F=t+\left(1-\tfrac t{2.6}\right)0.55\,e^{-[(X-0.5)^2+(Y-0.2)^2]/1.1}+\tfrac t{2.6}\left(0.5\,e^{-[(X+0.5)^2+(Y-0.4)^2]}-0.4\,e^{-[(X-0.7)^2+(Y+0.6)^2]/0.9}\right)\]
+With $F_a=\partial F/\partial X^a$ for $X^a=(X,Y)$, with $\dot F=\partial F/\partial t$ and $\sigma=\sqrt{1-F_1^2-F_2^2}$, the embedding gives the normal in the components $(T,X,Y)$, the lapse and the geometry of the sheet:
+\begin{equation}\label{eq:figsheet}
+\cn{N^\alpha}=\frac{(1,F_1,F_2)}{\Omega\,\sigma},\qquad\cn{N}=\frac{\Omega\,\dot F}\sigma,\qquad h_{ab}=\Omega^2(\delta_{ab}-F_aF_b)
+\end{equation}
+\begin{equation}\label{eq:figK}
+K_{ab}=\frac{\Omega\,\partial_a\partial_bF}\sigma+h_{ab}\,\frac{F_1\,\partial_1\Omega+F_2\,\partial_2\Omega}{\Omega^2\,\sigma}
+\end{equation}
+
+The labels $y^a$ agree with $(X,Y)$ on the sheet $t=0.5$. From there they are carried along with a shift that the slider multiplies by $c$, equal to $0$, $0.5$, $1$ or $1.9$:
+\begin{equation}\label{eq:figlabels}
+\frac{dX^a}{dt}=\frac{\dot F\,F_a}{\sigma^2}+\cs{\beta^a},\qquad\cs{\beta^a}=c\,(0.5-0.12\,Y,\;0.38+0.12\,X)
+\end{equation}
+The first term is the motion along the normals, and the second is the shift in the directions $X$ and $Y$. This equation has no solution in closed form. The figures solve it with the Runge-Kutta method of fourth order. Everything in \eqref{figsheet} and \eqref{figK} is exact, and the readings are these formulas evaluated and rounded to the digits shown.

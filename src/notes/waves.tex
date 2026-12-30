@@ -1,0 +1,14 @@
+\textbf{Unknowns.} The three components of $h_{ij}$, the three of $K_{ij}$, the field $\psi$ and $\Pi$, on a torus with $\ell=1$ and $8\pi G_N=1$. The shift is zero. The data on the first sheet are those of \figref{wavedata}, with two more choices on the sliders.
+
+\textbf{Evolution.}
+\[\partial_th_{ij}=2NK_{ij},\qquad\partial_t\psi=N\Pi,\qquad\partial_t\Pi=\bar\nabla_i(N\bar\nabla^i\psi)-NK\Pi\]
+\[\partial_tK_{ij}=\bar\nabla_i\bar\nabla_jN-N\left(\bar R_{ij}+KK_{ij}-2K_{ik}K^k{}_j-\partial_i\psi\,\partial_j\psi-2\Lambda h_{ij}\right)\]
+In two dimensions $\bar R_{ij}=\tfrac12\bar R\,h_{ij}$, and $\bar R$ is replaced with the help of the Hamiltonian constraint by $\Pi^2+|\bar\nabla\psi|^2+2\Lambda-K^2+K_{ij}K^{ij}$.
+
+\textbf{The lapse} solves \eqref{cmc} at every step, with the right-hand side constant over the sheet and fixed by the condition that the mean of $\cn{N}$ over the area is 1.
+
+\textbf{Method.} Differences of fourth order in space, Runge-Kutta steps of fourth order in time, and a small damping of the shortest waves. The lapse is found by the method of conjugate gradients. The run goes forwards and backwards from the first sheet and stops at $|K|=10$.
+
+\textbf{Accuracy.} The constraints are not enforced after the start, so they measure the error. The lower right chart shows the largest violation at any point, divided by $2\rho_{\max}+2$ with the largest matter density $\rho_{\max}$ on the sheet. On the coarse grid it is one to three per cent for the initial setting, and the finer grid lowers it.
+
+\textbf{Drawn.} Left: every sheet is drawn flat, with the size and shape of the mean metric. The colour is $\psi$, or $\rho$ relative to its mean value, or $|\bar\nabla\psi|^2-\Pi^2$, which is the curvature scalar of space-time without its constant part $6\Lambda$. Right: the height is a multiple of the logarithm of $\sqrt h$ relative to its mean value.

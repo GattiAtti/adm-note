@@ -1,0 +1,11 @@
+\textbf{Drawn.} The sheets $t=0$, $1.3$ and $2.6$, and more lightly two in between, of the space-time \eqref{figmetric}. The edge of $\Sigma_i$ is nearly a circle with the radius $R$ of the slider:
+\[r(\varphi)=R\left[1+w\cos(3\varphi+0.5)+\tfrac12w\sin2\varphi\right],\qquad w=0.13\,e^{1.4-R}\]
+Every point of it moves along the normals, so the wall is orthogonal to the sheets. The motion is \eqref{figlabels} without shift, solved for 128 points in 160 Runge-Kutta steps.
+
+\textbf{The normal of the wall} is the unit vector with $r_\alpha\cn{N^\alpha}=0$ and $r_\alpha\partial_\varphi x^\alpha=0$ that points outwards. The derivatives with respect to $\varphi$ are taken with the Fourier transform, those along $\cn{N^\alpha}$ with differences of second order.
+
+\textbf{The colour} is one of the three terms of \eqref{ghy}. They are computed first for the flat metric, marked by a circle, and then converted:
+\[k_S=\frac{\mathring k_S+\mathring r^\alpha\partial_\alpha\ln\Omega}\Omega,\qquad r_\alpha\cn{N^\beta}\nabla_\beta\cn{N^\alpha}=\frac{\mathring r_\alpha\mathring a^\alpha+\mathring r^\alpha\partial_\alpha\ln\Omega}\Omega\]
+with $\mathring a^\alpha=\mathring N^\beta\partial_\beta\mathring N^\alpha$. The full term is the sum. Values beyond $\pm1.5$ have the colour of $\pm1.5$. For the three smallest walls $k_S$ goes beyond.
+
+\textbf{Accuracy.} The acceleration must equal the derivative of $\ln N$ along $r^\alpha$. It does so within $0.0002$, and within $0.008$ for the smallest wall. The integral of $\mathring k_S$ fulfils the Gauss-Bonnet theorem on three sheets within $2\cdot10^{-6}$. Both errors are too small to be seen in the colours.

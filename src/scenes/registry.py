@@ -10,8 +10,8 @@ def choice(fn, id, label, values, init=0, cam=None, kind='range', **k): return l
 def bend():                                                              # stream of normals and of d/dt through curved sheets
     c = 1.; s = adm.Scene(); tr = []; ts = (0, .85, 1.7, 2.55); u = np.linspace(-1.9, 1.9, 45); X, Y = np.meshgrid(u, u, indexing='ij'); m = 1.
     for k, t in enumerate(ts):
-        G = admgeo.lift(t, np.array([X, Y])); s.add(W.surf(G, None, .72, surfacecolor=W.R4(admgeo.trK(t, X, Y)), cmin=-m, cmax=m, showscale=k == 0,
-            colorscale=[[0, '#185FA5'], [.25, '#85B7EB'], [.5, '#F3F1EC'], [.75, '#F0997B'], [1, '#993C1D']], colorbar=dict(thickness=12, len=.5, x=.97, y=.45, tickfont=dict(size=13, family='LM, serif'), tickvals=[-1, -.5, 0, .5, 1], ticktext=['≤ −1', '−0.5', '0', '0.5', '≥ 1'])))
+        G = admgeo.lift(t, np.array([X, Y])); s.add(W.surf(G, None, .72, surfacecolor=W.R4(admgeo.trK(t, X, Y)), cmin=-m, cmax=m, 
+            colorscale=[[0, '#185FA5'], [.25, '#85B7EB'], [.5, '#F3F1EC'], [.75, '#F0997B'], [1, '#993C1D']], **(dict(bar=[[-1, '≤ −1'], [-.5, '−0.5'], [0, '0'], [.5, '0.5'], [1, '≥ 1']]) if k == 0 else {})))
         s.add(W.lines([G[0], G[-1], G[:, 0], G[:, -1]], adm.GR, 4)); s.L(f'S{k}', G[-1, 12], r'\Sigma_{t_%d}' % k, 24, 10)
     for a in (-.95, 0, .85):
         for b in (-.95, 0, .85):
@@ -23,12 +23,10 @@ def wall():
     R = [1.4, 1.7, 2.0, 2.4, 2.8, 3.2]; fr = []
     for r in R:
         s, tot, w = W.scene1(r)
-        for t in s['traces']:
-            if t.get('meta') == 'wall': t.pop('cmid'); t.update(cmin=-1.5, cmax=1.5); t['colorbar'].update(tickfont=dict(size=13, family='LM, serif'), ticktext=['≤ −1.5', '−1', '−0.5', '0', '0.5', '1', '≥ 1.5'])
         T = dict(N=(r'\cn{N^\alpha}', [-14, -14]), N2=(r'\cn{N^\alpha}', [0, -14]), r=(r'r^\alpha', [14, 14]), Sf=(r'\Sigma_f', [0, 0]), Si=(r'\Sigma_i', [0, 0]), St=(r'S_t=\partial\Sigma_t', [0, 0]), B=('B', [0, 0]))
         fr.append(dict(traces=s['traces'], labels={k: dict(p=v, t=T[k][0], d=T[k][1]) for k, v in s['labels'].items()}, colours=[s['col']['tot'], s['col']['ra'], s['col']['kS']], num=[]))
     return dict(cam=[1.15, -1.35, .68], frames=fr, controls=[dict(id='R', kind='range', label='Size of the wall', values=['%.1f' % r for r in R], init=2),
-        dict(id='q', kind='choice', label='Colour', values=[r'$\nabla_\alpha r^\alpha$', r'$r_\alpha N^\beta\nabla_\beta N^\alpha$', r'$k_S$'], init=0, target='wall', prop='colour'), dict(id='hide', kind='check', label='Hide the wall', init=0, target='wall', prop='hide')], refit=1)
+        dict(id='q', kind='choice', label='Colour', values=[r'$\nabla_\alpha r^\alpha$', r'$r_\alpha N^\beta\nabla_\beta N^\alpha$', r'$k_S$'], init=0, target='wall', prop='colour'), dict(id='hide', kind='check', label='Hide the wall', init=0, target='wall', prop='hide')], refit=1, split=1)
 def speeds():
     s = W.scene2(); T = dict(v0=r'\nu=0', v1=r'0<\nu<N', v2=r'\nu=N', v3=r'\nu>N', n=r'n^\alpha', Nn=r'\cn{N^\alpha}', Sig0=r'\Sigma_i', Sig1=r'\Sigma_f')
     return dict(controls=[], cam=[1.35, -1.0, .8], frames=[dict(traces=s['traces'], labels={k: dict(p=v, t=T[k], d=dict(n=[14, 14], Nn=[-14, -14]).get(k, [0, 0])) for k, v in s['labels'].items()}, num=[])])

@@ -1,0 +1,11 @@
+\textbf{The sheets} are $T=t+f(X,Y)$ in flat space-time, with $f=0.55\,e^{-(X^2+Y^2)/1.3}$. The old labels are $y^a=(X,Y)$.
+
+\textbf{The curves of fixed label} start at $y^a=y'^a$ on $\Sigma_0$ and follow
+\[\frac{dy^a}{dt}\Big|_{y'}=c^a(y)\]
+In the four diagrams, in reading order,
+\[c^a=0,\qquad c^a=\frac{f_a}{1-|\partial f|^2},\qquad c^a=0.55\,(-y^2,\,y^1),\qquad c^a=(0.35,\,0.22)\]
+with $f_a=\partial f/\partial y^a$. The second choice follows the normals. The first and the last have the solution $y^a=y'^a+c^a t$, and the third is a rotation by the angle $0.55\,t$. All four are computed in the same way, with 32 Runge-Kutta steps and straight pieces in between.
+
+\textbf{The shift} at $p$, as in \eqref{relabel}, and its length are
+\[\cs{N'}=\left(c^a-\frac{f_a}{1-|\partial f|^2}\right)\ce{E_a},\qquad|\cs{N'}|=\sqrt{h_{ab}\cs{N'^aN'^b}},\qquad h_{ab}=\delta_{ab}-f_af_b\]
+As a vector it does not depend on the labels used to write it. The lapse $\cn{N}=1/\sqrt{1-|\partial f|^2}$ at a given event is the same in all four diagrams.

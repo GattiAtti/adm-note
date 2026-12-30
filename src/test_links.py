@@ -23,11 +23,10 @@ for f in O.rglob('*'):
     if f.is_dir() or {'.cache', '__pycache__', '.git'} & set(f.parts): continue
     if f.is_symlink(): bad.append(f'{f.relative_to(O)}: is a link to another file'); continue
     raw = f.read_bytes(); t = raw.decode('utf-8', 'replace'); low = t.lower()
-    if f.name != 'plotly.min.js':
-        if any(w in low or w in f.name.lower() for w in words): bad.append(f'{f.relative_to(O)}: contains a name of this computer or its user')
-        if re.search(r'(/home/|/Users/|C:\\Users\\)\w', t) and f.name != 'test_links.py': bad.append(f'{f.relative_to(O)}: contains a home folder')
-        if f.name != 'THIRD-PARTY.md' and re.search(r'\b[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b(?![(\[]|\.\w)', re.sub(r'base64,[\w+/=]+', '', t)): bad.append(f'{f.relative_to(O)}: contains an e-mail address')
-    if f.name != 'plotly.min.js' and f.suffix in ('.html', '.js', '.css', '.py'):
+    if any(w in low or w in f.name.lower() for w in words): bad.append(f'{f.relative_to(O)}: contains a name of this computer or its user')
+    if re.search(r'(/home/|/Users/|C:\\Users\\)\w', t) and f.name != 'test_links.py': bad.append(f'{f.relative_to(O)}: contains a home folder')
+    if f.name != 'THIRD-PARTY.md' and re.search(r'\b[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b(?![(\[]|\.\w)', re.sub(r'base64,[\w+/=]+', '', t)): bad.append(f'{f.relative_to(O)}: contains an e-mail address')
+    if f.suffix in ('.html', '.js', '.css', '.py'):
         for u in re.findall(r'(?:src|href)=["\'](https?://[^"\']+)|url\((https?://[^)]+)|@import[^;]+|fetch\([^)]*\)', re.sub(r'<a rel="license"[^>]*>', '', t)):
             if any(u): bad.append(f'{f.relative_to(O)}: loads from the network')
         if re.search(r'\.\./\.\./(outputs|context)|outputs/', t) and f.name != 'test_links.py': bad.append(f'{f.relative_to(O)}: refers to files outside the note')

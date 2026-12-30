@@ -84,49 +84,34 @@ def check(w):
           f"|r.a - r.dlog(lapse)|<={abs(w['ra0'] - dl).max():.1e}  Gauss-Bonnet<={gb:.1e}  "
           f"kS in [{w['kS'].min():.2f},{w['kS'].max():.2f}]  r.a in [{w['ra'].min():.2f},{w['ra'].max():.2f}]")
 
-# ---------- triangle meshes ----------
+# ---------- arrows, cones and triangle meshes: arrows and cones are stored by their defining vectors and built in the page (gl.js) ----------
 class Mesh:
-    def __init__(s): s.v, s.f = [], []
+    def __init__(s): s.a, s.k, s.v, s.f = [], [], [], []
     def add(s, v, f):
         n = sum(len(q) for q in s.v)
         s.v.append(np.asarray(v, float)); s.f.append(np.asarray(f) + n)
-    def arrow(s, p, d, L, rad=.022, m=14):
-        d = np.asarray(d, float)*L; l = np.linalg.norm(d); e = d/l
-        u = np.cross(e, [1, 0, 0] if abs(e[0]) < .8 else [0, 1, 0]); u /= np.linalg.norm(u); q = np.cross(e, u)
-        a = 2*np.pi*np.arange(m)/m; c = np.outer(np.cos(a), u) + np.outer(np.sin(a), q)
-        hd = min(.16, .4*l)
-        v = np.vstack([p + rad*c, p + e*(l - hd) + rad*c, p + e*(l - hd) + 2.7*rad*c, [p + d]])
-        f = []
-        for i in range(m):
-            j = (i + 1) % m
-            for k in (0, m): f += [[k + i, k + j, k + m + i], [k + j, k + m + j, k + m + i]]
-            f.append([2*m + i, 2*m + j, 3*m])
-        s.add(v, f); return p + d
-    def cone(s, p, h, m=48):
-        a = 2*np.pi*np.arange(m)/m
-        s.add(np.vstack([[p], np.asarray(p) + h*np.stack([np.cos(a), np.sin(a), 1 + 0*a], -1)]),
-              [[0, i + 1, (i + 1) % m + 1] for i in range(m)])
+    def arrow(s, p, d, L, rad=.022):
+        p, d = np.asarray(p, float), np.asarray(d, float)*L; s.a.append([*R6(p), *R6(d), rad, round(float(min(.16, .4*np.linalg.norm(d))), 6)]); return p + d
+    def cone(s, p, h): s.k.append([*R6(p), h])
     def trace(s, col, op=1, **k):
-        v, f = np.vstack(s.v), np.vstack(s.f)
-        return dict(type='mesh3d', x=R4(v[:, 0]), y=R4(v[:, 1]), z=R4(v[:, 2]), i=f[:, 0].tolist(), j=f[:, 1].tolist(),
-                    k=f[:, 2].tolist(), color=col, opacity=op, hoverinfo='skip', lighting=LIGHT, lightposition=LPOS, **k)
+        t = dict(type='mesh3d', color=col, opacity=op, **k)
+        if s.a: t['a'] = s.a
+        if s.k: t['k'] = s.k
+        if s.v: v = np.vstack(s.v); t.update(x=R6(v[:, 0]), y=R6(v[:, 1]), z=R6(v[:, 2]), f=np.vstack(s.f).tolist())
+        return t
 
+R6 = lambda a: np.round(np.asarray(a, float), 6).tolist()
 R4 = lambda a: np.round(np.asarray(a, float), 4).tolist()
-LIGHT = dict(ambient=.55, diffuse=.75, specular=.25, roughness=.45, fresnel=.15)
-LPOS = dict(x=4000, y=-6000, z=9000)
 PUR, COR, AMB, BLU = '#7F77DD', '#D85A30', '#EF9F27', '#378ADD'
 
 def surf(X, col=None, op=1, **k):
-    d = dict(type='surface', x=R4(X[..., 0]), y=R4(X[..., 1]), z=R4(X[..., 2]), opacity=op, showscale=False,
-             hoverinfo='skip', lighting=LIGHT, lightposition=LPOS, contours=dict(x=dict(highlight=False), y=dict(highlight=False), z=dict(highlight=False)))
-    if col: d.update(colorscale=[[0, col], [1, col]], surfacecolor=np.zeros(X.shape[:2]).tolist(), cmin=0, cmax=1)
+    d = dict(type='surface', x=R4(X[..., 0]), y=R4(X[..., 1]), z=R4(X[..., 2]), opacity=op, color=col)
     d.update(k); return d
 
 def lines(curves, col, w):
     P = np.vstack([np.vstack([c, [[np.nan]*3]]) for c in curves])
     q = lambda a: [None if np.isnan(v) else round(float(v), 4) for v in a]
-    return dict(type='scatter3d', mode='lines', x=q(P[:, 0]), y=q(P[:, 1]), z=q(P[:, 2]), line=dict(color=col, width=w),
-                hoverinfo='skip', showlegend=False)
+    return dict(type='scatter3d', mode='lines', x=q(P[:, 0]), y=q(P[:, 1]), z=q(P[:, 2]), line=dict(color=col, width=w))
 
 close = lambda X: np.concatenate([X, X[..., :1, :]], axis=-2)
 
@@ -146,9 +131,9 @@ def scene1(R):
     W = close(X[::4]); cl = lambda a: np.concatenate([a[::4], a[::4, :1]], 1)
     tot = w['kS'] + w['ra']
     col = {'tot': R4(cl(tot)), 'ra': R4(cl(w['ra'])), 'kS': R4(cl(w['kS']))}
-    tr.append(surf(W, None, .5, surfacecolor=col['tot'], showscale=True, meta='wall', cmid=0,
+    tr.append(surf(W, None, .5, surfacecolor=col['tot'], meta='wall', cmin=-1.5, cmax=1.5,
               colorscale=[[0, '#185FA5'], [.25, '#85B7EB'], [.5, '#F3F1EC'], [.75, '#F0997B'], [1, '#993C1D']],
-              colorbar=dict(thickness=14, len=.55, x=.98, y=.45, tickfont=dict(size=12), tickvals=[-1.5, -1, -.5, 0, .5, 1, 1.5], ticktext=['≤ -1.5', '-1', '-0.5', '0', '0.5', '1', '≥ 1.5'])))
+              bar=[[-1.5, '≤ −1.5'], [-1, '−1'], [-.5, '−0.5'], [0, '0'], [.5, '0.5'], [1, '1'], [1.5, '≥ 1.5']]))
     tr.append(lines([X[:, j] for j in range(0, NP, 8)], '#993C1D', 2))
     tr.append(lines([close(X[i]) for i in (0, NT//2, NT)], COR, 7))
     tr.append(lines([close(X[i]) for i in (NT//4, 3*NT//4)], COR, 3))

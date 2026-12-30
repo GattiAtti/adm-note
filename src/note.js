@@ -1,24 +1,39 @@
-/* Runtime of the figures.  A scene file calls SCENE(name, formulas, scene).
-   scene = {controls, cam, frames}         frames computed beforehand, or
+/* Runtime of the figures.  A scene file calls SCENE(name, formulas, scene, letter shapes).
+   scene = {controls, cam, frames, T}      frames computed beforehand (packed by pack.py), or
            {controls, cam, box, frame(v)}  frame computed here from the control values v.
-   A frame is {traces, labels: {k: {p:[x,y,z], t:formula, d:[dx,dy]}}, num: [[formula, text], ...]}.
-   A scene with panels: [title, ...] shows several diagrams side by side; its frame is {panels: [frame, ...], num}, and all diagrams share the controls and the camera. */
+   A frame is {traces, labels: {k: {p:[x,y,z], t:formula, d:[dx,dy]}}, num: [[formula, text], ...]}; the traces are explained in gl.js, which draws them.
+   A scene with panels: [title, ...] shows several diagrams side by side; its frame is {panels: [frame, ...], num}, and all diagrams share the controls and the camera.
+   A scene with parts = n keeps the frames of each value of its first control in a file of its own, name-0.js, name-1.js, ..., which is loaded when the value is chosen. */
 (() => {
-const S = {}, wait = {}, F = {}, figs = [];
-const LI = {ambient: .55, diffuse: .75, specular: .25, roughness: .45, fresnel: .15}, LP = {x: 4000, y: -6000, z: 9000};
+const S = {}, wait = {}, F = {}, figs = [], files = {};
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e };
-window.SCENE = (n, tex, s) => { Object.assign(F, tex); S[n] = s; wait[n]?.() };
-const script = src => new Promise((ok, no) => { const e = el('script'); e.src = src; e.onload = ok; e.onerror = () => no(new Error('cannot load ' + src)); document.head.append(e) });
-let plotly; const needPlotly = () => plotly ||= script('assets/plotly.min.js');
-const need = n => S[n] ? Promise.resolve() : (wait['p' + n] ||= new Promise((ok, no) => { wait[n] = ok; script('scenes/' + n + '.js').catch(no) }));
+let ink; const shapes = g => { if (!ink) { const s = el('div', '', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>').firstChild; document.body.append(s); ink = s.firstChild } for (const [k, d] of Object.entries(g || {})) if (!document.getElementById(k)) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.id = k; p.setAttribute('d', d); ink.append(p) } };
+window.SCENE = (n, tex, s, g) => { shapes(g); Object.assign(F, tex); S[n] = s };
+window.PART = (n, i, s) => { const o = S[n]; o.part[i] = s };
+const script = src => files[src] ||= new Promise((ok, no) => { const e = el('script'); e.src = src; e.onload = ok; e.onerror = () => { delete files[src]; no(new Error('cannot load ' + src)) }; document.head.append(e) });
+const need = n => script('scenes/' + n + '.js');
 function math(k) { const [vb, w, h, d, inner, alt] = F[k], s = el('span', 'mm', `<svg class="m" role="img" viewBox="${vb}" style="width:${w}em;height:${h + d}em;vertical-align:${-d}em">${inner}</svg>`); s.firstChild.setAttribute('aria-label', alt); return s }
 const fillMath = e => { e.querySelectorAll('i[data-m]').forEach(i => i.replaceWith(math(i.dataset.m))); return e };
 
-/* ---- linear algebra for the camera and the labels ---- */
-const mul = (m, w) => [0, 1, 2, 3].map(i => m[i] * w[0] + m[4 + i] * w[1] + m[8 + i] * w[2] + m[12 + i] * w[3]);
+/* ---- unpacking the models computed beforehand: the inverse of pack.py ---- */
+const AT = new Int16Array(128).fill(-1); { let n = 0; for (let c = 35; c < 127; c++) if (!'\\<`$&'.includes(String.fromCharCode(c))) AT[c] = n++ } const LOW = 64, HIGH = 87 - LOW;
+function block(t, r, c) {
+  const a = new Int32Array(r * c), p = +t[0], q = +t[1]; let n = 0, hi = -1; for (let i = 2; i < t.length; i++) { const k = AT[t.charCodeAt(i)]; if (k >= LOW) hi = (hi + 1) * HIGH + k - LOW; else { const v = (hi + 1) * LOW + k; hi = -1; a[n++] = v & 1 ? -(v + 1) / 2 : v / 2 } }
+  for (let s = 0; s < q; s++) for (let i = 0; i < r; i++) for (let j = 1; j < c; j++) a[i * c + j] += a[i * c + j - 1];
+  for (let s = 0; s < p; s++) for (let i = c; i < r * c; i++) a[i] += a[i - c];
+  return Float64Array.from(a, v => v / 1e4) }
+function open(t) {
+  if (t.type == 'mesh3d') return ADMGL.solid(t); if (t.type == 'surface') { const [r, c] = t.n, o = {...t}; for (const k of 'xyz') o[k] = block(t[k], r, c); if (t.c) o.surfacecolor = block(t.c, r, c); return o }
+  const o = {...t}, L = t.l || Array(t.n[0]).fill(t.n[1]), all = L.reduce((a, b) => a + b, 0); if (t.mode == 'markers') { for (const k of 'xyz') o[k] = block(t[k], 1, all); return o }
+  for (const k of 'xyz') { const a = t.l ? block(t[k], 1, all) : block(t[k], ...t.n), b = new Float64Array(all + L.length).fill(NaN); let i = 0, j = 0; for (const n of L) { b.set(a.subarray(i, i + n), j); i += n; j += n + 1 } o[k] = b } return o }
+function unpack(s, f) { if (f.ready) return f; s.done ||= []; f.traces = f.traces.map(i => s.done[i] ||= open(s.T[i])); if (f.colours) { const w = f.traces.find(t => t.meta); f.colours = f.colours.map(c => block(c, ...w.n)) } f.ready = 1; return f }
+
+window.unpackFrame = unpack;                                              // for test_page.js
+
+/* ---- the camera ---- */
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => a.map(x => x / Math.hypot(...a));
 const flat = a => Array.isArray(a[0]) ? a.flat() : a;
-function points(fr) { const r = []; for (const t of fr.panels ? fr.panels.flatMap(p => p.traces) : fr.traces) { const x = flat(t.x), y = flat(t.y), z = flat(t.z), k = Math.max(1, x.length / 150 | 0); for (let i = 0; i < x.length; i += k) if (x[i] != null) r.push([x[i], y[i], z[i]]) } return r }
+function points(fr) { const r = []; for (let t of fr.panels ? fr.panels.flatMap(p => p.traces) : fr.traces) { const x = flat(t.x), y = flat(t.y), z = flat(t.z), k = Math.max(1, x.length / 150 | 0); for (let i = 0; i < x.length; i += k) if (x[i] != null && x[i] === x[i]) r.push([x[i], y[i], z[i]]) } return r }
 function boxOf(p) { const b = [[1e9, -1e9], [1e9, -1e9], [1e9, -1e9]]; for (const q of p) for (let k = 0; k < 3; k++) { b[k][0] = Math.min(b[k][0], q[k]); b[k][1] = Math.max(b[k][1], q[k]) } return b.map(([l, m]) => [l - .03, m + .03]) }
 /* smallest distance along the chosen direction at which every point lies in the pane */
 function fit(pts, box, dir, w, h) {
@@ -29,19 +44,18 @@ function fit(pts, box, dir, w, h) {
   const x = span(0, hi), y = span(1, hi), c = [0, 1, 2].map(k => r[k] * (x[0] + x[1]) / 2 + u[k] * (y[0] + y[1]) / 2), e = c.map((v, k) => v + b[k] * hi), O = a => ({x: a[0], y: a[1], z: a[2]}); return {eye: O(e), center: O(c)} }
 
 class Fig {
-  constructor(e) { this.e = e; this.name = e.dataset.scene; this.stage = e.querySelector('.stage'); this.views = [{gd: e.querySelector('.plot'), ov: e.querySelector('.ov'), im: [], key: ''}]; this.act = 0; this.state = 'idle' }
-  fresh() { this.views.forEach(w => w.key = '') }
+  constructor(e) { this.e = e; this.name = e.dataset.scene; this.stage = e.querySelector('.stage'); const c = el('canvas', 'plot'); this.stage.prepend(c); this.views = [this.pane(c, e.querySelector('.ov'))]; this.state = 'idle' }
+  pane(c, ov, num) { return {c, ov, num, im: [], gl: ADMGL.view(c)} }
   async open() {
-    if (this.state != 'idle') return; this.state = 'loading';
-    try { await Promise.all([needPlotly(), need(this.name)]) } catch (x) { this.fail(x.message); return }
-    if (!this.s) this.build();
-    this.e.querySelector('.wait')?.remove(); this.state = 'open';
-    try { await this.draw(true) } catch (x) { this.fail(x.message) } }
+    if (this.state == 'open' && this.asleep) { this.asleep = 0; this.paint(); return } if (this.state != 'idle') return; this.state = 'loading';
+    try { await need(this.name); if (!this.s) this.build(); if (this.s.parts) await this.part(); this.e.querySelector('.wait')?.remove(); this.state = 'open'; this.draw(true) } catch (x) { this.fail(x.message) } }
   fail(m) { this.state = 'failed'; const w = this.e.querySelector('.wait') || this.stage.appendChild(el('p', 'wait')); w.textContent = 'This model could not be shown: ' + m }
-  close() { if (this.state != 'open') return; for (const w of this.views) { Plotly.purge(w.gd); w.ov.replaceChildren(); w.im = []; w.key = '' } this.state = 'idle' }
+  /* far from the screen: give the memory of the graphics card and of the picture back */
+  sleep() { if (this.state != 'open' || this.asleep) return; this.asleep = 1; for (const w of this.views) { w.gl.release(); w.c.width = w.c.height = 1 } }
+  part() { const i = this.v[this.s.controls[0].id]; return this.s.part[i] ? null : script(`scenes/${this.name}-${i}.js`) }
   build() {
-    const s = this.s = S[this.name], c = this.e.querySelector('.ctl'); this.v = {}; this.pre = !s.frame;
-    if (s.panels) { this.stage.classList.add('multi'); this.stage.replaceChildren(); this.views = s.panels.map((t, i) => { const c = el('div', 'cell'), a = el('div', 'pane'), w = {gd: el('div', 'plot'), ov: el('div', 'ov'), num: el('div', 'pnum'), im: [], key: ''}; a.append(w.gd, w.ov); c.append(fillMath(el('p', 'ph', t)), a, w.num); c.addEventListener('pointerdown', () => this.act = i, true); this.stage.append(c); return w }) }
+    const s = this.s = S[this.name], c = this.e.querySelector('.ctl'); this.v = {}; this.pre = !s.frame; if (s.parts) s.part ||= [];
+    if (s.panels) { this.stage.classList.add('multi'); this.stage.replaceChildren(); this.views = s.panels.map(t => { const c = el('div', 'cell'), a = el('div', 'pane'), w = this.pane(el('canvas', 'plot'), el('div', 'ov'), el('div', 'pnum')); a.append(w.c, w.ov); c.append(fillMath(el('p', 'ph', t)), a, w.num); this.stage.append(c); return w }) }
     for (const q of s.controls || []) {
       this.v[q.id] = q.init; const id = this.name + '-' + q.id, w = el('div', 'c');
       if (q.kind == 'choice') { w.setAttribute('role', 'group'); w.append(fillMath(el('span', 'l', q.label))); q.values.forEach((t, i) => { const b = fillMath(el('button', '', t)); b.type = 'button'; b.setAttribute('aria-pressed', i == q.init); b.onclick = () => { this.v[q.id] = i; w.querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-pressed', j == i)); this.draw(!!q.refit) }; w.append(b) }) }
@@ -53,51 +67,55 @@ class Fig {
           p.onclick = () => { if (run) return stop(); const v0 = +b.value >= q.max ? q.min : +b.value, id = run = Math.random() + 1; p.textContent = 'Pause'; const t = performance.now(); go(t, v0, id)(t) }; b.addEventListener('pointerdown', stop); w.append(p) } }
       if (q.only) w.dataset.only = JSON.stringify(q.only); c.append(w) }
     const t = el('div', 'c tools'); for (const [n, f] of [['Reset view', () => this.view()], ['Zoom in', () => this.zoom(.8)], ['Zoom out', () => this.zoom(1.25)], ['Enlarge', x => this.big(x.currentTarget)]]) { const b = el('button', '', n); b.type = 'button'; b.onclick = f; t.append(b) } c.append(t);
-    this.stage.addEventListener('pointerdown', () => this.touched = true);
-    /* no hover search in the models: it is not used, slows them down, and can fail while a model is being replaced */
-    for (const n of ['mousemove', 'pointermove']) this.stage.addEventListener(n, x => { if (!x.buttons) x.stopPropagation() }, true); new ResizeObserver(() => this.resized()).observe(this.stage) }
+    for (const w of this.views) this.hand(w.c); new ResizeObserver(() => this.resized()).observe(this.stage) }
+  /* turning with mouse, finger or arrow keys; two fingers zoom, the right button or Shift moves */
+  hand(c) {
+    c.tabIndex = 0; c.setAttribute('role', 'img'); c.setAttribute('aria-label', '3D model. Arrow keys turn it, plus and minus change its size.'); const P = new Map(); let gap = 0;
+    c.addEventListener('contextmenu', e => e.preventDefault()); c.addEventListener('pointerdown', e => { P.set(e.pointerId, [e.clientX, e.clientY]); c.setPointerCapture(e.pointerId); gap = 0 });
+    c.addEventListener('pointermove', e => { const p = P.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; P.set(e.pointerId, [e.clientX, e.clientY]);
+      if (P.size > 1) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) this.zoom(gap / d); gap = d } else if (e.buttons & 2 || e.shiftKey) this.move(dx / c.clientHeight, dy / c.clientHeight); else this.turn(-dx * .009, dy * .009) });
+    for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, e => { P.delete(e.pointerId); gap = 0 });
+    c.addEventListener('keydown', e => { const k = {ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .12], ArrowDown: [0, -.12]}[e.key]; if (k) this.turn(...k); else if (e.key == '+' || e.key == '=') this.zoom(.8); else if (e.key == '-') this.zoom(1.25); else return; e.preventDefault() }) }
+  arm() { const {eye: e, center: c} = this.cam; return [e.x - c.x, e.y - c.y, e.z - c.z] }
+  aim(b, m = this.cam.center) { this.cam = {eye: {x: m.x + b[0], y: m.y + b[1], z: m.z + b[2]}, center: m}; this.touched = true; this.repaint() }
+  turn(a, h) { if (!this.cam) return; const b = this.arm(), r = Math.hypot(...b), p = Math.atan2(b[1], b[0]) + a, q = Math.max(-1.55, Math.min(1.55, Math.asin(b[2] / r) + h)); this.aim([r * Math.cos(q) * Math.cos(p), r * Math.cos(q) * Math.sin(p), r * Math.sin(q)]) }
+  zoom(k) { if (this.cam) this.aim(this.arm().map(x => x * k)) }
+  move(x, y) { if (!this.cam) return; const b = this.arm(), d = 2 * Math.hypot(...b) * Math.tan(Math.PI / 8), r = unit(cross([0, 0, 1], b)), u = unit(cross(b, r)), c = this.cam.center, m = [c.x, c.y, c.z].map((v, i) => v + d * (y * u[i] - x * r[i])); this.aim(b, {x: m[0], y: m[1], z: m[2]}) }
   soon() { if (!this.q) this.q = requestAnimationFrame(() => { this.q = 0; this.draw() }) }
+  repaint() { if (!this.r) this.r = requestAnimationFrame(() => { this.r = 0; this.paint() }) }
   frame() {
-    const s = this.s; if (!this.pre) return s.frame(this.v);
-    let i = 0; for (const c of s.controls) if (!c.target) i = i * (c.kind == 'check' ? 2 : c.values.length) + this.v[c.id]; const f = s.frames[i];
-    for (const c of s.controls) if (c.target) for (const t of f.traces) if (t.meta == c.target) { if (c.prop == 'colour') t.surfacecolor = f.colours[this.v[c.id]]; if (c.prop == 'hide') t.visible = !this.v[c.id] }
+    const s = this.s; if (!this.pre) return s.frame(this.v); let i = 0, C = s.controls, o = s; if (s.parts) { o = s.part[this.v[C[0].id]]; C = C.slice(1) }
+    for (const c of C) if (!c.target) i = i * (c.kind == 'check' ? 2 : c.values.length) + this.v[c.id]; const f = unpack(o, o.frames[i]);
+    for (const c of C) if (c.target) for (const t of f.traces) if (t.meta == c.target) { if (c.prop == 'colour') t.surfacecolor = f.colours[this.v[c.id]]; if (c.prop == 'hide') t.visible = !this.v[c.id] }
     return f }
   layout(f) {
     const s = this.s, k = s.refit ? JSON.stringify(this.v) : 'all'; this.bx ||= {};
-    if (!this.bx[k]) { const p = (this.pre ? (s.refit ? [f] : s.frames) : (s.sample ? s.sample.map(v => s.frame({...this.v, ...v})) : [f])).flatMap(points); this.bx[k] = {p, b: s.box || boxOf(p)} }
+    if (!this.bx[k]) { const p = (this.pre ? (s.refit ? [f] : s.frames.map(f => unpack(s, f))) : (s.sample ? s.sample.map(v => s.frame({...this.v, ...v})) : [f])).flatMap(points); this.bx[k] = {p, b: s.box || boxOf(p)} }
     return this.bx[k] }
   draw(refit) {
-    if (this.state != 'open') return; const f = this.frame(), B = this.layout(f), ax = r => ({visible: false, showspikes: false, range: r});
+    if (this.state != 'open') return; if (this.s.parts) { const p = this.part(); if (p) return p.then(() => this.draw(refit), x => this.fail(x.message)) }
+    const f = this.frame(), B = this.layout(f), P = f.panels || [f];
     for (const w of this.e.querySelectorAll('[data-only]')) w.hidden = Object.entries(JSON.parse(w.dataset.only)).some(([k, a]) => !a.includes(this.v[k]));
-    const dress = T => T.map(t => { const o = {hoverinfo: 'skip', showlegend: false, ...t}; if (t.type == 'surface' || t.type == 'mesh3d') { o.lighting ||= LI; o.lightposition ||= LP } if (t.type == 'surface') { o.showscale = !!t.showscale; o.contours = {x: {highlight: false}, y: {highlight: false}, z: {highlight: false}}; if (t.flat) { o.surfacecolor = t.z.map(r => r.map(() => 0)); delete o.flat } } return o });
-    const read = (e, num) => e.replaceChildren(...(num || []).map(([k, x]) => { const e = el('span'); e.append(math(k), el('span', 'val', '= ' + x.replace(/-/g, '−'))); return e })), P = f.panels || [f]; read(this.e.querySelector('.num'), f.num);
-    this.views.forEach((w, i) => { w.ov.replaceChildren(); w.im = Object.values(P[i].labels).map(l => { const e = math(l.t); e.className = 'lb'; w.ov.append(e); return {l, e, w: e.offsetWidth + 4, h: e.offsetHeight + 2} }); w.key = ''; if (w.num) read(w.num, P[i].num) });
-    if (refit || !this.cam) this.cam = this.camera(f, B); else if (f.panels) this.cam = this.scene()?.getCamera() || this.cam;
-    this.rev = (this.rev || 0) + (refit ? 1 : 0);
-    return Promise.all(this.views.map((w, i) => Plotly.react(w.gd, dress(P[i].traces), {margin: {l: 0, r: 0, t: 0, b: 0}, paper_bgcolor: 'rgba(0,0,0,0)', showlegend: false, uirevision: this.rev, scene: {xaxis: ax(B.b[0]), yaxis: ax(B.b[1]), zaxis: ax(B.b[2]), aspectmode: 'data', dragmode: 'turntable', camera: {...this.cam, up: {x: 0, y: 0, z: 1}}, uirevision: this.rev}}, {displayModeBar: false, scrollZoom: false, responsive: false}))) }
-  camera(f, B) { return fit(B.p, B.b, f.cam || this.s.cam || [1.1, -1.35, .6], this.views[0].gd.clientWidth, this.views[0].gd.clientHeight) }
-  scene(i = this.act) { return this.views[i].gd._fullLayout?.scene?._scene }
-  view() { this.touched = false; this.draw(true) }
-  zoom(k) { const g = this.scene(); if (!g) return; this.touched = true; const c = g.getCamera(), e = c.eye, m = c.center; for (const w of this.views) Plotly.relayout(w.gd, {'scene.camera': {...c, eye: {x: m.x + (e.x - m.x) * k, y: m.y + (e.y - m.y) * k, z: m.z + (e.z - m.z) * k}}}) }
+    const read = (e, num) => { const n = num || []; if (e.children.length == n.length && n.every(([k], i) => e.children[i].dataset.k == k)) n.forEach(([, x], i) => { const t = '= ' + x.replace(/-/g, '−'), v = e.children[i].lastChild; if (v.textContent != t) v.textContent = t }); else e.replaceChildren(...n.map(([k, x]) => { const e = el('span'); e.dataset.k = k; e.append(math(k), el('span', 'val', '= ' + x.replace(/-/g, '−'))); return e })) }; read(this.e.querySelector('.num'), f.num);
+    this.views.forEach((w, i) => { const L = Object.values(P[i].labels), key = L.map(l => l.t).join(); if (w.key != key) { w.key = key; w.im = L.map(l => { const e = math(l.t); e.className = 'lb'; return {e} }); w.ov.replaceChildren(...w.im.map(q => q.e)); for (const q of w.im) { q.w = q.e.offsetWidth + 4; q.h = q.e.offsetHeight + 2 } } L.forEach((l, j) => w.im[j].l = l); if (w.num) read(w.num, P[i].num); w.gl.set(P[i].traces, B.b) });
+    const bar = P[0].traces.find(t => t.bar && t.visible !== false); if (this.bar !== bar) { this.bar = bar; this.stage.querySelector('.bar')?.remove(); if (bar) { const b = el('div', 'bar'), y = v => 100 * (v - bar.cmin) / (bar.cmax - bar.cmin); b.style.background = `linear-gradient(to top,${bar.colorscale.map(([p, c]) => `${c} ${100 * p}%`)})`; for (const [v, t] of bar.bar) { const e = el('span', '', t); e.style.bottom = y(v) + '%'; b.append(e) } this.stage.append(b) } }
+    if (refit || !this.cam) { this.touched = false; this.cam = fit(B.p, B.b, f.cam || this.s.cam || [1.1, -1.35, .6], this.views[0].c.clientWidth, this.views[0].c.clientHeight) }
+    this.paint() }
+  view() { this.draw(true) }
   big(b) { const on = this.e.classList.toggle('big'); document.documentElement.classList.toggle('lock', on); b.textContent = on ? 'Close' : 'Enlarge'; this.touched = false }
-  resized() { if (this.state != 'open' || !this.views.every(w => w.gd._fullLayout)) return; Promise.all(this.views.map(w => Plotly.Plots.resize(w.gd))).then(() => { this.fresh(); if (!this.touched) this.draw(true) }) }
-  /* turning one diagram of a group turns the others */
-  link() { const g = this.scene(); if (this.views.length < 2 || !g?.glplot) return; const c = g.getCamera(), k = JSON.stringify(c); if (k == this.ck) return; this.ck = k; this.views.forEach((w, i) => { const o = this.scene(i); if (i != this.act && o?.glplot) { o.setViewport({camera: c, aspectratio: o.fullSceneLayout.aspectratio}); o.glplot.redraw() } }) }
-  place() { this.link(); this.views.forEach((w, i) => this.put(w, this.scene(i))) }
-  put(w, g) {
-    if (!g || !g.glplot) return;
-    for (const o of g.glplot.objects) if (!o._np) { o.pick = () => null; o._np = 1 }
-    const c = g.glplot.cameraParams, ds = g.dataScale, o = w.ov.getBoundingClientRect(), b = g.glplot.canvas.getBoundingClientRect(), W = b.width, H = b.height, X = b.left - o.left, Y = b.top - o.top, key = [...c.model, ...c.view, ...c.projection, W, H].join(); if (key == w.key) return; w.key = key; const im = w.im;
-    for (const q of im) { const {p, d} = q.l, w = mul(c.projection, mul(c.view, mul(c.model, [p[0] * ds[0], p[1] * ds[1], p[2] * ds[2], 1]))); q.x = X + W * (1 + w[0] / w[3]) / 2 + d[0]; q.y = Y + H * (1 - w[1] / w[3]) / 2 + d[1] }
+  resized() { if (this.state != 'open' || this.asleep) return; for (const w of this.views) for (const q of w.im) { q.w = q.e.offsetWidth + 4; q.h = q.e.offsetHeight + 2 } this.touched ? this.repaint() : this.draw(true) }
+  paint() { if (this.state != 'open' || this.asleep) return; try { for (const w of this.views) { w.gl.draw(this.cam); if (w.gl.m) this.put(w) } } catch (x) { this.fail(x.message) } }
+  put(w) {
+    const im = w.im, [W, H] = w.gl.size; for (const q of im) { const a = w.gl.project(q.l.p); q.x = a[0] + q.l.d[0]; q.y = a[1] + q.l.d[1] }
     for (let n = 0; n < 300; n++) { let m = 0; for (let i = 0; i < im.length; i++) for (let j = 0; j < i; j++) { const a = im[i], b = im[j], dx = a.x - b.x, dy = a.y - b.y, ox = (a.w + b.w) / 2 + 3 - Math.abs(dx), oy = (a.h + b.h) / 2 + 3 - Math.abs(dy); if (ox > 0 && oy > 0) { m = 1; if (oy <= ox) { const s = (dy < 0 ? -1 : 1) * oy / 2; a.y += s; b.y -= s } else { const s = (dx < 0 ? -1 : 1) * ox / 2; a.x += s; b.x -= s } } }
-      for (const q of im) { q.x = Math.max(q.w / 2, Math.min(o.width - q.w / 2, q.x)); q.y = Math.max(q.h / 2 + 2, Math.min(o.height - q.h / 2 - 2, q.y)) } if (!m) break }
+      for (const q of im) { q.x = Math.max(q.w / 2, Math.min(W - q.w / 2, q.x)); q.y = Math.max(q.h / 2 + 2, Math.min(H - q.h / 2 - 2, q.y)) } if (!m) break }
     for (const q of im) { q.e.style.left = q.x + 'px'; q.e.style.top = q.y + 'px' } }
 }
 document.querySelectorAll('figure[data-scene]').forEach(e => { const f = new Fig(e); e.fig = f; figs.push(f) });
-/* open a model when it comes near the screen, close it when it is far away: browsers allow only a few WebGL views at once */
-const near = new IntersectionObserver(a => a.forEach(x => { if (x.isIntersecting) x.target.fig.open() }), {rootMargin: '400px 0px'}), far = new IntersectionObserver(a => a.forEach(x => { if (!x.isIntersecting && !x.target.classList.contains('big')) x.target.fig.close() }), {rootMargin: (innerWidth < 700 ? 900 : 1800) + 'px 0px'});
-figs.forEach(f => { near.observe(f.e); far.observe(f.e) });
-(function tick() { for (const f of figs) if (f.state == 'open') f.place(); requestAnimationFrame(tick) })();
+/* load and draw a model when it comes near the screen, and let it sleep when it is far away; the simulations start when they come near */
+const near = new IntersectionObserver(a => a.forEach(x => { if (x.isIntersecting) x.target.fig.open() }), {rootMargin: '400px 0px'}), far = new IntersectionObserver(a => a.forEach(x => { if (!x.isIntersecting && !x.target.classList.contains('big')) x.target.fig.sleep() }), {rootMargin: '1500px 0px'});
+figs.forEach(f => { near.observe(f.e); far.observe(f.e) }); addEventListener('admgl', () => figs.forEach(f => f.paint()));
+const live = new IntersectionObserver(a => a.forEach(x => { if (x.isIntersecting) { x.target.src = x.target.dataset.src; live.unobserve(x.target) } }), {rootMargin: '250px 0px'}); document.querySelectorAll('.live iframe').forEach(f => live.observe(f));
 addEventListener('keydown', e => { if (e.key == 'Escape') document.querySelector('figure.big')?.querySelector('.tools button:last-child').click() });
 addEventListener('message', e => { for (const f of document.querySelectorAll('.live iframe')) if (f.contentWindow === e.source && e.data?.height > 0) f.style.height = Math.min(4000, e.data.height) + 'px' });
 if (innerWidth < 1100) document.querySelector('.side details').open = false;

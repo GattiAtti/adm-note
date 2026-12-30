@@ -128,8 +128,8 @@ function build(){W?.terminate();const id=++gen;fr=[];end=fail=false;eh=null;rays
   W.onmessage=e=>{if(id!=gen)return;const f=e.data;if(f.end||f.fail!=null){end=true;fail=f.fail!=null;W.terminate();if(fail)while(fr.length>2&&!isFinite(fr.at(-1).dv+fr.at(-1).M))fr.pop();light();upload();finish();frame();if(!still&&!fail)setTimeout(()=>{if(id==gen&&now>=TE)play(true)},900);return}fr.push(f);if(fr.length%8==0){$('stat').innerHTML=`Solving: «t» = ${f.t.toFixed(1)}`;upload();ask()}};
   W.postMessage({s:+$('amp').value,T:TE,dT})}
 let dirty=false;const ask=()=>{if(!dirty){dirty=true;requestAnimationFrame(()=>{dirty=false;frame()})}};
-function tick(z){if(!playing)return;now+=Math.min(.05,(z-last)/1000)*1.3;last=z;if(now>=tmax()){now=tmax();playing=false}frame();if(playing)requestAnimationFrame(tick)}
-function play(on){if(fr.length<2)return;playing=on;if(on){if(now>=tmax()-1e-9)now=0;last=performance.now();requestAnimationFrame(tick)}frame()}
+function tick(z){if(!playing)return;if(z-last<30){nextFrame(tick);return}now+=Math.min(.05,(z-last)/1000)*1.3;last=z;if(now>=tmax()){now=tmax();playing=false}frame();if(playing)nextFrame(tick)}
+function play(on){if(fr.length<2)return;playing=on;if(on){if(now>=tmax()-1e-9)now=0;last=performance.now();nextFrame(tick)}frame()}
 $('play').onclick=()=>play(!playing);$('time').oninput=e=>{playing=false;now=+e.target.value;ask()};$('amp').oninput=()=>$('oa').textContent=(+$('amp').value).toFixed(2);$('amp').onchange=build;
 let d=null;cv.onpointerdown=e=>{d=[e.clientX,e.clientY,yaw,pitch];cv.setPointerCapture(e.pointerId)};const turn=(y,p)=>{yaw=Math.max(-.7,Math.min(.7,y));pitch=Math.max(.05,Math.min(1.2,p));ask()};cv.onpointermove=e=>{if(d)turn(d[2]-(e.clientX-d[0])*.006,d[3]+(e.clientY-d[1])*.006)};cv.onpointerup=cv.onpointercancel=()=>d=null;
 cv.onkeydown=e=>{const k={ArrowLeft:[.1,0],ArrowRight:[-.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(k){e.preventDefault();turn(yaw+k[0],pitch+k[1])}};

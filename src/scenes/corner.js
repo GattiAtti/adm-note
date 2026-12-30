@@ -16,7 +16,7 @@ function frame({a, b, w}) {
   // 2 int sqrt(h_B) Theta by direct integration, against its four parts;  sqrt(h_B) = R/cosh, Theta = 1/(R sqrt(1-R'^2)) + R''/(1-R'^2)^(3/2)
   const de = (b - a) / H; let all = 0, kin = 0; for (let i = 0; i < NT; i++) { const Rm = t => R[i] + (t - T[i]) * Math.tanh(eta((t + T[i]) / 2)), th = t => { const g = Math.cosh(eta(t)), q = Rm(t); return q / g * (g / q + g ** 3 * de / g ** 2) }; all += sim(th, T[i]); kin += sim(t => eta(t) * Math.tanh(eta(t)), T[i]) }
   const L = {N: {p: tip(N), t: tex`\cn{N^\alpha}`, d: [-16, -12]}, n: {p: tip(n), t: tex`n^\alpha`, d: [16, 12]}, r: {p: tip(r), t: tex`r^\alpha`, d: [18, e >= 0 ? -10 : 14]}, Sf: {p: W[20][40], t: tex`\Sigma_f`, d: [-18, -8]}, Si: {p: W[0][40], t: tex`\Sigma_i`, d: [-18, 10]}, B: {p: W[10][62], t: tex`B`, d: [-14, 0]}};
-  if (Math.abs(e) > .02) { L.u = {p: tip(u), t: tex`\ct{u^\alpha}`, d: [e > 0 ? 14 : -16, -12]}; L.e = {p: tip([k * .72 * Math.sinh(e / 2), 0, k * .72 * Math.cosh(e / 2)]), t: tex`\eta`, d: [0, -14]} }
+  if (Math.abs(e) > .02) { L.u = {p: tip(u), t: tex`\ct{u^\alpha}`, d: [e > 0 ? 14 : -16, -12]}; L.e = {p: tip([k * .72 * Math.sinh(e / 2), 0, k * .72 * Math.cosh(e / 2)]), t: tex`\eta`, d: [e > 0 ? -12 : 12, -10]} }
   const cf = 2 * TP * R[NT] * b, ci = 2 * TP * R0 * a;
   return {traces: tr, labels: L, num: [[tex`2\int_B\sqrt{h_B}\,\Theta`, f3(2 * TP * all)], [tex`2\int dt\oint\sqrt s\,N k_S`, f3(2 * TP * H)], [tex`2\oint_{S_f}\sqrt s\,\eta`, f3(cf)], [tex`-2\oint_{S_i}\sqrt s\,\eta`, f3(-ci)], [tex`-2\int dt\oint\eta\,\partial_t\sqrt s`, f3(-2 * TP * kin)]]} }
 return {cam: [.75, -1.6, .5], box: [[-2.9, 3.6], [-2.9, 2.9], [-.05, 2.75]], frame, controls: [

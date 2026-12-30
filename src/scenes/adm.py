@@ -20,7 +20,7 @@ class Scene:
     def arrow(s, p, d, col, rad=.028): M = Mesh(); M.arrow(np.asarray(p), np.asarray(d), 1, rad); s.add(M.trace(col))
     def cone(s, p, h=.55): M = Mesh(); M.cone(np.asarray(p), h); s.add(M.trace(CON, .3))
     def dots(s, P, col='#222222', size=6):
-        P = np.atleast_2d(P); s.add(dict(type='scatter3d', mode='markers', x=R4(P[:, 0]), y=R4(P[:, 1]), z=R4(P[:, 2]), marker=dict(size=size, color=col), hoverinfo='skip', showlegend=False))
+        P = np.atleast_2d(P); s.add(dict(type='scatter3d', mode='markers', x=R4(P[:, 0]), y=R4(P[:, 1]), z=R4(P[:, 2]), marker=dict(size=size, color=col)))
     def path(s, c, col, rad=.028, w=8): M = Mesh(); s.add(A.curve(c, M, w, col, rad), M.trace(col))
     def out(s): return dict(traces=s.tr, labels=s.lab, num=s.num)
 
@@ -125,7 +125,7 @@ def s_line(c):                          # (21.17), (21.18)
 
 def s_comp(c):                          # (21.19), (21.20)
     s = Scene(); p, g, P, Q = base(c, YT); E = E_(g); G0 = slice_(s, T0, op=.8); b = beta(c, *YT); N = g['lapse']; V = N*g['n']/g['Om'] + b@E
-    s.cone(p, .9); k = .7; U = Mesh(); U.add(np.array([p, p + k*E[0], p + k*(E[0] + E[1]), p + k*E[1]]) + up, [[0, 1, 2], [0, 2, 3]]); s.add(U.trace('#9A9A9A', .75))
+    s.cone(p, .9); k = .7; U = Mesh(); U.add(np.array([p, p + k*E[0], p + k*(E[0] + E[1]), p + k*E[1]]) + up, [[0, 1, 2], [0, 2, 3]]); s.add(U.trace('#9A9A9A', .69))
     s.arrow(p, k*E[0], ED, .026); s.arrow(p, k*E[1], ED, .026); s.arrow(p, k*V, DT_, .03); s.arrow(p, k*N*g['n']/g['Om'], NOR, .02)
     if c: s.arrow(p, k*b@E + 0*up, SH, .028); s.L('b', p + k*b@E, r'\cs{E_a^\alpha N^a}', 34, 12)
     s.L('E1', p + k*E[0], r'\ce{E_1^\alpha}', 14, 14); s.L('E2', p + k*E[1], r'\ce{E_2^\alpha}', -6, -18); s.L('t', p + k*V, r'\ct{(\partial_t)^\alpha}', 34, -8); s.L('n', p + k*N*g['n']/g['Om'], r'\cn{N\,N^\alpha}', -36, -8)

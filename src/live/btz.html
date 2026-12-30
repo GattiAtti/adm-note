@@ -133,9 +133,10 @@ function drawRC(){const[x,w,h]=box($('rc')),mx=Math.max(.3,S.rp*1.35),X=v=>42+v/
 function frame(){const f=at(t);draw3d(f);drawST();drawRC();$('time').value=t;$('ot').textContent=t.toFixed(2);$('or').textContent=S.rp.toFixed(2);
   $('d1').textContent=f.th.toFixed(3);$('d2').textContent=isNaN(f.hr)?'off grid':f.hr.toFixed(3);$('d3').textContent=f.M.toFixed(4);$('d4').textContent=f.err.toExponential(0).replace('e','×10^').replace(/\^(.+)/,(m,e)=>[...String(+e)].map(c=>c=='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''));
   $('play').textContent=playing?'Pause':t>=TE?'Replay':'Play'}
-function setR(rp){S=evolve(rp);prof0=profile(S.fr[0]);raster();$('rad').value=rp;frame()}
-function tick(n){if(!playing)return;t=Math.min(TE,t+Math.min(.05,(n-last)/1000)*.12);last=n;if(t>=TE)playing=false;frame();if(playing)requestAnimationFrame(tick)}
-function play(on){playing=on;if(on){if(t>=TE)t=0;last=performance.now();requestAnimationFrame(tick)}frame()}
+// B -> c^2 B, Q -> c^2 Q leaves the equations unchanged, so one run with r_+ = 1 gives the solution for every r_+
+let one;function setR(rp){const first=!one;one||=evolve(1);S={...one,rp,fr:one.fr.map(f=>({...f,r:f.r.map(x=>x*rp),hr:f.hr*rp,th:f.th*rp,M:f.M*rp*rp}))};prof0=profile(S.fr[0]);if(first)raster();$('rad').value=rp;frame()}
+function tick(n){if(!playing)return;t=Math.min(TE,t+Math.min(.05,(n-last)/1000)*.12);last=n;if(t>=TE)playing=false;frame();if(playing)nextFrame(tick)}
+function play(on){playing=on;if(on){if(t>=TE)t=0;last=performance.now();nextFrame(tick)}frame()}
 $('play').onclick=()=>play(!playing);$('time').oninput=e=>{playing=false;t=+e.target.value;frame()};$('rad').oninput=e=>setR(+e.target.value);
 let dr=null;cv.onpointerdown=e=>{dr=[e.clientX,e.clientY,yaw,pitch];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(dr){yaw=dr[2]+(e.clientX-dr[0])*.008;pitch=Math.max(-1.5,Math.min(1.5,dr[3]+(e.clientY-dr[1])*.008));draw3d(at(t))}};cv.onpointerup=cv.onpointercancel=()=>dr=null;
 cv.onkeydown=e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(k){e.preventDefault();yaw+=k[0];pitch=Math.max(-1.5,Math.min(1.5,pitch+k[1]));draw3d(at(t))}};
@@ -147,7 +148,7 @@ const re=()=>{colours();raster();frame()};
 const start=d=>{colours();initGL();t=d&&d.t!=null?d.t:still?.9:0;setR(d&&d.rp||.3);if(d?d.playing:!still)play(true);
   const ro=new ResizeObserver(()=>frame());for(const i of['gl','st','rc'])ro.observe($(i));
   const mo=new MutationObserver(re);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re)};
-window.adm={evolve,go:v=>{playing=false;t=v;frame()},info:()=>gl&&gl.getParameter((gl.getExtension('WEBGL_debug_renderer_info')||{UNMASKED_RENDERER_WEBGL:gl.RENDERER}).UNMASKED_RENDERER_WEBGL)};
+window.adm={evolve,set:setR,run:()=>S,go:v=>{playing=false;t=v;frame()},info:()=>gl&&gl.getParameter((gl.getExtension('WEBGL_debug_renderer_info')||{UNMASKED_RENDERER_WEBGL:gl.RENDERER}).UNMASKED_RENDERER_WEBGL)};
 window.claude?.hot?.snapshot(()=>({t,rp:S.rp,playing}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }

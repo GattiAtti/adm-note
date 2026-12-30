@@ -43,11 +43,12 @@ function core(){
   const Z=()=>new Float64Array(m);
   function setup(q){n=q;m=n*n;d=2*Math.PI/n;const lg=Math.log2(n),rev=new Int32Array(n);for(let i=0;i<n;i++){let r=0;for(let b=0;b<lg;b++)if(i>>b&1)r|=1<<(lg-1-b);rev[i]=r}
     const co=new Float64Array(n),si=new Float64Array(n);for(let i=0;i<n;i++){co[i]=Math.cos(2*Math.PI*i/n);si[i]=Math.sin(2*Math.PI*i/n)}
-    const br=new Float64Array(n),bi=new Float64Array(n);
-    const line=(re,im,o,s,sg)=>{for(let i=0;i<n;i++){const j=o+s*rev[i];br[i]=re[j];bi[i]=im[j]}
-      for(let h=1;h<n;h*=2){const st=n/(2*h);for(let a=0;a<h;a++){const c=co[a*st],w=-sg*si[a*st];for(let i=a;i<n;i+=2*h){const j=i+h,x=br[j]*c-bi[j]*w,y=br[j]*w+bi[j]*c;br[j]=br[i]-x;bi[j]=bi[i]-y;br[i]+=x;bi[i]+=y}}}
-      for(let i=0;i<n;i++){re[o+s*i]=br[i];im[o+s*i]=bi[i]}};
-    FF=(re,im,sg)=>{for(let i=0;i<n;i++)line(re,im,i*n,1,sg);for(let j=0;j<n;j++)line(re,im,j,n,sg);if(sg<0)for(let i=0;i<m;i++){re[i]/=m;im[i]/=m}};
+    // Fourier transform along the first index, for all columns at once; then the same for the transposed array
+    const pass=(re,im,sg)=>{for(let i=0;i<n;i++){const r=rev[i];if(r>i)for(let j=0,p=i*n,q=r*n;j<n;j++,p++,q++){let x=re[p];re[p]=re[q];re[q]=x;x=im[p];im[p]=im[q];im[q]=x}}
+      for(let h=1;h<n;h*=2){const st=n/(2*h);for(let a=0;a<h;a++){const c=co[a*st],w=-sg*si[a*st];for(let i=a;i<n;i+=2*h){let p=i*n,q=p+h*n;const e=p+n;if(a==0)for(;p<e;p++,q++){const x=re[q],y=im[q];re[q]=re[p]-x;im[q]=im[p]-y;re[p]+=x;im[p]+=y}
+        else for(;p<e;p++,q++){const u=re[q],v=im[q],x=u*c-v*w,y=u*w+v*c;re[q]=re[p]-x;im[q]=im[p]-y;re[p]+=x;im[p]+=y}}}}};
+    const flip=v=>{for(let i=1;i<n;i++)for(let j=0,p=i*n,q=i;j<i;j++,p++,q+=n){const x=v[p];v[p]=v[q];v[q]=x}};
+    FF=(re,im,sg)=>{pass(re,im,sg);flip(re);flip(im);pass(re,im,sg);flip(re);flip(im);if(sg<0)for(let i=0;i<m;i++){re[i]/=m;im[i]/=m}};
     xp=s=>{const t=new Int32Array(n);for(let i=0;i<n;i++)t[i]=(i+s+4*n)%n;return t};xp=[-3,-2,-1,0,1,2,3].map(xp)}
   const F1=i=>i<n/2?i:i==n/2?0:i-n,F0=i=>i<n/2?i:i-n;
   // multiply a real field by a real symbol, or by i*(real symbol)
@@ -174,8 +175,8 @@ function build(){for(const w of W)w.terminate();const id=++gen;fr=[];now=null;pl
       $('stat').innerHTML=done<2?`Building: sheets from «t/\ell» = ${fr[0].t.toFixed(2).replace('-','−')} to ${fr.at(-1).t.toFixed(2).replace('-','−')}`:fail?'The run lost accuracy and stopped early. Try weaker waves or the finer grid.':`Built ${fr.length} sheets in ${((performance.now()-t0w)/1000).toFixed(0)} s.`+(Math.max(...fr.map(g=>g.err))>.05?` The constraint error reaches ${(100*Math.max(...fr.map(g=>g.err))).toFixed(0)} %${n<128?'; the finer grid lowers it':''}.`:'');
       if(done==2&&!still&&!playing&&now==null&&!fail)setTimeout(()=>{if(id==gen&&now==null)play(true)},1200);ask()};
     w.postMessage({n,amp:+$('amp').value,off:+$('off').value,sg});return w})}catch(e){$('stat').textContent='The solver could not start in this browser.'}}
-function tick(z){if(!playing)return;now+=Math.min(.05,(z-last)/1000)*.16;last=z;if(now>=fr.at(-1).t){now=fr.at(-1).t;playing=false}frame();if(playing)requestAnimationFrame(tick)}
-function play(on){if(!fr.length)return;playing=on;if(on){if(now==null||now>=fr.at(-1).t-1e-9)now=fr[0].t+.02;last=performance.now();requestAnimationFrame(tick)}frame()}
+function tick(z){if(!playing)return;if(z-last<30){nextFrame(tick);return}now+=Math.min(.05,(z-last)/1000)*.16;last=z;if(now>=fr.at(-1).t){now=fr.at(-1).t;playing=false}frame();if(playing)nextFrame(tick)}
+function play(on){if(!fr.length)return;playing=on;if(on){if(now==null||now>=fr.at(-1).t-1e-9)now=fr[0].t+.02;last=performance.now();nextFrame(tick)}frame()}
 $('play').onclick=()=>play(!playing);$('time').oninput=e=>{if(!fr.length)return;playing=false;now=lerp(fr[0].t,fr.at(-1).t,e.target.value/1000);ask()};$('field').onchange=ask;for(const i of['amp','off','res'])$(i).onchange=build;$('amp').oninput=()=>$('oa').textContent=(+$('amp').value).toFixed(1);$('off').oninput=()=>$('oo').textContent=(+$('off').value).toFixed(1);
 for(const c of[cv,cs]){let d=null;c.onpointerdown=e=>{d=[e.clientX,e.clientY,yaw,pitch];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(d){yaw=d[2]-(e.clientX-d[0])*.008;pitch=Math.max(-.2,Math.min(1.5,d[3]+(e.clientY-d[1])*.008));ask()}};c.onpointerup=c.onpointercancel=()=>d=null;c.addEventListener('webglcontextlost',e=>e.preventDefault());c.addEventListener('webglcontextrestored',()=>{Vp=Sp=null;initGL();ask()})}
 cv.onkeydown=e=>{const k={ArrowLeft:[.1,0],ArrowRight:[-.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(k){e.preventDefault();yaw+=k[0];pitch=Math.max(-.2,Math.min(1.5,pitch+k[1]));ask()}};

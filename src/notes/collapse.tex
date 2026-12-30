@@ -1,0 +1,14 @@
+\textbf{Unknowns,} in the metric \eqref{pg} with $G_N=c=1$ and $v=\sqrt{2m/R}$: the mass function $m$ and the fields $\Phi=\partial_R\psi$ and $\Pi=\cn{N^\alpha}\partial_\alpha\psi$. They obey
+\[\partial_t\Phi=\partial_R\left[N(\Pi+v\Phi)\right],\qquad\partial_t\Pi=\frac1{R^2}\,\partial_R\left[R^2N(\Phi+v\Pi)\right]\]
+\[\partial_tm=4\pi R^2N\,(\Pi+v\Phi)(\Phi+v\Pi),\qquad\partial_R\ln N=-\frac{4\pi R\,\Pi\Phi}v\]
+with $\cn{N}=1$ at the outer edge. Together with \eqref{mprime} on the first sheet they are equivalent to Einstein's equations for this metric.
+
+\textbf{Method.} Differences of fourth order on a grid with spacing $0.02$ up to $R=30$, Runge-Kutta steps in time, and a small damping of the shortest waves. Once $v>1.1$ near $R=0.2$, the region inside is left out. Nothing can come out of it, so this does not affect the rest.
+
+\textbf{Light and horizons.} Radial light rays obey
+\[\frac{dR}{dt}=N\,(\pm1-v)\]
+The trapping radius is the outermost point with $2m/R=1$. The event horizon is the light ray traced backwards in time from the trapping radius on the last sheet. It is a good approximation because the hole has settled by then.
+
+\textbf{Tests.} The constraint \eqref{mprime} is used on the first sheet only. The error is the integral of $|m'-4\pi R^2[\dots]|$ over $R>0.5$, relative to the total mass. The curvature of the $(t,R)$ plane is computed from finite differences of the result, and for Schwarzschild it must be $4M/R^3$.
+
+\textbf{Drawn.} Left: each point stands for a sphere of area $4\pi R^2$, one angle is left out and a wedge is cut away. The colour grows stronger with the energy in a shell of unit thickness, $4\pi R^2[\tfrac12(\Pi^2+\Phi^2)+v\Pi\Phi]$.

@@ -2,7 +2,7 @@
 
 An interactive note on the ADM formalism of general relativity: space-time cut into sheets, lapse and shift, extrinsic curvature, Einstein's equations as constraints and evolution, simulations, and boundary terms. The models are three-dimensional and can be turned.
 
-**To read it, open `index.html`** in a current browser with WebGL. Nothing has to be installed and no network is needed. To share it, copy or zip the whole folder (`src/` may be left out), or put the folder on any static web host.
+**To read it, open `index.html`** in a current browser with WebGL 2. Nothing has to be installed and no network is needed. To share it, copy or zip the whole folder (`src/` may be left out), or put the folder on any static web host.
 
 ## Where things are
 
@@ -11,6 +11,9 @@ An interactive note on the ADM formalism of general relativity: space-time cut i
 | `index.html`, `*.html` | cover and chapters (generated) |
 | `scenes/`, `live/`, `assets/` | 3D models, simulations, styles and libraries (generated) |
 | `src/chapters/*.tex` | the text; `order.json` is the chapter order, `blurbs.json` the line for each chapter on the cover |
+| `src/notes/*.tex` | for each figure, the text under "The mathematics of this figure" |
+| `src/gl.js`, `src/note.js` | the drawing engine, and the runtime of the figures (controls, camera, labels) |
+| `src/pack.py` | compact, lossless storage of the models computed beforehand |
 | `src/scenes/` | the models: `registry.py` lists those computed beforehand, each `.js` file is one computed in the page |
 | `src/live/` | the simulations and their common frame `shell.html` |
 | `src/checks/` | exact checks of the formulas |
@@ -21,7 +24,7 @@ Never edit generated files; change `src/` and build.
 
 ## Build and test
 
-Needs Python 3 with `numpy`, `sympy`, `plotly`, `fonttools`, and a TeX installation with `latex`, `dvisvgm`, `preview` and Latin Modern.
+Needs Python 3 with `numpy`, `sympy`, `fonttools`, and a TeX installation with `latex`, `dvisvgm`, `preview` and Latin Modern.
 
 ```bash
 python3 src/build.py          # everything; "text" builds the chapters only
@@ -32,7 +35,7 @@ python3 -m http.server 8765 --bind 127.0.0.1    # in this folder; then test in t
 
 ## Order of the argument
 
-0. `conventions`: colours, symbols, signs, units; not numbered as a chapter
+0. `conventions`: colours, symbols, signs, units, and the space-time that most curved figures share; not numbered as a chapter
 1. `slices`: mechanics as the model (a thrown ball), why slice, the time function (what is asked of it, why it is not unique), the normal
 2. `foliations`: spheres and cylinders, then the general map and its curves
 3. `lapse-shift`: four steps (fixed sheets; normal and tangent plane; new labels on the same sheets, with the changes of coordinates that keep a foliation; the time direction split into lapse and shift; the lapse from the time function); examples with only a shift and only a lapse
@@ -56,6 +59,7 @@ The `.tex` files use a small part of LaTeX; the build stops at anything it does 
 - Boxes: `derivation` (folded), `remark`, `example`, `summary`, each with a title in braces.
 - References: `\eqref{x}` for `eq:x`, `\chapref{id}`, `\figref{scene}`.
 - Figures: `\scene{name}{caption}` and `\live{name}{caption}`. The caption says what to look at and what the control does.
+- The mathematics of a figure: `src/notes/name.tex`, shown folded under the caption. The build stops if it is missing. It says what is drawn and from which formulas, how the readings are computed, which numerical method is used with what accuracy, and what is only a choice for the drawing. No numbered equations; refer to those of the text. When a figure changes, change its note, and check new formulas in `src/checks/figures.py`.
 
 ## Adding a model
 
@@ -65,13 +69,15 @@ The `.tex` files use a small part of LaTeX; the build stops at anything it does 
 
 *Simulations:* one file in `src/live/` with styles, body and one script. Use `$...$` in the body and `«...»` inside script strings that are set as `innerHTML`.
 
+*Keep the page light.* Nothing is drawn unless something changes, and a model far from the screen gives its memory back. `gl.js` knows surfaces, triangle meshes, arrows, light cones, lines and points; its header lists the attributes. Give arrows and cones by their vectors (class `Mesh`), not as triangles. A model with large frames can set `split=1`, which stores the frames of each value of its first control in a file of its own. In a simulation, call `nextFrame(f)` instead of `requestAnimationFrame(f)` for playback, so that it pauses when it is off the screen. Savings must not change a formula, a grid or a reading.
+
 Purple is always the normal, green the shift, orange the time direction. Sheets are light purple and light cones yellow.
 
 ## Credits
 
 The note grew out of Matthias Blau's *Lecture Notes on General Relativity*. It uses his notation, conventions and equation numbers, and the treatment in chapters 3 to 5, 7 and 9 follows his sections 18.4 and 21.1 to 21.12, several derivations step by step. The theorems on time functions quoted in chapter 1 are due to S. W. Hawking (1968) and R. Geroch (1970). The corner terms follow G. Hayward (1993) and S. W. Hawking and C. J. Hunter (1996). The wording, models and simulations were made for this note. It is an independent work that he has not reviewed.
 
-The models are drawn with [plotly.js](https://plotly.com/javascript/), and the font is Latin Modern. Their licences are in `THIRD-PARTY.md`.
+The font is Latin Modern; its licence is in `THIRD-PARTY.md`. No other library is used.
 
 ## Licence
 

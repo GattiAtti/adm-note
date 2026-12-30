@@ -1,0 +1,11 @@
+\textbf{Drawn.} Flat space-time in $2+1$ dimensions with $\cn{N}=1$ between $T=0$ and $T=H=1.5$. The wall is the circle $r=R(T)$ with $R(0)=1.5$ and
+\[\frac{dR}{dT}=\tanh\eta,\qquad\eta(T)=\eta_i+(\eta_f-\eta_i)\frac TH\]
+Part of the wall is cut away. $R(T)$ is found by integrating with Simpson's rule. The arrows are the unit vectors
+\[\ct{u^\alpha}=\cosh\eta\,\cn{N^\alpha}+\sinh\eta\,n^\alpha,\qquad r^\alpha=\cosh\eta\,n^\alpha+\sinh\eta\,\cn{N^\alpha}\]
+drawn at $0.62$ of their length. The black arc is the hyperbola of unit vectors from $\cn{N^\alpha}$ to $\ct{u^\alpha}$, at a smaller scale. Its length in the space-time metric, divided by its radius, is $\eta$.
+
+\textbf{Readings.} On this wall $\sqrt{h_B}=R/\cosh\eta$ and
+\[\Theta=\frac{\cosh\eta}R+\cosh\eta\,\frac{d\eta}{dT},\qquad\sqrt{h_B}\,\Theta=1+R\,\frac{d\eta}{dT}\]
+The first reading is the integral of $2\sqrt{h_B}\,\Theta$ over the wall, computed numerically. The others are
+\[4\pi H,\qquad4\pi R(H)\,\eta_f,\qquad-4\pi R(0)\,\eta_i,\qquad-4\pi\int_0^H\eta\tanh\eta\,dT\]
+Integration by parts of $R\,d\eta/dT$ shows that they add up to the first. In the figure they do so to the digits shown, up to rounding.
