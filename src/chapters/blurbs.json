@@ -9,5 +9,5 @@
  "example": "A single curved sheet carried upwards needs lapse, shift and curvature at once.",
  "constraints": "Four of the ten equations restrict the initial data, and the other six move them forward. What is geometry, what is law, and what we have to put in.",
  "evolution": "What initial data look like, which symmetry allows a sheet to be drawn, and three simulations: a wormhole, two waves, and a collapsing shell.",
- "boundaries": "The gravitational action in ADM form, why the split does not fix a gauge, what walls and corners add to it, and how the boundary measures mass.",
+ "boundaries": "The gravitational action in ADM form, why the split does not fix a gauge, which boundary terms cancel and which stay, and how the boundary measures mass.",
  "formulas": "Everything on one page."}
