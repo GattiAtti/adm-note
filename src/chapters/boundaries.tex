@@ -1,5 +1,5 @@
 \title{The action and its boundaries}
-\lead{In ADM variables the gravitational action looks like mechanics, kinetic minus potential energy, and it keeps the full freedom of coordinates. The complete action also has two boundary terms. Between closed spaces they cancel, and where space has an edge they leave something behind.}
+\lead{In ADM variables the gravitational action looks like mechanics, kinetic minus potential energy, and it keeps the full freedom of coordinates. The complete action also has two boundary terms. Between closed spaces they cancel, and where space has an edge they leave something behind. This is where the energy is found, and a closed space has none.}
 
 \section{The full action}
 
@@ -407,10 +407,42 @@ E(R)=\frac R{G_N}\left(1-\sqrt{1-\frac{2m}R}\right)\;\longrightarrow\;\frac m{G_
 \end{equation}
 The last reading under \figref{tiles} shows $E(R)$. It decreases towards 1, in units of $M$, as the wall moves outwards. The energy that was missing from the Hamiltonian is found at the edge of space, as the charge inside a sphere is found from the electric field on its surface \eqref{gaussint}.
 
+\subsection{A space without an edge}
+
+What if there is no edge at which the energy could be read? For closed sheets the full action is $S_{ADM}$, by \eqref{Sclosed}, and the Hamiltonian contains the constraints and nothing else. On every solution
+\begin{equation}\label{eq:Hclosed}\key
+\partial\Sigma_t=\emptyset:\qquad H_{ADM}=\int_{\Sigma_t}\!d^3x\left(\cn{N}\,\mathcal H+\cs{N^a}\mathcal H_a\right)=0\qquad\text{for every }\cn{N},\ \cs{N^a}
+\end{equation}
+So a closed space has no total energy that could tell one solution from another. One may say that the energy is zero, but this is the same zero for all of them. It is no measured value, only the constraints once more. There are two ways to see that nothing has been overlooked.
+
+\textbf{No charge without a boundary.} The total electric charge is the flux of the field through the edge of space. On a closed space there is no edge, so the total charge must vanish, whatever the charges are: every field line that starts somewhere has to end somewhere. For gravity the energy is the flux, and the conclusion is the same.
+
+\textbf{No clock outside.} Energy belongs to a translation in time. For a star the translation is the one of an observer far away, where $\cn{N}\to1$. In a closed space nobody is far away. Every $\cn{N}$ is as good as every other, and moving a sheet forward only changes our labels.
+
+It is important that the sheets are closed, and not only without boundary. Ordinary infinite space has no boundary either, but it has a far region. That is where $E_{ADM}$ is read, if space becomes flat there fast enough.
+
+\scene{closedenergy}{A closed sheet: a three-sphere of radius $a$ at rest, filled evenly with matter, with one angle left out. The dark part ends at the edge $S$. Move the edge: up to the equator the spheres grow along $r^\alpha$, beyond it they shrink, and at $180^\circ$ the edge is gone. $E$ is the energy read at the edge, and $E_{\text{matter}}$ is the energy of the matter alone.}
+
+\figref{closedenergy} shows how the energy gets lost. A part of a closed space does have an edge, and the expression in \eqref{EADM} can be used there, with $\cn{N}=1$ and without the limit. For the ball $\chi\leq\chi_0$ it gives
+\begin{equation}\label{eq:Eball}
+E(\chi_0)=\frac a{G_N}\,\sin\chi_0\left(1-\cos\chi_0\right)
+\end{equation}
+For a small ball this is the energy of the matter in it. For a larger one gravity counts too, and with the opposite sign. When the ball has become the whole space, the edge has shrunk to a point and $E=0$, although the energy of the matter alone has grown to $3\pi a/4G_N$.
+
+\textbf{What can still be said.} Only the total is empty. The energy density $\rho$ that an observer measures is as meaningful as before. A part of space can be given an energy, as in the figure, but its value depends on choices at the edge. If the metric has a timelike Killing vector $\xi^\alpha$, the energy of the matter, $\int\!d^3x\,\sqrt h\;T_{\alpha\beta}\cn{N^\alpha}\xi^\beta$, does not change in time. And a vanishing Hamiltonian does not mean that nothing happens:
+
+\begin{example}{A closed universe}
+Let the sheets be three-spheres of radius $a(t)$ with $\cs{N^a}=0$ and a lapse $\cn{N}(t)$, filled with matter of density $\rho(a)$. With the factor $1/16\pi G_N$ and the volume $2\pi^2$ of the unit three-sphere
+\[L=\frac{3\pi}{4G_N}\left(-\frac{a\,\dot a^2}{\cn{N}}+\cn{N}a\right)-2\pi^2\cn{N}a^3\rho\]
+Varying $\cn{N}$ and then setting $\cn{N}=1$ gives
+\[-\frac{3\pi}{4G_N}\left(a\,\dot a^2+a\right)+2\pi^2a^3\rho=0\qquad\Longleftrightarrow\qquad\dot a^2+1=\frac{8\pi G_N}3\,\rho\,a^2\]
+On the left stands the total energy: the motion of space and its curvature count negatively, the matter positively, and the sum is zero. On the right stands the same equation as Friedmann's equation, and it says how fast the universe expands. The constraint does not forbid the motion. It relates $\dot a$ to $a$, so one part of the universe can serve as a clock for the other.
+\end{example}
+
 \begin{summary}{The idea to keep}
 Writing gravity in ADM variables fixes nothing. All four coordinates are as free as before, and the four constraints are the proof. A gauge is fixed only when somebody decides what $\cn{N}$ and $\cs{N^a}$ are.
 
 The full action has two boundary terms. One belongs to the action from the start, and the other appears when space-time is cut into sheets. On the first and the last sheet they are equal and opposite, so a closed space has no boundary term at all. On a wall they cancel only in part. What the wall does in time drops out, and what is left is how the edge of space is bent within space. If the wall is not orthogonal to the sheets, the angle at the corner is left as well.
 
-The energy fits the same pattern. Deep inside, moving forward in time only changes our labels, so the Hamiltonian vanishes there. At the edge the lapse is no longer ours to choose, because it is tied to the clock of an observer far away. That is why the mass of a star is not found by adding up something over space. It is read off at the boundary.
+The energy fits the same pattern. Deep inside, moving forward in time only changes our labels, so the Hamiltonian vanishes there. At the edge the lapse is no longer ours to choose, because it is tied to the clock of an observer far away. That is why the mass of a star is not found by adding up something over space. It is read off at the boundary. A closed space has no such place, and so it has no total energy to speak of. Its parts still move, and they can only be compared with each other.
 \end{summary}
