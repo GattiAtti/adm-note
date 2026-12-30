@@ -51,7 +51,17 @@ For the beads $\ct{p_x}=\cx{\dot x}-\cs{\lambda}$ and $\ct{p_y}=\cx{\dot y}-\cs{
 \begin{equation}\label{eq:beadsH}
 H_T=\tfrac12\ct{p_x}^2+\tfrac12\ct{p_y}^2+\tfrac12(\cx{x}-\cx{y})^2+\cs{\lambda}\,(\ct{p_x}+\ct{p_y})+\cs{v}\,\ct{p_\lambda}
 \end{equation}
-Compare this with \eqref{maxH}: an energy, and a multiplier times an expression that does not contain it. For the Maxwell field the last term of \eqref{beadsH} becomes $\int d^3y\,\cs{v}\,\Pi^0$, with one free function $\cs{v}(t,y)$, and it gives $\cs{\dot A_0}=\cs{v}$.
+Compare this with \eqref{maxH}: an energy, and a multiplier times an expression that does not contain it.
+
+For the Maxwell field $H_0$ is the Hamiltonian \eqref{maxH}, and the only primary constraint is $\Pi^0=0$, once at every point. So the multiplier is a function $\cs{v}(t,y)$, and the total Hamiltonian is
+\begin{equation}\label{eq:maxHT}\key
+H_T=\int d^3y\left[\,\tfrac12\left(\ct{\Pi_a\Pi^a}+\cy{B_aB^a}\right)+\cs{A_0}\,\partial_a\ct{E^a}+\cs{v}\,\Pi^0\right]
+\end{equation}
+It moves all eight variables:
+\begin{equation}\label{eq:maxHTevol}
+\begin{aligned}\cs{\dot A_0}&=\cs{v},&\qquad\cx{\dot A_a}&=\ct{\Pi_a}+\partial_a\cs{A_0}\\\dot\Pi^0&=-\partial_a\ct{E^a},&\qquad\ct{\dot\Pi^a}&=-\epsilon^{abc}\partial_b\cy{B_c}\end{aligned}
+\end{equation}
+On the right are the equations \eqref{maxevol}. On the left the new term gives $\cs{A_0}$ a velocity that we may choose. The two terms with a green factor look alike, but they are not of the same kind. $\cs{A_0}$ is one of the variables, and $\cs{v}$ is not.
 
 \section{Constraints must survive}
 

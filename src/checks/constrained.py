@@ -55,6 +55,10 @@ ok('{int b P^0, int Psi div E} = 0; with the mass term it is + m^2 b Psi', zero(
 Gf = al*P0 + Ga; ok('complete generator: delta A_0 = alpha (= dPsi/dt), delta A_a = d_a Psi, delta E = 0', zero(fd(Gf, P0) - al) and zero(Matrix([fd(Gf, Ps[i]) - ps.diff(S[i]) for i in range(3)])) and zero(Matrix([fd(Gf, u) for u in (A0, *As)])))
 wv = Fn('w'); dA0, dA = wv*t, t**2/2*wv; ok('two choices of v: differences w t and t^2/2 d_a w solve A_0\' = w, A_a\' = d_a A_0, Psi = w t^2/2', zero(dA0.diff(t) - wv) and zero(Matrix([dA.diff(s_).diff(t) - dA0.diff(s_) for s_ in S])) and zero(dA.diff(t) - dA0))
 
+# 4e. total Hamiltonian of the Maxwell field: H_T = (P^2 + B^2)/2 - A_0 div P + v P^0, B = curl A
+curl = lambda V: Matrix([V[(i+2)%3].diff(S[(i+1)%3]) - V[(i+1)%3].diff(S[(i+2)%3]) for i in range(3)]); Bm = curl(As); vf = Fn('v'); HM = (Ps.dot(Ps) + Bm.dot(Bm))/2 - A0*divP + vf*P0
+ok('Maxwell H_T: A_0\' = v, P^0\' = div P = -div E, A_a\' = P_a + d_a A_0, P\' = -curl B', zero(fd(HM, P0) - vf) and zero(-fd(HM, A0) - divP) and zero(Matrix([fd(HM, Ps[i]) - Ps[i] - A0.diff(S[i]) for i in range(3)])) and zero(Matrix([-fd(HM, As[i]) for i in range(3)]) + curl(Bm)))
+
 # 5. counting: twice the number of degrees of freedom = dimension - 2 first class - second class
 n = lambda dim, first, second=0: dim - 2*first - second
 ok('counting: beads 2, clock 2, Maxwell 4, massive 6, gravity 4', [n(6, 2), n(4, 1), n(8, 2), n(8, 0, 2), n(20, 8)] == [2, 2, 4, 6, 4])
