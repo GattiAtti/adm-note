@@ -183,7 +183,7 @@ def scenes():
         jobs[name] = (S, seen); print('scene', name, len(S['frames']), 'frames')
     js = {}
     for f in sorted((SRC / 'scenes').glob('*.js')):
-        seen = []; t = f.read_text()
+        seen = []; t = f.read_text(); t = (SRC / 'hill.js').read_text() + t if t.startswith('//@hill') else t
         def rep(x): k = TEX.key(x[1]); seen.append(k); return json.dumps(k)
         def rl(x): h = label(x[1]); seen.extend(re.findall(r'data-m="(\w+)"', h)); return json.dumps(h)
         t = re.sub(r'tex`([^`]*)`', rep, t); t = re.sub(r'txt`([^`]*)`', rl, t); js[f.stem] = (t, seen); print('scene', f.stem, '(computed in the page)')
@@ -212,7 +212,7 @@ def assets():
         (A / 'fonts.css').write_text('/* Latin Modern Roman by the GUST e-foundry, GUST Font License */\n' + css)
 def licence():                                                             # the copyright line follows site.json
     (OUT / 'LICENSE-MIT.txt').write_text((SRC / 'mit.txt').read_text().replace('@YEAR@', SITE['year']).replace('@OWNER@', SITE['author'] or f'the author of "{TITLE}"'))
-def stamp(): return hashlib.sha1(MACROS.encode() + b''.join(f.read_bytes() for f in sorted((SRC / 'scenes').glob('*.*')) if f.suffix in ('.py', '.js'))).hexdigest()
+def stamp(): return hashlib.sha1(MACROS.encode() + (SRC / 'hill.js').read_bytes() + b''.join(f.read_bytes() for f in sorted((SRC / 'scenes').glob('*.*')) if f.suffix in ('.py', '.js'))).hexdigest()
 if __name__ == '__main__':
     P, H = chapters(); assets(); licence(); TEX.run(); write_pages(P, H); print('chapters', len(P) - 1, 'figures', sum(p.nfig for p in P), 'equations', sum(p.neq for p in P))
     if sys.argv[1:] != ['text']:

@@ -35,7 +35,7 @@ python3 -m http.server 8765 --bind 127.0.0.1    # in this folder; then test in t
 0. `conventions`: colours, symbols, signs, units; not numbered as a chapter
 1. `slices`: mechanics as the model (a thrown ball), why slice, what a foliation is, the normal
 2. `foliations`: spheres and cylinders, then the general map and its curves
-3. `lapse-shift`: splitting the time direction; examples with only a shift and only a lapse
+3. `lapse-shift`: four steps (fixed sheets; normal and tangent plane; new labels on the same sheets; the time direction split into lapse and shift); examples with only a shift and only a lapse
 4. `metric`: line element, components, inverse, volume
 5. `curvature`: extrinsic curvature as bending and as rate of change
 6. `example`: the curved sheet, with everything at once
@@ -61,7 +61,7 @@ The `.tex` files use a small part of LaTeX; the build stops at anything it does 
 
 *Computed beforehand:* write a function that returns `traces`, `labels` and `num` (the class `Scene` in `src/scenes/adm.py` helps), and add it to `SCENES` in `registry.py` with its controls. There is one frame per setting; the last control runs fastest.
 
-*Computed in the page,* for continuous sliders: write `src/scenes/name.js`, which returns `{controls, cam, box, frame(v)}`; see `constraint.js`. A slider with `play: seconds` gets a Play button. Formulas are written as ``tex`...` `` and texts containing `$...$` as ``txt`...` ``, and are typeset by the build.
+*Computed in the page,* for continuous sliders: write `src/scenes/name.js`, which returns `{controls, cam, box, frame(v)}`; see `constraint.js`. A file that starts with `//@hill` gets the shared geometry and drawing helpers of `src/hill.js`. A slider with `play: seconds` gets a Play button. Formulas are written as ``tex`...` `` and texts containing `$...$` as ``txt`...` ``, and are typeset by the build.
 
 *Simulations:* one file in `src/live/` with styles, body and one script. Use `$...$` in the body and `«...»` inside script strings that are set as `innerHTML`.
 

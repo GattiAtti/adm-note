@@ -1,22 +1,53 @@
 \title{Lapse and shift}
-\lead{There are two natural ways to leave a point of a sheet: straight up along the normal, or along the curve of fixed label. In general they do not agree, and the ADM variables measure by how much.}
+\lead{Some things in space-time are there whether we use coordinates or not. Others appear only when we choose them. This chapter separates the two in four steps, and the last step is the definition of the lapse and the shift.}
 
-\section{Splitting the time direction}
+All four models show the same flat space-time, cut into the same curved sheets.
 
-The normal and the tangent vectors $\ce{E_a}$ together form a basis, so $\ct{\partial_t}$ can be written as a combination of them:
+\section{Step 1: choose the sheets, and keep them}
+
+Choose a foliation once and for all. This is a purely geometric act. A family of surfaces that fills space-time and never crosses itself can be pointed at without any coordinates:
+
+\scene{sheets}{A foliation without coordinates. Sweep through it with the first slider or press Play. Then write numbers on the sheets, in two different ways. The numbers change, and the sheets do not.}
+
+To speak about the sheets we give each one a number $t$. This number is not part of the geometry. Any other numbering $t'=f(t)$ that keeps the order describes the same foliation. What must \emph{not} happen, if the foliation is to stay fixed, is that points of one sheet get different values of $t'$. The surfaces of constant $t'$ would then be other surfaces.
+
+\section{Step 2: what the sheets bring with them}
+
+Once the sheets are chosen, the metric of space-time provides two more things at every event, and again without coordinates. One is the unit normal $\cn{N^\alpha}$, the only future unit vector orthogonal to the sheet. The other is the tangent plane, which contains all directions that stay inside the sheet:
+
+\scene{normalplane}{The first two sliders move the event over the sheet. The \purple{normal} and the grey tangent plane follow, and nothing about them is ours to choose. The third slider turns the labels inside the sheet: now only $\ce{E_1^\alpha}$ and $\ce{E_2^\alpha}$ move.}
+
+There is a fine point here. The tangent \emph{plane} is fixed, but the single tangent vectors $\ce{E_a^\alpha}$ are not. They are the directions of the coordinate lines $y^a$, so they turn when the labels are changed. They always span the same plane, and they are always orthogonal to the same normal.
+
+\section{Step 3: new coordinates on the same sheets}
+
+Only now do coordinates come in. The map $x^\alpha=x^\alpha(t,y^a)$ of \eqref{map} puts coordinates on space-time that are adapted to the sheets. Many such maps belong to one foliation, because the points of each sheet may be relabelled, and differently on each:
+\begin{equation}\label{eq:relabel}\key
+t'=t,\qquad y'^a=y'^a(t,y)
+\end{equation}
+
+\scene{relabel}{Four systems of labels on the same sheets, all equal on $\Sigma_0$. Press Play. The dark grid is the image of the first grid on the moving sheet, and the \orange{orange} curves join events with the same label. The event $p$ keeps its new address $y'^a$, while its old address $y^a$ changes.}
+
+Compare ``the old ones'' with ``rotating''. The sheets are identical, and so is $t$. What differs is which curve is called ``the same place at all times''. Every one of these systems of curves has the same right to the name.
+
+\section{Step 4: every choice has its own time direction}
+
+The tangent vector of the curves of fixed label is the time direction of the chosen coordinates, $\ct{(\partial_t)^\alpha}$. It depends on the labels, although it carries only the letter $t$: it says what changes when $t$ grows \emph{and $y^a$ stays the same}. The normal does not depend on them. So the geometry offers one direction, our coordinates offer another, and the natural question is how the two are related.
+
+The normal and the tangent plane together contain all directions. Therefore every time direction is a multiple of the normal plus a vector in the plane:
 \begin{equation}\label{eq:split}\blau{21.16}\key
 \ct{(\partial_t)^\alpha}=\cn{N\,N^\alpha}+\cs{E_a^\alpha N^a}
 \end{equation}
 
-\scene{shift}{From the point $y^a$ on the lower sheet, the \purple{normal} and the curve of \orange{fixed label} reach the next sheet at different points. The \green{shift} joins them.}
+\scene{directions}{One event $p$. The \orange{orange} curve is the curve of fixed label through it, and the arrow is its tangent. The first two sliders choose another curve. All time directions end on the light orange plane, which is the tangent plane moved up to the tip of the purple arrow.}
 
 The coefficient $\cn{N}$ is the \emph{lapse}. The observer who moves along the normal measures the proper time
 \begin{equation}\label{eq:proper}
 d\tau=\cn{N}\,dt
 \end{equation}
-between the sheets $t$ and $t+dt$. A large lapse means that the sheets are far apart.
+between the sheets $t$ and $t+dt$. A large lapse means that the sheets are far apart. The components $\cs{N^a}$ are the \emph{shift}. During $dt$ the label $y^a$ slides along the sheet by $\cs{N^adt}$, compared with the normal:
 
-The components $\cs{N^a}$ are the \emph{shift}. During $dt$ the label $y^a$ has slid along the sheet by $\cs{N^adt}$, compared with the normal. At zero shift the orange arrow falls on the purple one.
+\scene{shift}{From the point $y^a$ on the lower sheet, the \purple{normal} and the curve of \orange{fixed label} reach the next sheet at different points. The \green{shift} joins them.}
 
 \begin{derivation}{Reading off the coefficients}
 Contract \eqref{split} with $\cn{N_\alpha}$, and use $N_\alpha N^\alpha=-1$ and $N_\alpha E_a^\alpha=0$:
@@ -29,16 +60,53 @@ Contract with $g_{\alpha\beta}E_b^\beta$ instead. Now the normal part drops out,
 It is common to write $N$ for the lapse, $N^\alpha$ for the normal and $N^a$ for the shift. The index tells them apart, and so does the colour.
 \end{remark}
 
+\subsection{How the shift changes with the labels}
+
+Go from the labels $y^a$ to the labels $y'^a$ of \eqref{relabel}. By the chain rule the new time direction differs from the old one by a vector inside the sheet:
+\begin{equation}\label{eq:newdt}
+\ct{(\partial_{t'})^\alpha}=\ct{(\partial_t)^\alpha}+\left(\frac{\partial y^a}{\partial t}\right)_{y'}\ce{E_a^\alpha}
+\end{equation}
+The normal part is the same as before, and only the shift has changed:
+\begin{equation}\label{eq:newshift}\key
+\cn{N'=N},\qquad\cs{N'^a}=\frac{\partial y'^a}{\partial y^b}\,\cs{N^b}-\left(\frac{\partial y'^a}{\partial t}\right)_y
+\end{equation}
+The first term is the usual rule for the components of a vector. The second one is there because the labels move. It means that the shift can be made to vanish. Carry the labels along the normals, as in the second choice of \figref{relabel}, and $\ct{\partial_{t'}}$ becomes $\cn{N\,N^\alpha}$.
+
+\begin{derivation}{The new time direction and the new shift}
+Write the event as $x^\alpha(t,y(t,y'))$ and differentiate with respect to $t$ at fixed $y'$. The chain rule gives \eqref{newdt}. Insert \eqref{split} for $\ct{(\partial_t)^\alpha}$:
+\[\ct{(\partial_{t'})^\alpha}=\cn{N\,N^\alpha}+\ce{E_a^\alpha}\left[\cs{N^a}+\left(\frac{\partial y^a}{\partial t}\right)_{y'}\right]\]
+The bracket is the new shift in the old basis. In the new basis it is multiplied by $\partial y'^a/\partial y^b$. Differentiating $y'^a(t,y(t,y'))=y'^a$ with respect to $t$ at fixed $y'$ gives
+\[\left(\frac{\partial y'^a}{\partial t}\right)_y+\frac{\partial y'^a}{\partial y^b}\left(\frac{\partial y^b}{\partial t}\right)_{y'}=0\]
+and this turns the second term into the one in \eqref{newshift}.
+\end{derivation}
+
+A new numbering of the sheets, $t'=f(t)$, rescales both, and leaves the proper time between two sheets alone:
+\begin{equation}\label{eq:renumber}
+\cn{N'}=\frac{\cn{N}}{\dot f},\qquad\cs{N'^a}=\frac{\cs{N^a}}{\dot f},\qquad\cn{N'}\,dt'=\cn{N}\,dt
+\end{equation}
+
+\subsection{The four steps in one table}
+
+\begin{tabular}
+Fixed by the sheets & Depends on the coordinates \\
+the sheets themselves & the number $t$ that each sheet carries \\
+the unit normal $\cn{N^\alpha}$ & the time direction $\ct{(\partial_t)^\alpha}$ \\
+the tangent plane of the sheet & the vectors $\ce{E_a^\alpha}$ that span it \\
+lengths and angles inside a sheet & the components $h_{ab}$ \\
+the proper time $\cn{N}\,dt$ along the normal to the next sheet & the factors $\cn{N}$ and $dt$ \\
+nothing & the shift $\cs{N^a}$ \\
+\end{tabular}
+
 \section{A shift without any geometry}
 
-The shift is a property of the labels, not of the sheets. The cleanest example is flat space-time cut into flat parallel planes, with labels that rotate at angular velocity $\Omega$:
+The cleanest example of such a relabelling is flat space-time cut into flat parallel planes. Start from the Cartesian labels, for which there is no shift, and let the new labels rotate at angular velocity $\Omega$:
 \begin{equation}\label{eq:rot}
 x^\alpha(t,y^a)=\left(t,\ \ y^1\cos\Omega t-y^2\sin\Omega t,\ \ y^1\sin\Omega t+y^2\cos\Omega t\right)
 \end{equation}
 
 \scene{rotating}{Flat planes with rotating labels. At $\Omega=0$ the curves of fixed label are vertical. Otherwise they are helices, but the planes are the same.}
 
-Differentiating with respect to $t$ gives
+Differentiating with respect to $t$, or using \eqref{newshift}, gives
 \begin{equation}\label{eq:rotshift}
 \cn{N=1},\qquad\cs{N^a=\Omega\,(-y^2,\ y^1)}
 \end{equation}
@@ -46,7 +114,9 @@ The normal is vertical whatever $\Omega$ is, and the whole rotation sits in the 
 
 \section{A lapse that varies from place to place}
 
-Now tilt the planes like the pages of a book, so that they all meet in one line:
+A lapse that differs from point to point cannot be produced by new labels or by a new numbering. It says something about the sheets themselves: they are closer together in one place than in another.
+
+To see it, tilt the planes like the pages of a book, so that they all meet in one line:
 \begin{equation}\label{eq:wedge}
 x^\alpha(t,y^a)=\left(y^1\sinh t,\ y^1\cosh t,\ y^2\right),\qquad y^1>0
 \end{equation}
@@ -60,5 +130,7 @@ Here $\ct{\partial_t}$ is orthogonal to the sheets, so the shift vanishes, and i
 Between the same two sheets, more proper time passes far from the line than close to it. This is Rindler space, and the curves of fixed label are uniformly accelerated observers.
 
 \begin{summary}{The idea to keep}
-Think of the lapse and the shift as the controls of a camera that films space-time. The lapse sets how much time passes between two pictures, at every point separately. The shift moves the camera sideways. Neither changes what is being filmed. That is why both can be chosen freely, and why Einstein's equations will turn out to contain no equation that tells them how to change. Freedom to choose and absence of an equation are the same fact.
+Two choices are hidden in the letters $\cn{N}$ and $\cs{N^a}$, and they are of different kinds. Choosing the lapse means choosing the sheets, because it says at every point how far away the next one lies. Choosing the shift means choosing the labels on them. Once the sheets are fixed, the normal and the tangent plane are fixed too, and all that is left to decide is where ``the same place'' will be on the next sheet. Equation \eqref{split} compares that decision with the one direction the geometry itself offers, the normal.
+
+Neither choice changes space-time. That is why Einstein's equations will turn out to contain no equation that tells $\cn{N}$ and $\cs{N^a}$ how to change. Freedom to choose and absence of an equation are the same fact.
 \end{summary}
