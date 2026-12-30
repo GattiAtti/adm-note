@@ -45,9 +45,9 @@ python3 -m http.server 8765 --bind 127.0.0.1    # in this folder; then test in t
 6. `metric`: line element, components, inverse, volume; a change of coordinates that does not keep the sheets, as a boost at each event
 7. `curvature`: extrinsic curvature as bending and as rate of change
 8. `example`: the curved sheet, with everything at once
-9. `constraints`: constraints and evolution equations
+9. `constraints`: constraints and evolution equations; which parts are kinematics, dynamics and input
 10. `evolution`: what initial data look like; which symmetry lets a sheet be drawn or embedded; three simulations, each with its data on the first sheet and a statement of its symmetry
-11. `boundaries`: action, Hamiltonian, why the split fixes no gauge and when a gauge is fixed, closed spaces, timelike walls, corner terms, energy
+11. `boundaries`: action, Hamiltonian, Hamilton's equations (the definition of $K_{ab}$ becomes one half, six of Einstein's equations the other), how the momentum depends on the action ($f(R)$ as example), why the split fixes no gauge and when a gauge is fixed, closed spaces, timelike walls, corner terms, energy
 12. `formulas`: all results on one page; update it when a chapter gains a result
 
 Each chapter uses only what comes before it. It ends with a `summary` that states the one idea to keep, in words, not a list of its results.

@@ -17,11 +17,84 @@ The momentum conjugate to $h_{ab}$ is
 \begin{equation}\label{eq:mom}\blau{21.70}
 \pi^{ab}=\frac{\partial\mathcal L}{\partial\dot h_{ab}}=\sqrt h\left(K^{ab}-h^{ab}K\right)
 \end{equation}
-No time derivative of $N$ or $N^a$ occurs in the action. Varying it with respect to them gives no equations of motion, but conditions on the data. They are the two constraints. The Hamiltonian is made of nothing else:
+No time derivative of $N$ or $N^a$ occurs in the action. Varying it with respect to them gives no equations of motion, but conditions on the data. They are the two constraints.
+
+For the lapse the variation takes one line. By \eqref{K} the extrinsic curvature is $K_{ab}=k_{ab}/2\cn{N}$, where $k_{ab}=\dot h_{ab}-\bar\nabla_aN_b-\bar\nabla_bN_a$ does not contain $\cn{N}$. So the kinetic term of the Lagrangian is proportional to $1/\cn{N}$, and the curvature term to $\cn{N}$:
+\[\mathcal L=\sqrt h\left(\frac1{4\cn{N}}\left(k_{ab}k^{ab}-k^2\right)+\cn{N}\bar R\right)\]
+Neither contains a derivative of $\cn{N}$, so an ordinary derivative is enough. It reverses the sign of the first term and keeps that of the second:
+\begin{equation}\label{eq:varN}\blau{21.79}
+\frac{\partial\mathcal L}{\partial\cn{N}}=\sqrt h\left(-\frac1{4\cn{N}^2}\left(k_{ab}k^{ab}-k^2\right)+\bar R\right)=-\sqrt h\left(K_{ab}K^{ab}-K^2-\bar R\right)=0
+\end{equation}
+This is the Hamiltonian constraint. The Lagrangian is kinetic minus potential energy, and the constraint says that kinetic plus potential energy vanishes at every point. Varying the shift gives the momentum constraint in the same way, after an integration by parts. The Hamiltonian is made of nothing else:
 \begin{equation}\label{eq:H}\blau{21.97}\key
 H_{ADM}=\int d^3x\left(N\,\mathcal H+N^a\,\mathcal H_a\right),\qquad\begin{aligned}\mathcal H&=\sqrt h\left(K_{ab}K^{ab}-K^2-\bar R\right)\\\mathcal H_a&=-2\,\bar\nabla_b\pi^b{}_a\end{aligned}
 \end{equation}
-Compare this with the Hamiltonian \eqref{maxH} of the Maxwell field. The term $\cs{N^a}\mathcal H_a$ is built like $\cs{A_0}\,\partial_aE^a$, a free function times a constraint. But there an energy density stood beside it, and here there is only another constraint. The term $\cn{N}\mathcal H$ is built like the Hamiltonian \eqref{clockH} of a ball that carries its own clock. In the language of \chapref{dirac} all four constraints are first class, and $\cn{N}$ and $\cs{N^a}$ are the free functions that belong to them.
+A Hamiltonian is a function of positions and momenta, here $h_{ab}$ and $\pi^{ab}$, so $K_{ab}$ has to be eliminated. The trace of \eqref{mom} is $\pi=h_{ab}\pi^{ab}=-2\sqrt h\,K$, since $h_{ab}h^{ab}=3$. With it \eqref{mom} can be solved for the extrinsic curvature:
+\begin{equation}\label{eq:Kofpi}\blau{21.72}
+\sqrt h\,K_{ab}=\pi_{ab}-\tfrac12h_{ab}\,\pi
+\end{equation}
+\begin{derivation}{The kinetic term in the momenta}
+Square \eqref{Kofpi}, and square the trace:
+\[\begin{aligned}h\,K_{ab}K^{ab}&=\pi_{ab}\pi^{ab}-\pi^2+\tfrac34\pi^2=\pi_{ab}\pi^{ab}-\tfrac14\pi^2\\h\,K^2&=\tfrac14\pi^2\end{aligned}\]
+The difference is $h\left(K_{ab}K^{ab}-K^2\right)=\pi_{ab}\pi^{ab}-\tfrac12\pi^2$. Division by $\sqrt h$ gives the first term of \eqref{Hpi}.
+\end{derivation}
+The Hamiltonian constraint becomes
+\begin{equation}\label{eq:Hpi}\blau{21.94}\key
+\mathcal H=\frac1{\sqrt h}\left(\pi_{ab}\pi^{ab}-\tfrac12\pi^2\right)-\sqrt h\,\bar R=0
+\end{equation}
+It is quadratic in the momenta and has no term linear in them, like $p^2/2m+V$. But the ``mass'' depends on the position $h_{ab}$, and the trace $\pi$ enters with the opposite sign: a change of the overall scale of space counts as negative kinetic energy.
+
+In this form it is plain why \eqref{Hpi} is a constraint. It relates $h_{ab}$ and $\pi^{ab}$ on a single sheet and contains no time derivative, so the two cannot be chosen independently as initial data. A relation between them is not enough for that: \eqref{Kofpi} with $K_{ab}$ expressed by $\dot h_{ab}$ relates them too, but it contains a velocity and says how $h_{ab}$ evolves.
+
+With \eqref{Kofpi} the kinematic relation \eqref{hdot} becomes one half of Hamilton's equations. In first-order form the action is
+\begin{equation}\label{eq:firstorder}\blau{21.98}
+S_{ADM}=\int dt\,d^3x\left(\pi^{ab}\dot h_{ab}-\cn{N}\mathcal H-\cs{N^a}\mathcal H_a\right)
+\end{equation}
+Vary $\pi^{ab}$, and integrate the term with the shift by parts, which turns $\cs{N^a}\mathcal H_a$ into $\pi^{ab}\,\cs{L_Nh_{ab}}$:
+\begin{equation}\label{eq:hamh}\blau{21.116}\key
+\dot h_{ab}=\frac{\delta H_{ADM}}{\delta\pi^{ab}}=\frac{2\cn{N}}{\sqrt h}\left(\pi_{ab}-\tfrac12h_{ab}\,\pi\right)+\cs{L_Nh_{ab}}
+\end{equation}
+This is \eqref{hdot} with $K_{ab}$ expressed by the momentum. As long as $K_{ab}$ stands there, the equation is a definition. Once $\pi^{ab}$ stands there, it also knows the action. 
+The other half, $\dot\pi^{ab}=-\delta H_{ADM}/\delta h_{ab}$, comes from varying $h_{ab}$. The metric is hidden in many places, and each contributes:
+\begin{equation}\label{eq:hampi}\blau{21.117}\key
+\begin{aligned}\dot\pi^{ab}={}&-\cn{N}\sqrt h\left(\bar R^{ab}-\tfrac12h^{ab}\bar R\right)+\sqrt h\left(\bar\nabla^a\bar\nabla^b\cn{N}-h^{ab}\,\bar\nabla^c\bar\nabla_c\cn{N}\right)\\&-\frac{2\cn{N}}{\sqrt h}\left(\pi^{ac}\pi_c{}^b-\tfrac12\pi\,\pi^{ab}\right)+\frac{\cn{N}}{2\sqrt h}\,h^{ab}\left(\pi_{cd}\pi^{cd}-\tfrac12\pi^2\right)+\cs{L_N\pi^{ab}}\end{aligned}
+\end{equation}
+The first line is the force: the curvature of space, and a lapse that varies from place to place. The next two terms are there because the kinetic energy depends on the ``position'' $h_{ab}$, as for a particle whose mass changes with its place. The last term moves the labels.
+
+\begin{derivation}{Where each term comes from}
+The curvature term $-\cn{N}\sqrt h\,\bar R$ of $\cn{N}\mathcal H$ is varied like the Einstein-Hilbert action, but in three dimensions and with the factor $\cn{N}$. This gives the Einstein tensor of the sheet. The variation of the Ricci tensor is a total derivative, and two integrations by parts move its derivatives to $\cn{N}$. That is the second bracket.
+
+In the kinetic term $\frac{\cn{N}}{\sqrt h}\left(h_{ac}h_{bd}\,\pi^{ab}\pi^{cd}-\tfrac12(h_{ab}\pi^{ab})^2\right)$ the momenta with upper indices are kept fixed. The metrics that lower the indices give the third bracket. The factor $1/\sqrt h$ gives the fourth, since $\delta\sqrt h=\tfrac12\sqrt h\,h^{ab}\delta h_{ab}$.
+
+The shift term is $\pi^{ab}\,\cs{L_Nh_{ab}}$ up to a total derivative. One more integration by parts moves the Lie derivative to the momentum. Because $\pi^{ab}$ contains $\sqrt h$, it is a density, and
+\[\cs{L_N\pi^{ab}}=\partial_c\left(\cs{N^c}\pi^{ab}\right)-\pi^{cb}\,\partial_c\cs{N^a}-\pi^{ac}\,\partial_c\cs{N^b}\]
+Boundary terms are left out here.
+\end{derivation}
+
+This equation is symmetric in $a$ and $b$, so it has six components. For an arbitrary metric, with $\pi^{ab}$ taken from \eqref{mom}, the left side minus the right side is $\cn{N}\sqrt h\,G^{ab}$, where $G^{ab}$ is the part $G_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}$ of the Einstein tensor with its indices raised. So \eqref{hampi} says $G_{ab}=0$: the six of Einstein's equations that the constraints leave over. The evolution equation for $K_{ab}$ in \eqref{evol} says instead that the same part of the Ricci tensor vanishes. Now
+\[R_{ab}=G_{ab}-\tfrac12h_{ab}\left(h^{cd}G_{cd}-G_{\alpha\beta}\cn{N^\alpha N^\beta}\right)\]
+and the last term is the Hamiltonian constraint. The two versions agree where it holds.
+
+The first half has a different task. It contains no law of motion, but without it the second half would not be closed, because it would not say what $\pi^{ab}$ has to do with the change of $h_{ab}$. Solve \eqref{hamh} for $\pi^{ab}$ and insert it in \eqref{hampi}. Then six equations with second time derivatives of $h_{ab}$ are left, just as $\vec p=m\dot{\vec x}$ turns $\dot{\vec p}=-mg\,\vec e_z$ into $\ddot{\vec x}=-g\,\vec e_z$.
+
+
+The relation \eqref{Kofpi} is itself part of the dynamics. The definition \eqref{K} of $K_{ab}$ holds in every theory of gravity, but the momentum \eqref{mom} was read off from this particular action. Take instead the Lagrangian $\sqrt g\,f(R)$ with $f''\neq0$. Now the total derivative in \eqref{Rsplit} cannot be dropped, because it stands inside $f$, and it contains the rate of change of $K$. This rate is a new velocity, and it brings a new variable, the scalar $\varphi=f'(R)$, with a momentum $\pi_\varphi$ of its own. Instead of \eqref{Kofpi} one finds
+\begin{equation}\label{eq:KoffR}
+\sqrt h\,K_{ab}=\frac1\varphi\left(\pi_{ab}-\tfrac13h_{ab}\,\pi\right)-\tfrac16h_{ab}\,\pi_\varphi
+\end{equation}
+The part of $K_{ab}$ without trace is still given by $\pi_{ab}$, with a strength that varies from place to place. The trace is given by the new momentum alone, $\sqrt h\,K=-\tfrac12\pi_\varphi$. The Hamiltonian constraint changes with it. There are still four first-class constraints of this kind, but one more pair of data, so by \eqref{count} there are $3+3$ instead of $2+2$ numbers at each point. The third degree of freedom is the scalar.
+
+\begin{derivation}{The momenta for $f(R)$}
+Write $f(R)=\varphi R-V(\varphi)$ with $\varphi=f'(R)$. This defines $V$, and varying $\varphi$ gives $R=V'(\varphi)$ back. Insert \eqref{Rsplit} and integrate the last term by parts. With $\varphi_N=\cn{N^\alpha}\partial_\alpha\varphi=(\dot\varphi-\cs{N^a}\partial_a\varphi)/\cn{N}$ and up to a total derivative
+\[\mathcal L=\sqrt h\,\cn{N}\left(\varphi\left(\bar R+K_{ab}K^{ab}-K^2\right)-2K\varphi_N-V(\varphi)\right)+2\sqrt h\,h^{ab}\,\partial_a\cn{N}\,\partial_b\varphi\]
+The velocities $\dot h_{ab}$ and $\dot\varphi$ occur in $K_{ab}$ and $\varphi_N$ only, so
+\[\pi^{ab}=\sqrt h\left(\varphi\left(K^{ab}-h^{ab}K\right)-h^{ab}\varphi_N\right),\qquad\pi_\varphi=-2\sqrt h\,K\]
+The trace of the first is $\pi=-\sqrt h\left(2\varphi K+3\varphi_N\right)$. With $K$ from the second it gives $3\sqrt h\,\varphi_N=\varphi\,\pi_\varphi-\pi$. Insert both into the first and solve for $K_{ab}$.
+
+In general relativity $\varphi=1$ and $\varphi_N=0$. Then $\pi_\varphi=\pi$, and \eqref{KoffR} becomes \eqref{Kofpi}, since $\tfrac13+\tfrac16=\tfrac12$.
+\end{derivation}
+
+Compare the Hamiltonian \eqref{H} with the Hamiltonian \eqref{maxH} of the Maxwell field. The term $\cs{N^a}\mathcal H_a$ is built like $\cs{A_0}\,\partial_aE^a$, a free function times a constraint. But there an energy density stood beside it, and here there is only another constraint. The term $\cn{N}\mathcal H$ is built like the Hamiltonian \eqref{clockH} of a ball that carries its own clock. In the language of \chapref{dirac} all four constraints are first class, and $\cn{N}$ and $\cs{N^a}$ are the free functions that belong to them.
 
 For every solution $\mathcal H=0$ and $\mathcal H_a=0$, so this Hamiltonian has the value zero. A Hamiltonian that vanishes is the mark of a theory whose time is only a label. This raises a question.
 

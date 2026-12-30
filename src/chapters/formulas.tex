@@ -79,11 +79,20 @@ A new time $t'=\tau(t,y)$ gives new sheets. With $D=\cn{N^\alpha}\partial_\alpha
 
 \section{Einstein's equations}
 
+The curvature of a sheet:
+\begin{equation}
+\begin{aligned}\bar R&=h^{ab}\left(\partial_c\bar\Gamma^c_{ab}-\partial_b\bar\Gamma^c_{ac}+\bar\Gamma^c_{cd}\bar\Gamma^d_{ab}-\bar\Gamma^c_{bd}\bar\Gamma^d_{ac}\right)\\\bar\Gamma^c_{ab}&=\tfrac12h^{cd}\left(\partial_ah_{bd}+\partial_bh_{ad}-\partial_dh_{ab}\right)\end{aligned}
+\end{equation}
+The constraints and the evolution equation:
 \begin{equation}
 \bar R+K^2-K_{ab}K^{ab}=16\pi G_N\,T_{\alpha\beta}\cn{N^\alpha N^\beta},\qquad\bar\nabla_bK^b{}_a-\bar\nabla_aK=8\pi G_N\,T_{\alpha\beta}\ce{E_a^\alpha}\cn{N^\beta}
 \end{equation}
 \begin{equation}
 \partial_tK_{ab}=\bar\nabla_a\bar\nabla_bN-N\left(\bar R_{ab}+K\,K_{ab}-2K_{ac}K^c{}_b-R_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}\right)+\cs{L_NK_{ab}}
+\end{equation}
+This form holds for every metric. Einstein's equations enter through the Ricci tensor, in $3+1$ dimensions with $\rho=T_{\alpha\beta}\cn{N^\alpha N^\beta}$, $S_{ab}=T_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}$ and $S=h^{ab}S_{ab}$:
+\begin{equation}
+R_{\alpha\beta}\ce{E_a^\alpha E_b^\beta}=8\pi G_N\left(S_{ab}-\tfrac12h_{ab}\left(S-\rho\right)\right)+\Lambda\,h_{ab}
 \end{equation}
 
 \section{Action and energy}
@@ -92,7 +101,22 @@ A new time $t'=\tau(t,y)$ gives new sheets. With $D=\cn{N^\alpha}\partial_\alpha
 S=\int dt\left[\int_{\Sigma_t}\!d^3x\,\sqrt h\,N\left(\bar R+K_{ab}K^{ab}-K^2\right)+2\oint_{S_t}\!d^2x\,\sqrt s\,N\,k_S\right]
 \end{equation}
 \begin{equation}
+\begin{aligned}\mathcal H&=\frac1{\sqrt h}\left(\pi_{ab}\pi^{ab}-\tfrac12\pi^2\right)-\sqrt h\,\bar R,\qquad\mathcal H_a=-2\,\bar\nabla_b\pi^b{}_a\\\sqrt h\,K_{ab}&=\pi_{ab}-\tfrac12h_{ab}\,\pi\end{aligned}
+\end{equation}
+\begin{equation}
 \pi^{ab}=\sqrt h\left(K^{ab}-h^{ab}K\right),\qquad E_{ADM}=-\frac1{8\pi G_N}\lim_{R\to\infty}\oint_{S_R}\!d^2x\,\sqrt s\left(k_S-k_S^0\right)
+\end{equation}
+
+Hamilton's equations, see \eqref{hamh} and \eqref{hampi}:
+\begin{equation}
+\dot h_{ab}=\frac{2\cn{N}}{\sqrt h}\left(\pi_{ab}-\tfrac12h_{ab}\,\pi\right)+\cs{L_Nh_{ab}}
+\end{equation}
+\begin{equation}
+\begin{aligned}\dot\pi^{ab}={}&-\cn{N}\sqrt h\left(\bar R^{ab}-\tfrac12h^{ab}\bar R\right)+\sqrt h\left(\bar\nabla^a\bar\nabla^b\cn{N}-h^{ab}\,\bar\nabla^c\bar\nabla_c\cn{N}\right)\\&-\frac{2\cn{N}}{\sqrt h}\left(\pi^{ac}\pi_c{}^b-\tfrac12\pi\,\pi^{ab}\right)+\frac{\cn{N}}{2\sqrt h}\,h^{ab}\left(\pi_{cd}\pi^{cd}-\tfrac12\pi^2\right)+\cs{L_N\pi^{ab}}\end{aligned}
+\end{equation}
+The relation between $K_{ab}$ and the momenta depends on the action. For $\sqrt g\,f(R)$ with $\varphi=f'(R)$ and its momentum $\pi_\varphi$, see \eqref{KoffR}:
+\begin{equation}
+\sqrt h\,K_{ab}=\frac1\varphi\left(\pi_{ab}-\tfrac13h_{ab}\,\pi\right)-\tfrac16h_{ab}\,\pi_\varphi,\qquad\pi_\varphi=-2\sqrt h\,K
 \end{equation}
 
 A small move along $\xi^\alpha=\varepsilon\,\cn{N^\alpha}+\xi^a\ce{E_a^\alpha}$, with four arbitrary functions of $t$ and $y^a$, changes the action by boundary terms only, see \eqref{gauge}:
