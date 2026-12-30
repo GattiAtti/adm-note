@@ -21,14 +21,49 @@ There is a fine point here. The tangent \emph{plane} is fixed, but the single ta
 
 \section{Step 3: new coordinates on the same sheets}
 
-Only now do coordinates come in. The map $x^\alpha=x^\alpha(t,y^a)$ of \eqref{map} puts coordinates on space-time that are adapted to the sheets. Many such maps belong to one foliation, because the points of each sheet may be relabelled, and differently on each:
+Only now do coordinates come in. The map $x^\alpha=x^\alpha(t,y^a)$ of \eqref{map} puts coordinates on space-time that are adapted to the sheets. Many such maps belong to one foliation.
+
+\subsection{Which changes of coordinates are allowed?}
+
+General relativity allows any smooth and invertible change of the four coordinates. Once the foliation is chosen, and we want the new time to label the same sheets, only a smaller class is left:
+\begin{equation}\label{eq:allowed}\key
+t'=f(t),\qquad y'^a=y'^a(t,y),\qquad \dot f(t)>0,\quad\det\frac{\partial y'^a}{\partial y^b}\neq0
+\end{equation}
+The two halves are not alike. The new time may depend on the old time only. If it depended on $y^a$ as well, points of one sheet would get different values of $t'$, and the surfaces of constant $t'$ would be other surfaces. The new labels may depend on everything: each sheet may be relabelled, and differently at each time. The last two conditions say that time keeps its direction, and that different points of a sheet keep different labels. These changes are called \emph{foliation-preserving}. Two of them, one after the other, give a third, and so does undoing one.
+
+\begin{derivation}{Why the new time cannot depend on the labels}
+The sheet with the old value $t$ must have a single new value $t'$. So $t'$ does not change when we move inside the sheet:
+\[\left(\frac{\partial t'}{\partial y^a}\right)_t=0\quad\Rightarrow\quad t'=f(t)\]
+There is no such condition on $y'^a$. The matrix of the change then has a zero in one corner,
+\[\begin{pmatrix}\partial t'/\partial t&\partial t'/\partial y^b\\\partial y'^a/\partial t&\partial y'^a/\partial y^b\end{pmatrix}=\begin{pmatrix}\dot f&0\\\partial_ty'^a&\partial_by'^a\end{pmatrix}\]
+and its determinant is $\dot f\det(\partial_by'^a)$. It must not vanish, and time must keep its direction. This gives the conditions in \eqref{allowed}. Products and inverses of such matrices have the same zero in the same corner.
+\end{derivation}
+
+Two changes from special relativity show the difference. Take the flat sheets of constant $T$. Labels that drift with the velocity $v$ are allowed, $T'=T$ and $X'=X-vT$. A Lorentz boost is not, because its new time $T'=(T-vX)/\sqrt{1-v^2}$ depends on $X$. It leads to the tilted sheets of \figref{timefunction}.
+
+The more we want to keep, the less freedom is left:
+
+\begin{tabular}
+What is kept & Allowed changes \\
+only space-time & $x'^\alpha=x'^\alpha(x)$, all four functions of all four coordinates \\
+the sheets & $t'=f(t)$, $\ y'^a=y'^a(t,y)$ \\
+the sheets and their numbers & $t'=t$, $\ y'^a=y'^a(t,y)$ \\
+the sheets, their numbers and the curves of fixed label & $t'=t$, $\ y'^a=y'^a(y)$ \\
+\end{tabular}
+
+\subsection{Four systems of labels on the same sheets}
+
+The numbers on the sheets are the less interesting part, so keep them. What remains is the third line of the table:
 \begin{equation}\label{eq:relabel}\key
 t'=t,\qquad y'^a=y'^a(t,y)
 \end{equation}
+Here are four such choices next to each other, with one time for all:
 
-\scene{relabel}{Four systems of labels on the same sheets, all equal on $\Sigma_0$. Press Play. The dark grid is the image of the first grid on the moving sheet, and the \orange{orange} curves join events with the same label. The event $p$ keeps its new address $y'^a$, while its old address $y^a$ changes.}
+\scene{relabel}{The same sheets in all four diagrams, and the same labels on $\Sigma_0$. Press Play. The dark grid moves with the time $t$. The \orange{orange} curves are curves of fixed label. Whenever the moving sheet passes one of the sheets in between, the points where the curves cut it stay marked, with the grid of labels at that moment. The thick curve carries the same label in all four diagrams, and the numbers below each give the old address $y^a$ of its end point $p$. Turn one diagram, and the others turn with it.}
 
-Compare ``the old ones'' with ``rotating''. The sheets are identical, and so is $t$. What differs is which curve is called ``the same place at all times''. Every one of these systems of curves has the same right to the name.
+Compare the marks on one of the sheets, say $\Sigma_{0.8}$. The sheet is the same surface in all four diagrams, and it has the same number $t$. The curves start from the same points of $\Sigma_0$, but they cut $\Sigma_{0.8}$ in different points. So the event called $(t,y'^a)$ is a different event in each diagram. What differs is which curve is called ``the same place at all times'', and every one of these systems of curves has the same right to the name.
+
+In the first diagram the curves go straight up in the drawing, and in the second they follow the normals. It is easy to take the first for the natural choice, but only the second is singled out by the geometry. The numbers for the size of the shift, a quantity that step 4 defines, already show it: they are zero in the second diagram, and not in the first.
 
 \section{Step 4: every choice has its own time direction}
 
@@ -105,6 +140,10 @@ A new numbering of the sheets, $t'=f(t)$, rescales both, and leaves the proper t
 \begin{equation}\label{eq:renumber}
 \cn{N'}=\frac{\cn{N}}{\dot f},\qquad\cs{N'^a}=\frac{\cs{N^a}}{\dot f},\qquad\cn{N'}\,dt'=\cn{N}\,dt
 \end{equation}
+Together with \eqref{newshift} this covers every change that \eqref{allowed} permits:
+\begin{equation}\label{eq:fullchange}\key
+\cn{N'}=\frac{\cn{N}}{\dot f},\qquad\cs{N'^a}=\frac1{\dot f}\left[\frac{\partial y'^a}{\partial y^b}\,\cs{N^b}-\left(\frac{\partial y'^a}{\partial t}\right)_y\right]
+\end{equation}
 
 \subsection{The four steps in one table}
 
@@ -151,7 +190,7 @@ Here $\ct{\partial_t}$ is orthogonal to the sheets, so the shift vanishes, and i
 Between the same two sheets, more proper time passes far from the line than close to it. This is Rindler space, and the curves of fixed label are uniformly accelerated observers.
 
 \begin{summary}{The idea to keep}
-Two choices are hidden in the letters $\cn{N}$ and $\cs{N^a}$, and they are of different kinds. Choosing the lapse means choosing the time function, and with it the sheets, because the lapse says at every point how far away the next one lies. Choosing the shift means choosing the labels on them. Once the sheets are fixed, the normal and the tangent plane are fixed too, and all that is left to decide is where ``the same place'' will be on the next sheet. Equation \eqref{split} compares that decision with the one direction the geometry itself offers, the normal.
+Two choices are hidden in the letters $\cn{N}$ and $\cs{N^a}$, and they are of different kinds. Choosing the lapse means choosing the time function, and with it the sheets, because the lapse says at every point how far away the next one lies. Choosing the shift means choosing the labels on them. Once the sheets are fixed, the normal and the tangent plane are fixed too. Their numbers may still be changed, $t'=f(t)$, and so may the labels on them, $y'^a=y'^a(t,y)$. The first is only a matter of counting. The second decides where ``the same place'' will be on the next sheet. Equation \eqref{split} compares that decision with the one direction the geometry itself offers, the normal.
 
 Neither choice changes space-time. That is why Einstein's equations will turn out to contain no equation that tells $\cn{N}$ and $\cs{N^a}$ how to change. Freedom to choose and absence of an equation are the same fact.
 \end{summary}
